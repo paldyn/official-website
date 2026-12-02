@@ -50,9 +50,15 @@
   </url>
   <url>
     <loc>https://paldyn.com/branch/terms/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://paldyn.com/branch/terms/2026-12-01/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://paldyn.com/branch/terms/2026-11-26/</loc>
@@ -86,9 +92,15 @@
   </url>
   <url>
     <loc>https://paldyn.com/branch/terms/en/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://paldyn.com/branch/terms/en/2026-12-01/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://paldyn.com/branch/terms/en/2026-11-26/</loc>
