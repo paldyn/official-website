@@ -35,19 +35,16 @@
   <link rel="icon" href="../assets/querybase/favicon.svg?v=20261007" type="image/svg+xml" sizes="any">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/complete/WantedSansVariable.min.css">
-  <link rel="stylesheet" href="../assets/querybase/landing.css?v=20261117-teal">
-  <script defer src="../assets/download-menu.js?v=20261116-arch"></script>
+  <link rel="stylesheet" href="../assets/querybase/landing.css?v=20261211-nav-dl3">
+  <script defer src="../assets/download-menu.js?v=20261117-four-platforms"></script>
+  <script defer src="../assets/querybase/nav-download.js?v=20261211-nav-dl3"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로가기</a>
   <header class="site-header">
     <nav class="container nav" aria-label="QueryBase 주 메뉴">
       <a class="brand" href="./" aria-label="QueryBase 소개 홈"><img src="../assets/products/querybase-mark.svg" alt="" width="64" height="64"><span>QueryBase</span></a>
-      <div class="nav-links">
-        <a class="nav-features" href="#features">기능 소개</a>
-        <a class="nav-preview" href="#workspace">앱 화면</a>
-        <a class="nav-release" href="#getting-started">시작 가이드 <span aria-hidden="true">↓</span></a>
-      </div>
+      <div class="nav-links"><a class="nav-link" href="./" aria-current="page">소개</a><a class="nav-link" href="releases/">릴리스 노트</a><div class="nav-download" data-nav-download data-terms-href="https://github.com/paldyn/QueryBase-releases/blob/main/EULA.ko.md" data-releases-href="releases/"><a class="nav-release" href="#downloads" data-nav-download-trigger aria-haspopup="dialog" aria-expanded="false"><span>다운로드</span><svg class="nav-release-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5"/></svg></a></div></div>
     </nav>
   </header>
   <main id="main">
@@ -133,7 +130,7 @@
     </section>
 
     <section class="release-section section container" id="release" aria-labelledby="release-title">
-      <div class="release-panel"><div class="release-copy"><p class="section-label">QUERYBASE FOR DESKTOP</p><h2 id="release-title">다음 쿼리를 위한 공간.<br>지금 내려받을 수 있어요.</h2><p>macOS와 Windows용 데스크톱 앱을 개인과 업무 모두 무료로 쓸 수 있어요. <br>Linux용은 다음 버전부터 제공합니다.</p></div><div class="release-status"><a class="development-badge" href="https://github.com/paldyn/QueryBase-releases/releases/latest"><span aria-hidden="true"></span> 최신 버전 보기</a><p>새 버전은 앱이 알아서 알려 줍니다.</p></div></div>
+      <div class="release-panel"><div class="release-copy"><p class="section-label">QUERYBASE FOR DESKTOP</p><h2 id="release-title">다음 쿼리를 위한 공간.<br>지금 내려받을 수 있어요.</h2><p>macOS와 Windows용 데스크톱 앱을 개인과 업무 모두 무료로 쓸 수 있어요. <br>Linux용은 다음 버전부터 제공합니다.</p></div><div class="release-status"><a class="development-badge" href="releases/"><span aria-hidden="true"></span> 최신 버전 보기</a><p>새 버전은 앱이 알아서 알려 줍니다.</p></div></div>
     </section>
 
     <section class="start-section section container" id="getting-started" aria-labelledby="start-title">
@@ -151,11 +148,11 @@
       <div class="faq-heading"><p class="section-label">알아두면 좋아요</p><h2 id="faq-title">궁금한 점이 있나요?</h2><a href="mailto:support@paldyn.com?subject=QueryBase">문의하기 <span aria-hidden="true">↗</span></a></div>
       <div class="faq-list">
         <details><summary>웹에서도 사용할 수 있나요?<span aria-hidden="true">+</span></summary><p>QueryBase는 데스크톱 데이터베이스 클라이언트예요. 웹 버전은 없고, Mac이나 Windows에 설치해서 사용합니다.</p></details>
-        <details><summary>어떤 데이터베이스를 연결할 수 있나요?<span aria-hidden="true">+</span></summary><p>SQLite, PostgreSQL, MySQL, MariaDB, Oracle, SQL Server를 연결할 수 있어요. SQL Server는 아직 일부 기능을 제공하지 않습니다. 자세한 범위는 <a href="https://github.com/paldyn/QueryBase-releases/releases/latest">릴리스 노트</a>에서 확인해 주세요.</p></details>
-        <details><summary>지금 다운로드할 수 있나요?<span aria-hidden="true">+</span></summary><p>네, 위의 다운로드 버튼으로 최신 버전을 받을 수 있어요. Mac은 DMG를 열어 QueryBase를 응용 프로그램 폴더로 옮기고, Windows는 설치 파일을 실행하세요. Windows 설치 파일에는 코드 서명이 없어서 처음 실행할 때 SmartScreen 경고가 나오면 추가 정보, 실행 순서로 누르면 됩니다. Intel Mac과 Windows ARM64용 파일은 다운로드 버튼 오른쪽 <strong>▾</strong> 또는 <a href="https://github.com/paldyn/QueryBase-releases/releases/latest">릴리스 페이지</a>에서 받을 수 있어요.</p></details>
+        <details><summary>어떤 데이터베이스를 연결할 수 있나요?<span aria-hidden="true">+</span></summary><p>SQLite, PostgreSQL, MySQL, MariaDB, Oracle, SQL Server를 연결할 수 있어요. SQL Server는 아직 일부 기능을 제공하지 않습니다. 자세한 범위는 <a href="releases/">릴리스 노트</a>에서 확인해 주세요.</p></details>
+        <details><summary>지금 다운로드할 수 있나요?<span aria-hidden="true">+</span></summary><p>네, 위의 다운로드 버튼으로 최신 버전을 받을 수 있어요. Mac은 DMG를 열어 QueryBase를 응용 프로그램 폴더로 옮기고, Windows는 설치 파일을 실행하세요. Windows 설치 파일에는 코드 서명이 없어서 처음 실행할 때 SmartScreen 경고가 나오면 추가 정보, 실행 순서로 누르면 됩니다. Intel Mac과 Windows ARM64용 파일은 다운로드 버튼 오른쪽 <strong>▾</strong> 또는 <a href="releases/">릴리스 페이지</a>에서 받을 수 있어요.</p></details>
       </div>
     </section>
   </main>
-  <footer class="site-footer container"><a class="footer-brand" href="./">QueryBase <span>by PALDYN</span></a><div class="footer-links"><a href="../">PALDYN</a><a href="mailto:support@paldyn.com?subject=QueryBase">문의</a><span>© 2026 PALDYN</span></div></footer>
+  <footer class="site-footer container"><a class="footer-brand" href="./">QueryBase <span>by PALDYN</span></a><div class="footer-links"><a href="../">PALDYN</a><a href="releases/">릴리스 노트</a><a href="https://github.com/paldyn/QueryBase-releases/blob/main/EULA.ko.md" target="_blank" rel="noopener noreferrer">이용약관</a><a href="mailto:support@paldyn.com?subject=QueryBase">문의</a><span>© 2026 PALDYN</span></div></footer>
 </body>
 </html>

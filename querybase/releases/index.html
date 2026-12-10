@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QueryBase 릴리스 노트 — PALDYN</title>
+  <meta name="description" content="QueryBase 데스크톱 데이터베이스 클라이언트(macOS·Windows)의 버전별 업데이트 기록과 새 기능, 오류 수정, 설치 파일 다운로드 안내입니다.">
+  <meta name="theme-color" content="#fafcfc">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://paldyn.com/querybase/releases/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="QueryBase">
+  <meta property="og:title" content="QueryBase 릴리스 노트 — PALDYN">
+  <meta property="og:description" content="QueryBase 데스크톱 데이터베이스 클라이언트의 버전별 새 기능, 개선 사항, 오류 수정과 설치 파일을 한곳에서 확인하세요.">
+  <meta property="og:url" content="https://paldyn.com/querybase/releases/">
+  <meta property="og:image" content="https://paldyn.com/assets/querybase/workspace-preview.png">
+  <link rel="icon" href="../../assets/querybase/favicon.png?v=20261007" type="image/png" sizes="128x128">
+  <link rel="icon" href="../../assets/querybase/favicon.svg?v=20261007" type="image/svg+xml" sizes="any">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/complete/WantedSansVariable.min.css">
+  <link rel="stylesheet" href="../../assets/querybase/landing.css?v=20261211-nav-dl3">
+  <link rel="stylesheet" href="../../assets/querybase/releases.css?v=20261211-vph">
+  <script defer src="../../assets/querybase/releases-data.js?v=20261211-v053"></script>
+  <script defer src="../../assets/querybase/releases.js?v=20261211-vph"></script>
+  <script defer src="../../assets/querybase/nav-download.js?v=20261211-nav-dl3"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="QueryBase 주 메뉴">
+      <a class="brand" href="../" aria-label="QueryBase 소개 홈"><img src="../../assets/products/querybase-mark.svg" alt="" width="64" height="64"><span>QueryBase</span></a>
+      <div class="nav-links"><a class="nav-link" href="../">소개</a><a class="nav-link" href="./" aria-current="page">릴리스 노트</a><div class="nav-download" data-nav-download data-current-page="releases" data-terms-href="https://github.com/paldyn/QueryBase-releases/blob/main/EULA.ko.md" data-releases-href="./"><a class="nav-release" href="../#downloads" data-nav-download-trigger aria-haspopup="dialog" aria-expanded="false"><span>다운로드</span><svg class="nav-release-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5"/></svg></a></div></div>
+    </nav>
+  </header>
+
+  <main id="main" class="releases-page">
+    <header class="releases-head">
+      <p class="eyebrow">QUERYBASE 릴리스 노트</p>
+      <h1>업데이트 기록</h1>
+      <p class="releases-head-sub">버전마다 새로 더해진 기능과 다듬은 세부 사항, 오류 수정을 정리했습니다.</p>
+      <dl class="releases-meta">
+        <div><dt>최신 버전</dt><dd id="meta-latest" class="releases-meta-ver">v0.5.3</dd></div>
+        <div><dt>전체 릴리스</dt><dd id="meta-count">—</dd></div>
+        <div><dt>지원 플랫폼</dt><dd>macOS (Apple Silicon · Intel) · Windows (x64 · ARM64)</dd></div>
+      </dl>
+    </header>
+
+    <div class="releases-layout">
+      <aside class="releases-sidebar" aria-label="버전 목차">
+        <div class="releases-sidebar-panel">
+          <div class="releases-sidebar-top">
+            <div class="releases-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="release-search" type="search" placeholder="버전 또는 기능 검색…" aria-label="릴리스 버전 또는 내용 검색" autocomplete="off">
+              <button id="release-search-clear" class="releases-search-clear" type="button" aria-label="검색어 지우기" hidden>×</button>
+            </div>
+            <div id="release-search-count" class="releases-search-count" aria-live="polite" hidden></div>
+          </div>
+          <nav id="releases-nav-list" class="releases-nav-list" aria-label="버전 목록"></nav>
+        </div>
+      </aside>
+
+      <div class="release-main">
+        <div id="release-notice" class="release-notice" role="status" hidden></div>
+        <article id="release-reader" class="release-reader" aria-live="polite">
+          <div class="release-empty">릴리스 노트를 불러오는 중입니다…</div>
+        </article>
+        <nav id="release-pager" class="release-pager" aria-label="이전·다음 버전 이동"></nav>
+      </div>
+
+      <aside id="release-toc-rail" class="release-toc-rail" aria-label="이 버전의 변경 목차" hidden>
+        <div class="release-toc-box">
+          <p class="release-toc-heading">이 버전의 목차</p>
+          <nav id="release-toc-list" class="release-toc-list" aria-label="본문 섹션 바로가기"></nav>
+        </div>
+      </aside>
+    </div>
+
+    <noscript>
+      <div class="release-notice" style="margin-top:24px;">
+        <span>JavaScript가 꺼져 있어 <a href="https://github.com/paldyn/QueryBase-releases/releases" target="_blank" rel="noopener noreferrer">GitHub Releases 페이지</a>에서 전체 릴리스 노트를 확인할 수 있습니다.</span>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer container">
+    <a class="footer-brand" href="../">QueryBase <span>by PALDYN</span></a>
+    <div class="footer-links">
+      <a href="../../">PALDYN</a>
+      <a href="./" aria-current="page">릴리스 노트</a>
+      <a href="https://github.com/paldyn/QueryBase-releases/blob/main/EULA.ko.md" target="_blank" rel="noopener noreferrer">이용약관</a>
+      <a href="mailto:support@paldyn.com?subject=QueryBase">문의</a>
+      <span>© 2026 PALDYN</span>
+    </div>
+  </footer>
+</body>
+</html>
