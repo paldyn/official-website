@@ -1,0 +1,171 @@
+/* Branch 릴리즈 노트 페이지 전용(시안 B: 좌측 버전 목차 + 우측 집중 문서형). 헤더·푸터·토큰은 landing.css 가 담당한다. */
+.nav-links a{white-space:nowrap}
+.nav-links a[aria-current="page"]{color:var(--violet);font-weight:650}
+
+.releases-page{width:min(1120px,calc(100% - 64px));margin-inline:auto;padding-bottom:84px}
+
+.releases-head{padding:32px 0 26px;border-bottom:1px solid var(--line)}
+.releases-head h1{margin-top:10px;font-size:clamp(30px,3.6vw,40px);line-height:1.28;font-weight:650;letter-spacing:-1.4px}
+.releases-head-sub{margin-top:10px;font-size:14.5px;line-height:1.75;color:var(--muted)}
+.releases-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;margin:18px 0 0;font-size:13px;line-height:1.6}
+.releases-meta>div{display:flex;align-items:center;gap:8px}
+.releases-meta dt{color:var(--muted)}
+.releases-meta dd{margin:0;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.releases-meta-ver{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--violet)!important}
+
+/* 2단 문서 레이아웃 */
+.releases-layout{display:grid;grid-template-columns:276px minmax(0,1fr);gap:28px;align-items:start;margin-top:28px}
+
+/* 좌측 고정 버전 사이드바 */
+.releases-sidebar{position:sticky;top:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+
+.releases-search{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;background:#fff;border:1px solid var(--line);border-radius:10px;color:var(--muted);transition:border-color .16s,box-shadow .16s}
+.releases-search:focus-within{border-color:var(--violet);box-shadow:0 0 0 3px rgba(var(--violet-rgb),.11)}
+.releases-search svg{width:15px;height:15px;flex:none}
+.releases-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:13px}
+.releases-search input::placeholder{color:#8c93a3}
+.releases-search input::-webkit-search-cancel-button{-webkit-appearance:none}
+.releases-search-clear{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--muted);cursor:pointer;font-size:15px;line-height:1}
+.releases-search-clear:hover{background:#eef0f6;color:var(--ink)}
+.releases-search-clear[hidden]{display:none}
+
+.releases-search-count{font-size:11.5px;color:var(--muted);padding:0 4px}
+.releases-search-count[hidden]{display:none}
+
+.releases-nav-list{display:flex;flex-direction:column;gap:4px;max-height:calc(100vh - 170px);overflow-y:auto;padding:2px 4px 12px 2px;scrollbar-width:thin;scrollbar-color:#cdd2df transparent}
+.releases-nav-list::-webkit-scrollbar{width:5px}
+.releases-nav-list::-webkit-scrollbar-thumb{background:#cdd2df;border-radius:99px}
+
+.releases-ver-item{width:100%;display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--ink);text-align:left;font:inherit;cursor:pointer;transition:background-color .14s,border-color .14s,box-shadow .14s}
+.releases-ver-item:hover{background:rgba(var(--violet-rgb),.045)}
+.releases-ver-item.is-active{background:#fff;border-color:var(--violet-line);box-shadow:0 8px 20px -14px rgba(var(--violet-rgb),.38)}
+.releases-ver-top{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.releases-ver-tag{font:700 13.5px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);letter-spacing:-.2px}
+.releases-ver-item.is-active .releases-ver-tag{color:var(--violet)}
+.releases-ver-date{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.releases-ver-badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;background:var(--violet-soft);border:1px solid var(--violet-line);color:var(--violet);font-size:10.5px;font-weight:650;line-height:1.2;white-space:nowrap}
+.releases-ver-preview{font-size:12px;line-height:1.48;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.releases-ver-item.is-active .releases-ver-preview{color:#4a5060}
+
+.releases-nav-empty{padding:24px 14px;text-align:center;font-size:13px;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:10px}
+
+/* 모바일 버전 선택기(데스크톱에서는 숨김) */
+.releases-mobile-bar{display:none}
+
+/* 우측 집중 문서 카드 */
+.release-main{min-width:0;display:flex;flex-direction:column;gap:16px}
+
+.release-notice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--violet-soft);border:1px solid var(--violet-line);border-radius:11px;font-size:13px;line-height:1.6;color:#3e4352}
+.release-notice[hidden]{display:none}
+.release-notice strong{color:var(--ink)}
+
+.release-reader{background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px 36px 30px;box-shadow:0 16px 34px -30px rgba(27,29,39,.18)}
+
+.release-reader-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid #eef0f6}
+.release-head-left{min-width:0}
+.release-version-row{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.release-version{font:750 clamp(24px,2.5vw,30px)/1.15 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--violet);letter-spacing:-.8px}
+.release-pill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:650;line-height:1.2}
+.release-pill-latest{background:var(--violet-soft);border:1px solid var(--violet-line);color:var(--violet)}
+.release-pill-archive{background:#eef0f6;color:#575e70}
+
+.release-title{margin-top:10px;font-size:clamp(20px,2.1vw,24px);line-height:1.38;font-weight:650;letter-spacing:-.7px;color:var(--ink)}
+.release-submeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.release-submeta-dot{width:3px;height:3px;border-radius:50%;background:#c2c7d4}
+
+.release-copy-btn{display:inline-flex;align-items:center;gap:6px;flex:none;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:#4a5060;font:550 12px/1 var(--font);cursor:pointer;transition:border-color .15s,color .15s,background-color .15s}
+.release-copy-btn:hover{border-color:var(--violet);color:var(--violet);background:var(--violet-soft)}
+.release-copy-btn.is-copied{border-color:#247653;color:#247653;background:rgba(36,118,83,.08)}
+.release-copy-btn svg{width:14px;height:14px}
+
+/* 리드 요약 카드 */
+.release-summary{margin-top:22px;padding:18px 22px;background:var(--violet-soft);border:1px solid var(--violet-line);border-radius:12px}
+.release-summary p{margin:0;font-size:14.5px;line-height:1.82;color:#2c3140}
+.release-summary p+p{margin-top:10px}
+
+/* 본문 섹션 빠른 이동 칩 */
+.release-toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.release-toc a{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1px solid #e6e9f1;background:var(--paper);color:#4f5668;font-size:12px;font-weight:550;transition:border-color .14s,color .14s,background-color .14s}
+.release-toc a:hover{border-color:var(--violet-line);color:var(--violet);background:var(--violet-soft)}
+.release-toc-dot{width:6px;height:6px;border-radius:50%;background:var(--violet);opacity:.7}
+.release-toc-dot.is-fix{background:#c97a16}
+.release-toc-dot.is-legal{background:#7d8597}
+
+/* 마크다운 본문 */
+.release-body{margin-top:8px}
+.release-section{padding-top:24px;scroll-margin-top:24px}
+.release-section h3{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid #eef0f6;font-size:16.5px;line-height:1.45;font-weight:650;letter-spacing:-.4px;color:var(--ink)}
+.release-sec-dot{width:7px;height:7px;border-radius:50%;flex:none;background:var(--violet)}
+.release-sec-dot.is-fix{background:#c97a16}
+.release-sec-dot.is-legal{background:#7d8597}
+.release-section h4{margin:16px 0 8px;font-size:14.5px;line-height:1.5;font-weight:650;color:var(--ink)}
+.release-section p{margin:0 0 11px;font-size:14.5px;line-height:1.85;color:#3c4252}
+.release-section ul,.release-section ol{margin:0 0 12px;padding-left:1.35em}
+.release-section li{margin-bottom:9px;padding-left:2px;font-size:14.5px;line-height:1.85;color:#3c4252}
+.release-section li:last-child{margin-bottom:0}
+.release-section li::marker{color:#b0b7c7}
+.release-section strong{font-weight:650;color:var(--ink)}
+.release-section code,.release-summary code{padding:1.5px 6px;border-radius:5px;background:#eef1f7;color:var(--ink);font:500 13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:normal;overflow-wrap:anywhere}
+.release-summary code{background:#fff}
+.release-body a,.release-summary a{color:var(--violet);border-bottom:1px solid var(--violet-line)}
+.release-body a:hover,.release-summary a:hover{color:var(--violet-hover);border-color:var(--violet)}
+
+/* 이 버전 설치 파일 다운로드 영역 */
+.release-downloads{margin-top:28px;padding-top:22px;border-top:1px solid #eef0f6}
+.release-downloads-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:12px}
+.release-downloads-head strong{font-size:13px;font-weight:650;color:var(--ink)}
+.release-gh-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:550;color:var(--muted);transition:color .14s}
+.release-gh-link:hover{color:var(--violet)}
+.release-dl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.release-dl-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);transition:border-color .15s,background-color .15s}
+.release-dl-card:hover{border-color:var(--violet);background:var(--violet-soft)}
+.release-dl-info{display:flex;align-items:center;gap:9px;min-width:0}
+.release-dl-icon{width:17px;height:17px;flex:none;color:#4f5668}
+.release-dl-card:hover .release-dl-icon{color:var(--violet)}
+.release-dl-copy{display:flex;flex-direction:column;gap:1px;min-width:0}
+.release-dl-title{font-size:13px;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.release-dl-sub{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.release-dl-ext{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted);padding:4px 7px;border-radius:6px;background:#fff;border:1px solid #e6e9f1;flex:none}
+.release-dl-card:hover .release-dl-ext{color:var(--violet);border-color:var(--violet-line)}
+
+/* 이전 / 다음 버전 페이저 */
+.release-pager{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.release-pager-btn{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);text-align:left;font:inherit;cursor:pointer;transition:border-color .15s,background-color .15s}
+.release-pager-btn.is-next{text-align:right;align-items:flex-end}
+.release-pager-btn:hover:not(:disabled){border-color:var(--violet);background:var(--violet-soft)}
+.release-pager-btn:disabled{opacity:.38;cursor:default}
+.release-pager-dir{font-size:11.5px;color:var(--muted);font-weight:550}
+.release-pager-ver{font:700 14px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+.release-pager-btn:hover:not(:disabled) .release-pager-ver{color:var(--violet)}
+
+/* 스켈레톤 / 로딩 폴백 */
+.release-empty{padding:48px 24px;text-align:center;color:var(--muted);font-size:14px}
+
+@media(max-width:920px){
+  .releases-layout{grid-template-columns:236px minmax(0,1fr);gap:22px}
+  .release-reader{padding:26px 26px 24px}
+}
+
+@media(max-width:780px){
+  .releases-page{width:calc(100% - 40px);padding-bottom:64px}
+  .releases-head{padding:24px 0 20px}
+  .releases-layout{grid-template-columns:1fr;gap:16px;margin-top:20px}
+  .releases-sidebar{position:static;gap:10px}
+  .releases-nav-list{flex-direction:row;max-height:none;overflow-x:auto;overflow-y:hidden;padding:2px 2px 6px;gap:6px;-webkit-overflow-scrolling:touch}
+  .releases-ver-item{flex:0 0 auto;width:auto;min-width:142px;max-width:200px;padding:9px 11px;border-color:var(--line);background:#fff}
+  .releases-ver-preview{-webkit-line-clamp:1}
+  .release-reader{padding:22px 20px;border-radius:14px}
+  .release-reader-head{flex-direction:column;gap:12px}
+  .release-dl-grid{grid-template-columns:1fr}
+  .release-pager{grid-template-columns:1fr}
+  .release-pager-btn.is-next{text-align:left;align-items:flex-start}
+}
+
+@media(max-width:700px){
+  .nav-links{gap:14px}
+  .nav-notes,.nav-terms{display:none}
+}
+
+@media(max-width:360px){
+  .releases-page{width:calc(100% - 32px)}
+}

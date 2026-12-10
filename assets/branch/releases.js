@@ -1,0 +1,810 @@
+(() => {
+  'use strict';
+
+  const API_URL = 'https://api.github.com/repos/paldyn/Branch-releases/releases?per_page=100';
+  const DOWNLOAD_PREFIX = 'https://github.com/paldyn/Branch-releases/releases/download/';
+  const RELEASE_TAG_BASE = 'https://github.com/paldyn/Branch-releases/releases/tag/';
+  const SEMVER_RE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
+
+  const PLATFORM_SPECS = [
+    { key: 'mac-arm64', os: 'mac', title: 'Mac Apple Silicon', sub: 'macOS 11+ · M 시리즈', ext: '.dmg', re: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_aarch64\.dmg$/ },
+    { key: 'mac-x64', os: 'mac', title: 'Mac Intel', sub: 'macOS 11+ · Intel 칩', ext: '.dmg', re: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_x64\.dmg$/ },
+    { key: 'windows-x64', os: 'windows', title: 'Windows 64비트 (x64)', sub: 'Windows 10·11 · Intel / AMD', ext: '.exe', re: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_x64-setup\.exe$/ },
+    { key: 'windows-arm64', os: 'windows', title: 'Windows ARM64', sub: 'Windows 11 · Arm 기반 PC', ext: '.exe', re: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_arm64-setup\.exe$/ },
+  ];
+
+  const els = {
+    metaLatest: document.getElementById('meta-latest'),
+    metaCount: document.getElementById('meta-count'),
+    searchInput: document.getElementById('release-search'),
+    searchClear: document.getElementById('release-search-clear'),
+    searchCount: document.getElementById('release-search-count'),
+    navList: document.getElementById('releases-nav-list'),
+    notice: document.getElementById('release-notice'),
+    reader: document.getElementById('release-reader'),
+    pager: document.getElementById('release-pager'),
+  };
+
+  if (!els.navList || !els.reader) return;
+
+  let releases = [];
+  let selectedVersion = '';
+  let searchQuery = '';
+  let missingRequestedVersion = '';
+
+  function compareSemverDesc(a, b) {
+    const ma = SEMVER_RE.exec(a);
+    const mb = SEMVER_RE.exec(b);
+    if (!ma || !mb) return b.localeCompare(a);
+    for (let i = 1; i <= 3; i += 1) {
+      const diff = Number(mb[i]) - Number(ma[i]);
+      if (diff !== 0) return diff;
+    }
+    if (ma[4] && !mb[4]) return 1;
+    if (!ma[4] && mb[4]) return -1;
+    return (mb[4] || '').localeCompare(ma[4] || '');
+  }
+
+  function normalizeVersion(raw) {
+    if (typeof raw !== 'string') return '';
+    const cleaned = raw.trim().replace(/^#/, '').replace(/^v/i, '');
+    return SEMVER_RE.test(cleaned) ? cleaned : '';
+  }
+
+  function requestedVersionFromLocation() {
+    const hashVer = normalizeVersion(window.location.hash);
+    if (hashVer) return hashVer;
+    const params = new URLSearchParams(window.location.search);
+    return normalizeVersion(params.get('v') || params.get('version') || '');
+  }
+
+  function formatKoreanDate(isoDate) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(isoDate || ''));
+    if (!match) return '';
+    return `${Number(match[1])}년 ${Number(match[2])}월 ${Number(match[3])}일`;
+  }
+
+  function formatShortDate(isoDate) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(isoDate || ''));
+    if (!match) return '';
+    return `${Number(match[2])}월 ${Number(match[3])}일`;
+  }
+
+  function formatBytes(bytes) {
+    if (!bytes || !Number.isFinite(bytes) || bytes <= 0) return '';
+    const mb = bytes / (1024 * 1024);
+    return mb >= 10 ? `${mb.toFixed(1)} MB` : `${mb.toFixed(2)} MB`;
+  }
+
+  function classifySection(title) {
+    const t = title.trim();
+    if (/오류\s*수정|고친\s*점|고친\s*문제|버그/u.test(t)) return 'fix';
+    if (/약관|개인정보|라이선스/u.test(t)) return 'legal';
+    return 'feature';
+  }
+
+  /** Parse release notes markdown into structured title, summary paragraphs, and sections. */
+  function parseReleaseMarkdown(body) {
+    const lines = String(body || '').replace(/\r\n?/g, '\n').split('\n');
+    let title = '';
+    const summaryParagraphs = [];
+    const sections = [];
+    let currentSection = null;
+    let paragraphBuf = [];
+    let listBuf = null;
+
+    const flushParagraph = () => {
+      if (!paragraphBuf.length) return;
+      const text = paragraphBuf.join(' ').trim();
+      paragraphBuf = [];
+      if (!text) return;
+      if (!currentSection) {
+        summaryParagraphs.push(text);
+      } else {
+        currentSection.blocks.push({ type: 'p', text });
+      }
+    };
+
+    const flushList = () => {
+      if (!listBuf) return;
+      if (currentSection) {
+        currentSection.blocks.push(listBuf);
+      } else {
+        currentSection = { title: '주요 변경 사항', kind: 'feature', blocks: [listBuf] };
+        sections.push(currentSection);
+      }
+      listBuf = null;
+    };
+
+    for (const rawLine of lines) {
+      const trimmed = rawLine.trim();
+      if (!trimmed) {
+        flushParagraph();
+        flushList();
+        continue;
+      }
+
+      if (/^#\s+/.test(trimmed) && !title) {
+        flushParagraph();
+        flushList();
+        title = trimmed.replace(/^#\s+/, '').trim();
+        continue;
+      }
+
+      if (/^##\s+/.test(trimmed)) {
+        flushParagraph();
+        flushList();
+        const heading = trimmed.replace(/^##\s+/, '').trim();
+        currentSection = { title: heading, kind: classifySection(heading), blocks: [] };
+        sections.push(currentSection);
+        continue;
+      }
+
+      if (/^###\s+/.test(trimmed)) {
+        flushParagraph();
+        flushList();
+        if (!currentSection) {
+          currentSection = { title: '변경 내용', kind: 'feature', blocks: [] };
+          sections.push(currentSection);
+        }
+        currentSection.blocks.push({ type: 'h4', text: trimmed.replace(/^###\s+/, '').trim() });
+        continue;
+      }
+
+      const ulMatch = /^[-*+]\s+(.*)$/.exec(trimmed);
+      if (ulMatch) {
+        flushParagraph();
+        if (!listBuf || listBuf.type !== 'ul') {
+          flushList();
+          listBuf = { type: 'ul', items: [] };
+        }
+        listBuf.items.push(ulMatch[1].trim());
+        continue;
+      }
+
+      const olMatch = /^\d+\.\s+(.*)$/.exec(trimmed);
+      if (olMatch) {
+        flushParagraph();
+        if (!listBuf || listBuf.type !== 'ol') {
+          flushList();
+          listBuf = { type: 'ol', items: [] };
+        }
+        listBuf.items.push(olMatch[1].trim());
+        continue;
+      }
+
+      if (listBuf && listBuf.items.length > 0 && /^\s{2,}/.test(rawLine)) {
+        listBuf.items[listBuf.items.length - 1] += ' ' + trimmed;
+        continue;
+      }
+
+      flushList();
+      paragraphBuf.push(trimmed);
+    }
+
+    flushParagraph();
+    flushList();
+
+    const topicNames = sections
+      .filter(s => s.kind !== 'legal')
+      .map(s => s.title);
+    const preview = topicNames.length
+      ? topicNames.join(' · ')
+      : (summaryParagraphs[0] || title || '');
+
+    return {
+      title: title || 'Branch 업데이트',
+      summaryParagraphs,
+      sections,
+      preview,
+    };
+  }
+
+  function isSafeHref(url) {
+    return /^https:\/\//i.test(url) || /^mailto:/i.test(url);
+  }
+
+  /** Safely render inline markdown (**bold**, `code`, [label](https://...), and paldyn.com links) via DOM nodes only. */
+  function appendInlineMarkdown(parent, text) {
+    const tokenRe = /(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\(([^)\s]+)\)|https:\/\/[^\s)]+|paldyn\.com\/[A-Za-z0-9/_-]+)/g;
+    let last = 0;
+    let match;
+    while ((match = tokenRe.exec(text)) !== null) {
+      if (match.index > last) {
+        parent.appendChild(document.createTextNode(text.slice(last, match.index)));
+      }
+      const token = match[0];
+      if (token.startsWith('`') && token.endsWith('`')) {
+        const code = document.createElement('code');
+        code.textContent = token.slice(1, -1);
+        parent.appendChild(code);
+      } else if (token.startsWith('**') && token.endsWith('**')) {
+        const strong = document.createElement('strong');
+        strong.textContent = token.slice(2, -2);
+        parent.appendChild(strong);
+      } else if (token.startsWith('[')) {
+        const split = token.indexOf('](');
+        const label = token.slice(1, split);
+        const href = token.slice(split + 2, -1);
+        if (isSafeHref(href)) {
+          const a = document.createElement('a');
+          a.href = href;
+          a.textContent = label;
+          if (/^https:/i.test(href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+          parent.appendChild(a);
+        } else {
+          parent.appendChild(document.createTextNode(label));
+        }
+      } else if (token.startsWith('https://') || token.startsWith('paldyn.com/')) {
+        const cleaned = token.replace(/[.,;:!?]+$/, '');
+        const trailing = token.slice(cleaned.length);
+        const href = cleaned.startsWith('https://') ? cleaned : `https://${cleaned}`;
+        const a = document.createElement('a');
+        a.href = href;
+        a.textContent = cleaned;
+        if (!cleaned.startsWith('paldyn.com/branch/terms')) {
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        }
+        parent.appendChild(a);
+        if (trailing) parent.appendChild(document.createTextNode(trailing));
+      }
+      last = tokenRe.lastIndex;
+    }
+    if (last < text.length) {
+      parent.appendChild(document.createTextNode(text.slice(last)));
+    }
+  }
+
+  function normalizeRelease(raw) {
+    if (!raw || raw.draft || raw.prerelease) return null;
+    const tag = String(raw.tag || raw.tag_name || '').trim();
+    const version = normalizeVersion(raw.version || tag);
+    if (!version) return null;
+
+    let downloads = {};
+    if (raw.downloads && typeof raw.downloads === 'object' && !Array.isArray(raw.downloads)) {
+      downloads = raw.downloads;
+    } else if (Array.isArray(raw.assets)) {
+      for (const asset of raw.assets) {
+        if (!asset || typeof asset.name !== 'string' || typeof asset.browser_download_url !== 'string') continue;
+        if (!asset.browser_download_url.startsWith(DOWNLOAD_PREFIX) || !asset.browser_download_url.endsWith('/' + asset.name)) continue;
+        for (const spec of PLATFORM_SPECS) {
+          if (spec.re.test(asset.name)) {
+            downloads[spec.key] = { name: asset.name, url: asset.browser_download_url, size: Number(asset.size) || 0 };
+          }
+        }
+      }
+    }
+
+    const body = String(raw.body || '').replace(/\r\n?/g, '\n').trim();
+    const parsed = parseReleaseMarkdown(body);
+    return {
+      version,
+      tag: `v${version}`,
+      name: String(raw.name || `Branch ${version}`).trim(),
+      publishedAt: String(raw.publishedAt || raw.published_at || raw.created_at || '').slice(0, 10),
+      body,
+      parsed,
+      url: `${RELEASE_TAG_BASE}v${version}`,
+      downloads,
+      searchHaystack: `${version} v${version} ${parsed.title} ${body}`.toLowerCase(),
+    };
+  }
+
+  function mergeReleases(baseList, incomingList) {
+    const byVersion = new Map();
+    for (const item of baseList) byVersion.set(item.version, item);
+    for (const raw of incomingList) {
+      const normalized = normalizeRelease(raw);
+      if (normalized) byVersion.set(normalized.version, normalized);
+    }
+    return [...byVersion.values()].sort((a, b) => compareSemverDesc(a.version, b.version));
+  }
+
+  function createSvgIcon(kind) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    if (kind === 'mac') {
+      svg.setAttribute('fill', 'currentColor');
+      svg.setAttribute('class', 'release-dl-icon');
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', 'M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701');
+      svg.appendChild(p);
+    } else if (kind === 'windows') {
+      svg.setAttribute('fill', 'currentColor');
+      svg.setAttribute('class', 'release-dl-icon');
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', 'M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z');
+      svg.appendChild(p);
+    } else if (kind === 'link') {
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '2');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      const p1 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p1.setAttribute('d', 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71');
+      const p2 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p2.setAttribute('d', 'M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71');
+      svg.append(p1, p2);
+    } else if (kind === 'check') {
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '2.3');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', 'M20 6 9 17l-5-5');
+      svg.appendChild(p);
+    }
+    return svg;
+  }
+
+  function filteredReleases() {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return releases;
+    const terms = q.split(/\s+/).filter(Boolean);
+    return releases.filter(r => terms.every(term => r.searchHaystack.includes(term)));
+  }
+
+  function updateMeta() {
+    if (!releases.length) return;
+    if (els.metaLatest) els.metaLatest.textContent = releases[0].tag;
+    if (els.metaCount) els.metaCount.textContent = `${releases.length}개`;
+  }
+
+  function renderSidebar() {
+    const list = filteredReleases();
+    const q = searchQuery.trim();
+    if (els.searchClear) els.searchClear.hidden = !q;
+    if (els.searchCount) {
+      els.searchCount.hidden = !q;
+      els.searchCount.textContent = q ? `${list.length}개 버전 일치` : '';
+    }
+
+    els.navList.textContent = '';
+    if (!list.length) {
+      const empty = document.createElement('div');
+      empty.className = 'releases-nav-empty';
+      empty.textContent = '검색 조건과 일치하는 릴리즈가 없습니다.';
+      els.navList.appendChild(empty);
+      return;
+    }
+
+    const latestVersion = releases[0]?.version;
+    const frag = document.createDocumentFragment();
+    for (const rel of list) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `releases-ver-item${rel.version === selectedVersion ? ' is-active' : ''}`;
+      btn.dataset.version = rel.version;
+      btn.setAttribute('aria-current', rel.version === selectedVersion ? 'true' : 'false');
+
+      const top = document.createElement('div');
+      top.className = 'releases-ver-top';
+
+      const tag = document.createElement('span');
+      tag.className = 'releases-ver-tag';
+      tag.textContent = rel.tag;
+      top.appendChild(tag);
+
+      if (rel.version === latestVersion) {
+        const badge = document.createElement('span');
+        badge.className = 'releases-ver-badge';
+        badge.textContent = '최신';
+        top.appendChild(badge);
+      } else if (rel.publishedAt) {
+        const date = document.createElement('span');
+        date.className = 'releases-ver-date';
+        date.textContent = formatShortDate(rel.publishedAt);
+        top.appendChild(date);
+      }
+
+      const preview = document.createElement('span');
+      preview.className = 'releases-ver-preview';
+      preview.textContent = rel.parsed.preview;
+
+      btn.append(top, preview);
+      btn.addEventListener('click', () => selectVersion(rel.version, { updateHash: true, scrollReader: true }));
+      frag.appendChild(btn);
+    }
+    els.navList.appendChild(frag);
+  }
+
+  function scrollActiveSidebarItemIntoView() {
+    const active = els.navList.querySelector('.releases-ver-item.is-active');
+    if (active && typeof active.scrollIntoView === 'function') {
+      active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+  }
+
+  function renderNotice() {
+    if (!els.notice) return;
+    if (!missingRequestedVersion) {
+      els.notice.hidden = true;
+      els.notice.textContent = '';
+      return;
+    }
+    els.notice.hidden = false;
+    els.notice.textContent = '';
+    const msg = document.createElement('span');
+    msg.append('요청한 버전 ');
+    const strong = document.createElement('strong');
+    strong.textContent = `v${missingRequestedVersion}`;
+    msg.append(strong, ' 릴리즈 노트를 아직 찾지 못해 최신 릴리즈를 보여 드립니다.');
+    els.notice.appendChild(msg);
+  }
+
+  function renderReader() {
+    els.reader.textContent = '';
+    if (els.pager) els.pager.textContent = '';
+
+    if (!releases.length) {
+      const empty = document.createElement('div');
+      empty.className = 'release-empty';
+      empty.textContent = '릴리즈 노트를 불러오는 중입니다…';
+      els.reader.appendChild(empty);
+      return;
+    }
+
+    const index = releases.findIndex(r => r.version === selectedVersion);
+    const rel = index >= 0 ? releases[index] : releases[0];
+    const isLatest = rel.version === releases[0].version;
+
+    document.title = `Branch ${rel.tag} 릴리즈 노트 — PALDYN`;
+
+    // 1. Reader Header
+    const head = document.createElement('div');
+    head.className = 'release-reader-head';
+
+    const headLeft = document.createElement('div');
+    headLeft.className = 'release-head-left';
+
+    const verRow = document.createElement('div');
+    verRow.className = 'release-version-row';
+
+    const verEl = document.createElement('span');
+    verEl.className = 'release-version';
+    verEl.textContent = rel.tag;
+    verRow.appendChild(verEl);
+
+    const pill = document.createElement('span');
+    pill.className = `release-pill ${isLatest ? 'release-pill-latest' : 'release-pill-archive'}`;
+    pill.textContent = isLatest ? '최신 베타' : '이전 버전';
+    verRow.appendChild(pill);
+
+    const titleEl = document.createElement('h2');
+    titleEl.className = 'release-title';
+    titleEl.textContent = rel.parsed.title;
+
+    const submeta = document.createElement('div');
+    submeta.className = 'release-submeta';
+    const metaParts = [];
+    if (rel.publishedAt) metaParts.push(`배포일 ${formatKoreanDate(rel.publishedAt)}`);
+    const availPlatforms = PLATFORM_SPECS.filter(spec => rel.downloads[spec.key]);
+    const hasMac = availPlatforms.some(p => p.os === 'mac');
+    const hasWin = availPlatforms.some(p => p.os === 'windows');
+    if (hasMac && hasWin) metaParts.push('macOS · Windows');
+    else if (hasMac) metaParts.push('macOS');
+    else if (hasWin) metaParts.push('Windows');
+    metaParts.forEach((part, idx) => {
+      if (idx > 0) {
+        const dot = document.createElement('span');
+        dot.className = 'release-submeta-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        submeta.appendChild(dot);
+      }
+      const span = document.createElement('span');
+      span.textContent = part;
+      submeta.appendChild(span);
+    });
+
+    headLeft.append(verRow, titleEl, submeta);
+
+    // Copy Permalink Button
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'release-copy-btn';
+    copyBtn.setAttribute('aria-label', `${rel.tag} 릴리즈 노트 링크 복사`);
+    const copyText = document.createElement('span');
+    copyText.textContent = '링크 복사';
+    copyBtn.append(createSvgIcon('link'), copyText);
+    let copyTimer = null;
+    copyBtn.addEventListener('click', async () => {
+      const shareUrl = `https://paldyn.com/branch/releases/#${rel.tag}`;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+      } catch {
+        // Ignore clipboard errors in non-secure local previews
+      }
+      copyBtn.classList.add('is-copied');
+      copyBtn.replaceChildren(createSvgIcon('check'), Object.assign(document.createElement('span'), { textContent: '복사됨' }));
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        copyBtn.classList.remove('is-copied');
+        copyBtn.replaceChildren(createSvgIcon('link'), Object.assign(document.createElement('span'), { textContent: '링크 복사' }));
+      }, 2000);
+    });
+
+    head.append(headLeft, copyBtn);
+    els.reader.appendChild(head);
+
+    // 2. Lead Summary Box
+    if (rel.parsed.summaryParagraphs.length) {
+      const summaryBox = document.createElement('div');
+      summaryBox.className = 'release-summary';
+      for (const para of rel.parsed.summaryParagraphs) {
+        const p = document.createElement('p');
+        appendInlineMarkdown(p, para);
+        summaryBox.appendChild(p);
+      }
+      els.reader.appendChild(summaryBox);
+    }
+
+    // 3. Section Quick-Jump Chips (when 2+ sections exist)
+    if (rel.parsed.sections.length >= 2) {
+      const toc = document.createElement('nav');
+      toc.className = 'release-toc';
+      toc.setAttribute('aria-label', `${rel.tag} 변경 항목 바로가기`);
+      rel.parsed.sections.forEach((sec, idx) => {
+        const anchor = document.createElement('a');
+        anchor.href = `#sec-${idx}`;
+        const dot = document.createElement('span');
+        dot.className = `release-toc-dot${sec.kind === 'fix' ? ' is-fix' : sec.kind === 'legal' ? ' is-legal' : ''}`;
+        dot.setAttribute('aria-hidden', 'true');
+        anchor.append(dot, document.createTextNode(sec.title));
+        anchor.addEventListener('click', event => {
+          event.preventDefault();
+          const target = document.getElementById(`sec-${idx}`);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        toc.appendChild(anchor);
+      });
+      els.reader.appendChild(toc);
+    }
+
+    // 4. Sections Body
+    const bodyWrap = document.createElement('div');
+    bodyWrap.className = 'release-body';
+    rel.parsed.sections.forEach((sec, idx) => {
+      const sectionEl = document.createElement('section');
+      sectionEl.className = 'release-section';
+      sectionEl.id = `sec-${idx}`;
+
+      const h3 = document.createElement('h3');
+      const dot = document.createElement('span');
+      dot.className = `release-sec-dot${sec.kind === 'fix' ? ' is-fix' : sec.kind === 'legal' ? ' is-legal' : ''}`;
+      dot.setAttribute('aria-hidden', 'true');
+      h3.append(dot, document.createTextNode(sec.title));
+      sectionEl.appendChild(h3);
+
+      for (const block of sec.blocks) {
+        if (block.type === 'h4') {
+          const h4 = document.createElement('h4');
+          appendInlineMarkdown(h4, block.text);
+          sectionEl.appendChild(h4);
+        } else if (block.type === 'p') {
+          const p = document.createElement('p');
+          appendInlineMarkdown(p, block.text);
+          sectionEl.appendChild(p);
+        } else if (block.type === 'ul' || block.type === 'ol') {
+          const listEl = document.createElement(block.type);
+          for (const itemText of block.items) {
+            const li = document.createElement('li');
+            appendInlineMarkdown(li, itemText);
+            listEl.appendChild(li);
+          }
+          sectionEl.appendChild(listEl);
+        }
+      }
+      bodyWrap.appendChild(sectionEl);
+    });
+    els.reader.appendChild(bodyWrap);
+
+    // 5. Downloads Bar
+    const dlSection = document.createElement('div');
+    dlSection.className = 'release-downloads';
+
+    const dlHead = document.createElement('div');
+    dlHead.className = 'release-downloads-head';
+    const dlHeading = document.createElement('strong');
+    dlHeading.textContent = `${rel.tag} 설치 파일 내려받기`;
+    const ghLink = document.createElement('a');
+    ghLink.className = 'release-gh-link';
+    ghLink.href = rel.url;
+    ghLink.target = '_blank';
+    ghLink.rel = 'noopener noreferrer';
+    ghLink.textContent = 'GitHub Releases에서 보기 ↗';
+    dlHead.append(dlHeading, ghLink);
+    dlSection.appendChild(dlHead);
+
+    if (availPlatforms.length) {
+      const grid = document.createElement('div');
+      grid.className = 'release-dl-grid';
+      for (const spec of availPlatforms) {
+        const asset = rel.downloads[spec.key];
+        const card = document.createElement('a');
+        card.className = 'release-dl-card';
+        card.href = asset.url;
+
+        const info = document.createElement('span');
+        info.className = 'release-dl-info';
+        info.appendChild(createSvgIcon(spec.os));
+
+        const copy = document.createElement('span');
+        copy.className = 'release-dl-copy';
+        const t = document.createElement('span');
+        t.className = 'release-dl-title';
+        t.textContent = spec.title;
+        const sub = document.createElement('span');
+        sub.className = 'release-dl-sub';
+        const sizeLabel = formatBytes(asset.size);
+        sub.textContent = sizeLabel ? `${spec.sub} · ${sizeLabel}` : spec.sub;
+        copy.append(t, sub);
+        info.appendChild(copy);
+
+        const ext = document.createElement('span');
+        ext.className = 'release-dl-ext';
+        ext.textContent = spec.ext;
+
+        card.append(info, ext);
+        grid.appendChild(card);
+      }
+      dlSection.appendChild(grid);
+    }
+    els.reader.appendChild(dlSection);
+
+    // 6. Prev / Next Pager
+    if (els.pager) {
+      const older = releases[index + 1] || null;
+      const newer = index > 0 ? releases[index - 1] : null;
+
+      const prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'release-pager-btn is-prev';
+      prevBtn.disabled = !older;
+      const prevDir = document.createElement('span');
+      prevDir.className = 'release-pager-dir';
+      prevDir.textContent = older ? '← 이전 버전' : '가장 처음 버전입니다';
+      const prevVer = document.createElement('span');
+      prevVer.className = 'release-pager-ver';
+      prevVer.textContent = older ? `${older.tag} · ${formatShortDate(older.publishedAt)}` : '—';
+      prevBtn.append(prevDir, prevVer);
+      if (older) prevBtn.addEventListener('click', () => selectVersion(older.version, { updateHash: true, scrollReader: true }));
+
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'release-pager-btn is-next';
+      nextBtn.disabled = !newer;
+      const nextDir = document.createElement('span');
+      nextDir.className = 'release-pager-dir';
+      nextDir.textContent = newer ? '다음 버전 →' : '가장 최신 버전입니다';
+      const nextVer = document.createElement('span');
+      nextVer.className = 'release-pager-ver';
+      nextVer.textContent = newer ? `${newer.tag} · ${formatShortDate(newer.publishedAt)}` : '—';
+      nextBtn.append(nextDir, nextVer);
+      if (newer) nextBtn.addEventListener('click', () => selectVersion(newer.version, { updateHash: true, scrollReader: true }));
+
+      els.pager.append(prevBtn, nextBtn);
+    }
+  }
+
+  function selectVersion(version, { updateHash = false, scrollReader = false } = {}) {
+    if (!releases.length) return;
+    const exists = releases.some(r => r.version === version);
+    if (exists) {
+      selectedVersion = version;
+      missingRequestedVersion = '';
+    } else {
+      selectedVersion = releases[0].version;
+      missingRequestedVersion = version || '';
+    }
+
+    if (updateHash && exists) {
+      const nextHash = `#v${selectedVersion}`;
+      if (window.location.hash !== nextHash) {
+        history.replaceState(null, '', `${window.location.pathname}${nextHash}`);
+      }
+    }
+
+    renderNotice();
+    renderSidebar();
+    renderReader();
+    scrollActiveSidebarItemIntoView();
+
+    if (scrollReader && typeof els.reader.scrollIntoView === 'function') {
+      const rect = els.reader.getBoundingClientRect();
+      if (rect.top < 0 || window.innerWidth <= 780) {
+        els.reader.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+
+  function applyLocationSelection() {
+    const requested = requestedVersionFromLocation();
+    if (requested) {
+      selectVersion(requested, { updateHash: false, scrollReader: false });
+    } else if (releases.length) {
+      selectVersion(releases[0].version, { updateHash: false, scrollReader: false });
+    }
+  }
+
+  // Wire search input
+  if (els.searchInput) {
+    els.searchInput.addEventListener('input', () => {
+      searchQuery = els.searchInput.value;
+      renderSidebar();
+    });
+    els.searchInput.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && searchQuery) {
+        searchQuery = '';
+        els.searchInput.value = '';
+        renderSidebar();
+      }
+    });
+  }
+  if (els.searchClear) {
+    els.searchClear.addEventListener('click', () => {
+      searchQuery = '';
+      if (els.searchInput) {
+        els.searchInput.value = '';
+        els.searchInput.focus();
+      }
+      renderSidebar();
+    });
+  }
+
+  window.addEventListener('hashchange', () => {
+    const requested = requestedVersionFromLocation();
+    if (requested && requested !== selectedVersion) {
+      selectVersion(requested, { updateHash: false, scrollReader: true });
+    }
+  });
+
+  // 1) Instant render from static snapshot
+  const snapshot = Array.isArray(window.BRANCH_RELEASES_SNAPSHOT) ? window.BRANCH_RELEASES_SNAPSHOT : [];
+  releases = mergeReleases([], snapshot);
+  updateMeta();
+  applyLocationSelection();
+
+  // 2) Live refresh from GitHub Releases API (picks up newly published versions automatically without site redeploy)
+  (async () => {
+    let timer;
+    try {
+      const controller = new AbortController();
+      timer = setTimeout(() => controller.abort(), 5000);
+      const response = await fetch(API_URL, {
+        headers: { Accept: 'application/vnd.github+json' },
+        credentials: 'omit',
+        signal: controller.signal,
+      });
+      if (!response.ok) return;
+      const live = await response.json();
+      if (!Array.isArray(live) || !live.length) return;
+      const merged = mergeReleases(releases, live);
+      const prevTop = releases[0]?.version;
+      const prevLen = releases.length;
+      const prevSelectedMissing = !!missingRequestedVersion;
+      releases = merged;
+      updateMeta();
+      const requested = requestedVersionFromLocation();
+      if (requested && prevSelectedMissing && releases.some(r => r.version === requested)) {
+        selectVersion(requested, { updateHash: false, scrollReader: false });
+      } else if (releases.length !== prevLen || releases[0]?.version !== prevTop) {
+        if (!requested && prevTop === selectedVersion) {
+          selectedVersion = releases[0].version;
+        }
+        renderNotice();
+        renderSidebar();
+        renderReader();
+      }
+    } catch {
+      // Static snapshot already rendered cleanly
+    } finally {
+      clearTimeout(timer);
+    }
+  })();
+})();

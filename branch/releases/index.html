@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Branch 릴리즈 노트 — PALDYN</title>
+  <meta name="description" content="Branch 데스크톱 Git 클라이언트(macOS·Windows)의 버전별 업데이트 기록과 새 기능, 오류 수정, 설치 파일 다운로드 안내입니다.">
+  <meta name="theme-color" content="#f8f9fc">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://paldyn.com/branch/releases/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="Branch">
+  <meta property="og:title" content="Branch 릴리즈 노트 — PALDYN">
+  <meta property="og:description" content="Branch 데스크톱 Git 클라이언트의 버전별 새 기능, 개선 사항, 오류 수정과 설치 파일을 한곳에서 확인하세요.">
+  <meta property="og:url" content="https://paldyn.com/branch/releases/">
+  <meta property="og:image" content="https://paldyn.com/assets/branch/workspace-preview.png">
+  <link rel="icon" href="../../assets/branch/favicon.png?v=20261007-full-icon" type="image/png" sizes="128x128">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/complete/WantedSansVariable.min.css">
+  <link rel="stylesheet" href="../../assets/branch/landing.css?v=20261117-violet-four-platforms">
+  <link rel="stylesheet" href="../../assets/branch/releases.css?v=20261211-initial">
+  <script defer src="../../assets/branch/releases-data.js?v=20261211-initial"></script>
+  <script defer src="../../assets/branch/releases.js?v=20261211-initial"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Branch 주 메뉴">
+      <a class="brand" href="../" aria-label="Branch 소개 홈"><img src="../../assets/products/branch-mark.png" alt="" width="256" height="256"><span>Branch</span></a>
+      <div class="nav-links">
+        <a class="nav-home" href="../">소개</a>
+        <a class="nav-notes" href="./" aria-current="page">릴리즈 노트</a>
+        <a class="nav-terms" href="../terms/">이용약관</a>
+        <a class="nav-release" href="../#release">다운로드 <span aria-hidden="true">↓</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="releases-page">
+    <header class="releases-head">
+      <p class="eyebrow">BRANCH 릴리즈 노트</p>
+      <h1>업데이트 기록</h1>
+      <p class="releases-head-sub">버전마다 새로 더해진 기능과 다듬은 세부 사항, 오류 수정을 정리했습니다.</p>
+      <dl class="releases-meta">
+        <div><dt>최신 버전</dt><dd id="meta-latest" class="releases-meta-ver">v0.14.0</dd></div>
+        <div><dt>전체 릴리즈</dt><dd id="meta-count">—</dd></div>
+        <div><dt>지원 플랫폼</dt><dd>macOS (Apple Silicon · Intel) · Windows (x64 · ARM64)</dd></div>
+      </dl>
+    </header>
+
+    <div class="releases-layout">
+      <aside class="releases-sidebar" aria-label="버전 목차">
+        <div class="releases-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="release-search" type="search" placeholder="버전 또는 기능 검색…" aria-label="릴리즈 버전 또는 내용 검색" autocomplete="off">
+          <button id="release-search-clear" class="releases-search-clear" type="button" aria-label="검색어 지우기" hidden>×</button>
+        </div>
+        <div id="release-search-count" class="releases-search-count" aria-live="polite" hidden></div>
+        <nav id="releases-nav-list" class="releases-nav-list" aria-label="버전 목록"></nav>
+      </aside>
+
+      <div class="release-main">
+        <div id="release-notice" class="release-notice" role="status" hidden></div>
+        <article id="release-reader" class="release-reader" aria-live="polite">
+          <div class="release-empty">릴리즈 노트를 불러오는 중입니다…</div>
+        </article>
+        <nav id="release-pager" class="release-pager" aria-label="이전·다음 버전 이동"></nav>
+      </div>
+    </div>
+
+    <noscript>
+      <div class="release-notice" style="margin-top:24px;">
+        <span>JavaScript가 꺼져 있어 <a href="https://github.com/paldyn/Branch-releases/releases" target="_blank" rel="noopener noreferrer">GitHub Releases 페이지</a>에서 전체 릴리즈 노트를 확인할 수 있습니다.</span>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer container">
+    <a class="footer-brand" href="../">Branch <span>by PALDYN</span></a>
+    <div class="footer-links">
+      <a href="../../">PALDYN</a>
+      <a href="../">소개</a>
+      <a href="../terms/">이용약관</a>
+      <a href="mailto:support@paldyn.com?subject=Branch">문의</a>
+      <span>© 2026 PALDYN</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -15,7 +15,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .brand{display:inline-flex;align-items:center;gap:10px;font-size:26px;letter-spacing:-.9px;font-weight:700}
 .brand img{width:35px;height:35px;flex:none;object-fit:contain}
 .nav-links{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:500}
-.nav-links a{transition:color .2s}
+.nav-links a{white-space:nowrap;transition:color .2s}
 .nav-links a:hover{color:var(--violet)}
 .nav-release{display:inline-flex;align-items:center;gap:14px;padding:11px 16px;border:1px solid var(--violet);border-radius:7px;background:var(--violet);color:#fff}
 .nav-links .nav-release:hover{background:var(--violet);border-color:var(--violet);color:#fff;box-shadow:0 5px 14px rgba(var(--violet-rgb),.18)}
