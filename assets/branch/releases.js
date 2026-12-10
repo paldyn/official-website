@@ -9,7 +9,7 @@
   const PLATFORM_SPECS = [
     { key: 'mac-arm64', os: 'mac', title: 'Mac Apple Silicon', sub: 'macOS 11+ · M 시리즈', ext: '.dmg', re: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_aarch64\.dmg$/ },
     { key: 'mac-x64', os: 'mac', title: 'Mac Intel', sub: 'macOS 11+ · Intel 칩', ext: '.dmg', re: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_x64\.dmg$/ },
-    { key: 'windows-x64', os: 'windows', title: 'Windows 64비트 (x64)', sub: 'Windows 10·11 · Intel / AMD', ext: '.exe', re: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_x64-setup\.exe$/ },
+    { key: 'windows-x64', os: 'windows', title: 'Windows x64', sub: 'Windows 10·11 · Intel / AMD', ext: '.exe', re: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_x64-setup\.exe$/ },
     { key: 'windows-arm64', os: 'windows', title: 'Windows ARM64', sub: 'Windows 11 · Arm 기반 PC', ext: '.exe', re: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_arm64-setup\.exe$/ },
   ];
 
@@ -23,6 +23,8 @@
     notice: document.getElementById('release-notice'),
     reader: document.getElementById('release-reader'),
     pager: document.getElementById('release-pager'),
+    tocRail: document.getElementById('release-toc-rail'),
+    tocList: document.getElementById('release-toc-list'),
   };
 
   if (!els.navList || !els.reader) return;
@@ -31,6 +33,9 @@
   let selectedVersion = '';
   let searchQuery = '';
   let missingRequestedVersion = '';
+  let activeTocIndex = 0;
+  let tocLockUntil = 0;
+  let scrollSpyRaf = 0;
 
   function compareSemverDesc(a, b) {
     const ma = SEMVER_RE.exec(a);
@@ -307,19 +312,7 @@
     svg.setAttribute('viewBox', '0 0 24 24');
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('focusable', 'false');
-    if (kind === 'mac') {
-      svg.setAttribute('fill', 'currentColor');
-      svg.setAttribute('class', 'release-dl-icon');
-      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      p.setAttribute('d', 'M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701');
-      svg.appendChild(p);
-    } else if (kind === 'windows') {
-      svg.setAttribute('fill', 'currentColor');
-      svg.setAttribute('class', 'release-dl-icon');
-      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      p.setAttribute('d', 'M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z');
-      svg.appendChild(p);
-    } else if (kind === 'link') {
+    if (kind === 'link') {
       svg.setAttribute('fill', 'none');
       svg.setAttribute('stroke', 'currentColor');
       svg.setAttribute('stroke-width', '2');
@@ -341,6 +334,86 @@
       svg.appendChild(p);
     }
     return svg;
+  }
+
+  function setActiveTocIndex(nextIdx) {
+    if (!els.tocList) return;
+    activeTocIndex = nextIdx;
+    const links = els.tocList.querySelectorAll('.release-toc-link');
+    links.forEach((link, idx) => {
+      const isCurrent = idx === nextIdx;
+      link.classList.toggle('is-active', isCurrent);
+      if (isCurrent) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  function syncTocScrollSpy() {
+    scrollSpyRaf = 0;
+    if (!els.tocRail || els.tocRail.hidden || !els.tocList) return;
+    if (Date.now() < tocLockUntil) return;
+    const sections = els.reader.querySelectorAll('.release-section');
+    if (!sections.length) return;
+
+    const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+    if (nearBottom) {
+      setActiveTocIndex(sections.length - 1);
+      return;
+    }
+
+    let current = 0;
+    const threshold = 132;
+    sections.forEach((sec, idx) => {
+      if (sec.getBoundingClientRect().top <= threshold) {
+        current = idx;
+      }
+    });
+    if (current !== activeTocIndex) {
+      setActiveTocIndex(current);
+    }
+  }
+
+  function scheduleTocScrollSpy() {
+    if (scrollSpyRaf) return;
+    scrollSpyRaf = window.requestAnimationFrame(syncTocScrollSpy);
+  }
+
+  function renderTocRail(rel) {
+    if (!els.tocRail || !els.tocList) return;
+    els.tocList.textContent = '';
+    const sections = rel?.parsed?.sections || [];
+    if (!sections.length) {
+      els.tocRail.hidden = true;
+      return;
+    }
+
+    els.tocRail.hidden = false;
+    const frag = document.createDocumentFragment();
+    sections.forEach((sec, idx) => {
+      const anchor = document.createElement('a');
+      anchor.className = `release-toc-link${idx === 0 ? ' is-active' : ''}`;
+      anchor.href = `#sec-${idx}`;
+      if (idx === 0) anchor.setAttribute('aria-current', 'location');
+
+      const dot = document.createElement('span');
+      dot.className = `release-toc-dot${sec.kind === 'fix' ? ' is-fix' : sec.kind === 'legal' ? ' is-legal' : ''}`;
+      dot.setAttribute('aria-hidden', 'true');
+
+      const label = document.createElement('span');
+      label.textContent = sec.title;
+
+      anchor.append(dot, label);
+      anchor.addEventListener('click', event => {
+        event.preventDefault();
+        const target = document.getElementById(`sec-${idx}`);
+        tocLockUntil = Date.now() + 650;
+        setActiveTocIndex(idx);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      frag.appendChild(anchor);
+    });
+    els.tocList.appendChild(frag);
+    activeTocIndex = 0;
   }
 
   function filteredReleases() {
@@ -416,8 +489,22 @@
 
   function scrollActiveSidebarItemIntoView() {
     const active = els.navList.querySelector('.releases-ver-item.is-active');
-    if (active && typeof active.scrollIntoView === 'function') {
-      active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (!active) return;
+    if (window.innerWidth <= 780) {
+      const targetLeft = active.offsetLeft - 8;
+      if (targetLeft < els.navList.scrollLeft || targetLeft + active.offsetWidth > els.navList.scrollLeft + els.navList.clientWidth) {
+        els.navList.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+      }
+      return;
+    }
+    const itemTop = active.offsetTop;
+    const itemBottom = itemTop + active.offsetHeight;
+    const viewTop = els.navList.scrollTop;
+    const viewBottom = viewTop + els.navList.clientHeight;
+    if (itemTop < viewTop) {
+      els.navList.scrollTop = Math.max(0, itemTop - 8);
+    } else if (itemBottom > viewBottom) {
+      els.navList.scrollTop = itemBottom - els.navList.clientHeight + 8;
     }
   }
 
@@ -443,6 +530,7 @@
     if (els.pager) els.pager.textContent = '';
 
     if (!releases.length) {
+      if (els.tocRail) els.tocRail.hidden = true;
       const empty = document.createElement('div');
       empty.className = 'release-empty';
       empty.textContent = '릴리즈 노트를 불러오는 중입니다…';
@@ -501,6 +589,21 @@
       span.textContent = part;
       submeta.appendChild(span);
     });
+    if (rel.url) {
+      if (metaParts.length) {
+        const dot = document.createElement('span');
+        dot.className = 'release-submeta-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        submeta.appendChild(dot);
+      }
+      const ghLink = document.createElement('a');
+      ghLink.className = 'release-submeta-link';
+      ghLink.href = rel.url;
+      ghLink.target = '_blank';
+      ghLink.rel = 'noopener noreferrer';
+      ghLink.textContent = 'GitHub Releases ↗';
+      submeta.appendChild(ghLink);
+    }
 
     headLeft.append(verRow, titleEl, submeta);
 
@@ -544,10 +647,10 @@
       els.reader.appendChild(summaryBox);
     }
 
-    // 3. Section Quick-Jump Chips (when 2+ sections exist)
+    // 3. Responsive Inline Section Quick-Jump Chips (hidden on wide desktop where right sticky TOC rail is shown)
     if (rel.parsed.sections.length >= 2) {
       const toc = document.createElement('nav');
-      toc.className = 'release-toc';
+      toc.className = 'release-toc-inline';
       toc.setAttribute('aria-label', `${rel.tag} 변경 항목 바로가기`);
       rel.parsed.sections.forEach((sec, idx) => {
         const anchor = document.createElement('a');
@@ -565,6 +668,8 @@
       });
       els.reader.appendChild(toc);
     }
+
+    renderTocRail(rel);
 
     // 4. Sections Body
     const bodyWrap = document.createElement('div');
@@ -604,58 +709,35 @@
     });
     els.reader.appendChild(bodyWrap);
 
-    // 5. Downloads Bar
-    const dlSection = document.createElement('div');
-    dlSection.className = 'release-downloads';
-
-    const dlHead = document.createElement('div');
-    dlHead.className = 'release-downloads-head';
-    const dlHeading = document.createElement('strong');
-    dlHeading.textContent = `${rel.tag} 설치 파일 내려받기`;
-    const ghLink = document.createElement('a');
-    ghLink.className = 'release-gh-link';
-    ghLink.href = rel.url;
-    ghLink.target = '_blank';
-    ghLink.rel = 'noopener noreferrer';
-    ghLink.textContent = 'GitHub Releases에서 보기 ↗';
-    dlHead.append(dlHeading, ghLink);
-    dlSection.appendChild(dlHead);
-
+    // 5. Compact Inline Downloads Bar
     if (availPlatforms.length) {
-      const grid = document.createElement('div');
-      grid.className = 'release-dl-grid';
+      const dlSection = document.createElement('div');
+      dlSection.className = 'release-downloads';
+      dlSection.setAttribute('aria-label', `${rel.tag} 설치 파일`);
+
+      const dlLabel = document.createElement('span');
+      dlLabel.className = 'release-downloads-label';
+      dlLabel.textContent = `${rel.tag} 설치 파일`;
+      dlSection.appendChild(dlLabel);
+
       for (const spec of availPlatforms) {
         const asset = rel.downloads[spec.key];
-        const card = document.createElement('a');
-        card.className = 'release-dl-card';
-        card.href = asset.url;
-
-        const info = document.createElement('span');
-        info.className = 'release-dl-info';
-        info.appendChild(createSvgIcon(spec.os));
-
-        const copy = document.createElement('span');
-        copy.className = 'release-dl-copy';
-        const t = document.createElement('span');
-        t.className = 'release-dl-title';
-        t.textContent = spec.title;
-        const sub = document.createElement('span');
-        sub.className = 'release-dl-sub';
+        const btn = document.createElement('a');
+        btn.className = 'release-dl-btn';
+        btn.href = asset.url;
         const sizeLabel = formatBytes(asset.size);
-        sub.textContent = sizeLabel ? `${spec.sub} · ${sizeLabel}` : spec.sub;
-        copy.append(t, sub);
-        info.appendChild(copy);
+        const detail = sizeLabel ? `${spec.title} (${spec.sub} · ${sizeLabel})` : `${spec.title} (${spec.sub})`;
+        btn.title = detail;
+        btn.setAttribute('aria-label', `${rel.tag} ${detail} 다운로드`);
 
-        const ext = document.createElement('span');
-        ext.className = 'release-dl-ext';
+        const ext = document.createElement('code');
         ext.textContent = spec.ext;
 
-        card.append(info, ext);
-        grid.appendChild(card);
+        btn.append(document.createTextNode(`${spec.title} `), ext);
+        dlSection.appendChild(btn);
       }
-      dlSection.appendChild(grid);
+      els.reader.appendChild(dlSection);
     }
-    els.reader.appendChild(dlSection);
 
     // 6. Prev / Next Pager
     if (els.pager) {
@@ -756,6 +838,9 @@
       renderSidebar();
     });
   }
+
+  window.addEventListener('scroll', scheduleTocScrollSpy, { passive: true });
+  window.addEventListener('resize', scheduleTocScrollSpy, { passive: true });
 
   window.addEventListener('hashchange', () => {
     const requested = requestedVersionFromLocation();
