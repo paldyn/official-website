@@ -15,7 +15,7 @@
 
 /* 좌측 고정 높이 버전 사이드바(내부 스크롤) */
 .releases-sidebar{position:sticky;top:24px;min-width:0}
-.releases-sidebar-panel{display:flex;flex-direction:column;height:calc(100vh - 48px);height:calc(100dvh - 48px);min-height:360px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 28px -24px rgba(27,29,39,.16);overflow:hidden}
+.releases-sidebar-panel{display:flex;flex-direction:column;height:calc(100vh - 348px);height:calc(100dvh - 348px);min-height:280px;max-height:calc(100dvh - 48px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 28px -24px rgba(27,29,39,.16);overflow:hidden}
 .releases-sidebar-top{flex:none;display:flex;flex-direction:column;gap:8px;padding:12px 12px 10px;border-bottom:1px solid #eef0f6;background:#fff}
 
 .releases-search{display:flex;align-items:center;gap:8px;height:38px;padding:0 11px;background:var(--paper);border:1px solid var(--line);border-radius:9px;color:var(--muted);transition:border-color .16s,box-shadow .16s,background-color .16s}

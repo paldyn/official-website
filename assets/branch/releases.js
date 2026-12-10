@@ -25,6 +25,10 @@
     pager: document.getElementById('release-pager'),
     tocRail: document.getElementById('release-toc-rail'),
     tocList: document.getElementById('release-toc-list'),
+    layout: document.querySelector('.releases-layout'),
+    sidebar: document.querySelector('.releases-sidebar'),
+    sidebarPanel: document.querySelector('.releases-sidebar-panel'),
+    releaseMain: document.querySelector('.release-main'),
   };
 
   if (!els.navList || !els.reader) return;
@@ -348,8 +352,36 @@
     });
   }
 
+  function syncSidebarHeight() {
+    if (!els.layout || !els.sidebarPanel || !els.releaseMain) return;
+    if (window.innerWidth <= 780) {
+      els.sidebarPanel.style.height = '';
+      return;
+    }
+    const margin = 24;
+    const vh = window.innerHeight;
+    const layoutRect = els.layout.getBoundingClientRect();
+    const layoutTopAtZero = Math.round(layoutRect.top + window.scrollY);
+    const fullViewportHeight = Math.max(280, vh - margin * 2);
+    const initialVisibleHeight = Math.max(280, Math.min(fullViewportHeight, vh - margin - layoutTopAtZero));
+    const mainHeight = Math.round(els.releaseMain.getBoundingClientRect().height);
+
+    const maxHeight = Math.max(initialVisibleHeight, Math.min(fullViewportHeight, mainHeight));
+    const top = Math.max(margin, Math.round(layoutRect.top));
+
+    let bottomLimit = vh - margin;
+    if (mainHeight > initialVisibleHeight) {
+      const mainBottom = Math.round(els.releaseMain.getBoundingClientRect().bottom);
+      if (mainBottom < bottomLimit) bottomLimit = mainBottom;
+    }
+
+    const targetHeight = Math.max(260, Math.min(maxHeight, bottomLimit - top));
+    els.sidebarPanel.style.height = `${targetHeight}px`;
+  }
+
   function syncTocScrollSpy() {
     scrollSpyRaf = 0;
+    syncSidebarHeight();
     if (!els.tocRail || els.tocRail.hidden || !els.tocList) return;
     if (Date.now() < tocLockUntil) return;
     const sections = els.reader.querySelectorAll('.release-section');
@@ -772,6 +804,8 @@
 
       els.pager.append(prevBtn, nextBtn);
     }
+
+    syncSidebarHeight();
   }
 
   function selectVersion(version, { updateHash = false, scrollReader = false } = {}) {
@@ -841,6 +875,10 @@
 
   window.addEventListener('scroll', scheduleTocScrollSpy, { passive: true });
   window.addEventListener('resize', scheduleTocScrollSpy, { passive: true });
+  if (document.fonts && typeof document.fonts.ready?.then === 'function') {
+    document.fonts.ready.then(syncSidebarHeight).catch(() => {});
+  }
+  syncSidebarHeight();
 
   window.addEventListener('hashchange', () => {
     const requested = requestedVersionFromLocation();
