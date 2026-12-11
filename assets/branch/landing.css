@@ -38,19 +38,24 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .nav-dl-os-icon{width:13px;height:13px;flex:none}
 .nav-dl-panel{display:flex;flex-direction:column;gap:8px}
 .nav-dl-panel[hidden]{display:none}
-.nav-dl-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border:1px solid #e6e9f2;border-radius:10px;background:#fff;color:var(--ink);transition:border-color .14s,background-color .14s}
-.nav-dl-card:hover{border-color:var(--violet);background:var(--violet-soft)}
+.nav-dl-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border:1px solid #e6e9f2;border-radius:10px;background:#fff;color:var(--ink);transition:border-color .14s,background-color .14s,box-shadow .14s}
+.nav-dl-card:hover{border-color:var(--violet);background:var(--violet-soft);box-shadow:0 6px 16px -12px rgba(var(--violet-rgb),.45)}
 .nav-dl-card-text{display:flex;flex-direction:column;gap:3px;min-width:0}
-.nav-dl-card-title{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;line-height:1.25;color:var(--ink)}
+.nav-dl-card-title{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;line-height:1.25;color:var(--ink);transition:color .14s}
+.nav-dl-card:hover .nav-dl-card-title{color:var(--violet)}
 .nav-dl-card-sub{font-size:11px;line-height:1.35;color:#6c7385;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav-dl-rec{display:none;padding:2px 6px;border-radius:5px;background:rgba(var(--violet-rgb),.12);color:var(--violet);font-size:10px;font-weight:700;line-height:1.2}
-.nav-dl-card-action{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:8px;background:#eef0f6;color:#4f5668;transition:background-color .14s,color .14s}
+.nav-dl-card-action{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:8px;background:#eef0f6;color:#4f5668;transition:background-color .14s,color .14s,box-shadow .14s}
 .nav-dl-arrow-icon{width:14px;height:14px}
 .nav-dl-card:hover .nav-dl-card-action{background:var(--violet);color:#fff}
 [data-download-os="mac"]:not([data-download-arch="x64"]) .nav-dl-card--mac[data-arch="arm64"],
 [data-download-os="windows"]:not([data-download-arch="arm64"]) .nav-dl-card--windows[data-arch="x64"],
 [data-download-os="mac"][data-download-arch="x64"] .nav-dl-card--mac[data-arch="x64"],
 [data-download-os="windows"][data-download-arch="arm64"] .nav-dl-card--windows[data-arch="arm64"]{border-color:var(--violet-line);background:rgba(var(--violet-rgb),.05)}
+[data-download-os="mac"]:not([data-download-arch="x64"]) .nav-dl-card--mac[data-arch="arm64"]:hover,
+[data-download-os="windows"]:not([data-download-arch="arm64"]) .nav-dl-card--windows[data-arch="x64"]:hover,
+[data-download-os="mac"][data-download-arch="x64"] .nav-dl-card--mac[data-arch="x64"]:hover,
+[data-download-os="windows"][data-download-arch="arm64"] .nav-dl-card--windows[data-arch="arm64"]:hover{border-color:var(--violet);background:rgba(var(--violet-rgb),.12);box-shadow:0 6px 18px -11px rgba(var(--violet-rgb),.55)}
 [data-download-os="mac"]:not([data-download-arch="x64"]) .nav-dl-card--mac[data-arch="arm64"] .nav-dl-rec,
 [data-download-os="windows"]:not([data-download-arch="arm64"]) .nav-dl-card--windows[data-arch="x64"] .nav-dl-rec,
 [data-download-os="mac"][data-download-arch="x64"] .nav-dl-card--mac[data-arch="x64"] .nav-dl-rec,
@@ -59,6 +64,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 [data-download-os="windows"]:not([data-download-arch="arm64"]) .nav-dl-card--windows[data-arch="x64"] .nav-dl-card-action,
 [data-download-os="mac"][data-download-arch="x64"] .nav-dl-card--mac[data-arch="x64"] .nav-dl-card-action,
 [data-download-os="windows"][data-download-arch="arm64"] .nav-dl-card--windows[data-arch="arm64"] .nav-dl-card-action{background:var(--violet);color:#fff}
+[data-download-os="mac"]:not([data-download-arch="x64"]) .nav-dl-card--mac[data-arch="arm64"]:hover .nav-dl-card-action,
+[data-download-os="windows"]:not([data-download-arch="arm64"]) .nav-dl-card--windows[data-arch="x64"]:hover .nav-dl-card-action,
+[data-download-os="mac"][data-download-arch="x64"] .nav-dl-card--mac[data-arch="x64"]:hover .nav-dl-card-action,
+[data-download-os="windows"][data-download-arch="arm64"] .nav-dl-card--windows[data-arch="arm64"]:hover .nav-dl-card-action{background:var(--violet-hover);color:#fff;box-shadow:0 3px 10px -2px rgba(var(--violet-rgb),.5)}
 .nav-dl-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;padding:10px 2px 0;border-top:1px solid #eef0f6;font-size:11px;color:#787f92}
 .nav-dl-legal a{color:var(--violet);border-bottom:1px solid var(--violet-line)}
 .nav-dl-legal a:hover{color:var(--violet-hover);border-color:var(--violet)}
