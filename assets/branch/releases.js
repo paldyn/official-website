@@ -27,6 +27,7 @@
     tocList: document.getElementById('release-toc-list'),
     layout: document.querySelector('.releases-layout'),
     sidebarPanel: document.querySelector('.releases-sidebar-panel'),
+    sidebarTop: document.querySelector('.releases-sidebar-top'),
   };
 
   if (!els.navList || !els.reader) return;
@@ -38,6 +39,7 @@
   let activeTocIndex = 0;
   let tocLockUntil = 0;
   let scrollSpyRaf = 0;
+  let lastSidebarItemHeight = 80;
 
   function compareSemverDesc(a, b) {
     const ma = SEMVER_RE.exec(a);
@@ -351,15 +353,40 @@
   }
 
   function syncSidebarHeight() {
-    if (!els.layout || !els.sidebarPanel) return;
+    if (!els.layout || !els.sidebarPanel || !els.navList) return;
     if (window.innerWidth <= 780) {
       els.sidebarPanel.style.height = '';
       return;
     }
     const margin = 24;
     const layoutTopAtZero = Math.round(els.layout.getBoundingClientRect().top + window.scrollY);
-    const fixedHeight = Math.max(280, Math.min(window.innerHeight - margin * 2, window.innerHeight - layoutTopAtZero - margin));
-    els.sidebarPanel.style.height = `${fixedHeight}px`;
+    const maxPanelHeight = Math.max(240, Math.min(window.innerHeight - margin * 2, window.innerHeight - layoutTopAtZero - margin));
+
+    const panelStyle = window.getComputedStyle(els.sidebarPanel);
+    const navStyle = window.getComputedStyle(els.navList);
+    const borderY = (parseFloat(panelStyle.borderTopWidth) || 0) + (parseFloat(panelStyle.borderBottomWidth) || 0);
+    const topH = els.sidebarTop ? els.sidebarTop.getBoundingClientRect().height : 0;
+    const navMarginY = (parseFloat(navStyle.marginTop) || 0) + (parseFloat(navStyle.marginBottom) || 0);
+    const navPaddingY = (parseFloat(navStyle.paddingTop) || 0) + (parseFloat(navStyle.paddingBottom) || 0);
+    const gap = parseFloat(navStyle.rowGap) || parseFloat(navStyle.gap) || 4;
+    const sampleItem = els.navList.querySelector('.releases-ver-item');
+    if (sampleItem) {
+      const measured = sampleItem.getBoundingClientRect().height;
+      if (measured > 0) lastSidebarItemHeight = measured;
+    }
+    const itemH = lastSidebarItemHeight;
+
+    if (itemH > 0) {
+      const availListHeight = Math.max(itemH, maxPanelHeight - borderY - topH - navMarginY - navPaddingY);
+      const fitCount = Math.max(1, Math.floor((availListHeight + gap + 0.5) / (itemH + gap)));
+      const totalCount = releases.length || fitCount;
+      const visibleCount = Math.max(1, Math.min(fitCount, totalCount));
+      const snappedListHeight = visibleCount * itemH + Math.max(0, visibleCount - 1) * gap;
+      const snappedPanelHeight = Math.ceil(borderY + topH + navMarginY + navPaddingY + snappedListHeight);
+      els.sidebarPanel.style.height = `${snappedPanelHeight}px`;
+      return;
+    }
+    els.sidebarPanel.style.height = `${maxPanelHeight}px`;
   }
 
   function syncTocScrollSpy() {
@@ -458,6 +485,7 @@
       empty.className = 'releases-nav-empty';
       empty.textContent = '검색 조건과 일치하는 릴리즈가 없습니다.';
       els.navList.appendChild(empty);
+      syncSidebarHeight();
       return;
     }
 
@@ -499,6 +527,7 @@
       frag.appendChild(btn);
     }
     els.navList.appendChild(frag);
+    syncSidebarHeight();
   }
 
   function scrollActiveSidebarItemIntoView() {
@@ -516,9 +545,9 @@
     const viewTop = els.navList.scrollTop;
     const viewBottom = viewTop + els.navList.clientHeight;
     if (itemTop < viewTop) {
-      els.navList.scrollTop = Math.max(0, itemTop - 8);
+      els.navList.scrollTop = Math.max(0, itemTop);
     } else if (itemBottom > viewBottom) {
-      els.navList.scrollTop = itemBottom - els.navList.clientHeight + 8;
+      els.navList.scrollTop = Math.max(0, itemBottom - els.navList.clientHeight);
     }
   }
 
