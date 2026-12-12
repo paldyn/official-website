@@ -137,7 +137,7 @@ a.arch-item:hover{background:var(--violet-soft)}
 .workspace-copy .description{font-size:14px;line-height:1.8;color:var(--muted);margin-top:20px}
 .preview-status{display:flex;align-items:center;gap:8px;font-size:11px;line-height:20px;color:var(--muted);margin-top:26px}
 .preview-status::before{content:'';width:6px;height:6px;flex:none;border-radius:50%;background:var(--violet)}
-.preview-frame{background:#161822;border:1px solid #cfd4e2;border-radius:10px;overflow:hidden;box-shadow:0 24px 44px -26px rgba(27,29,39,.34)}
+.preview-frame{background:#fff;border:1px solid #d8dce6;border-radius:10px;overflow:hidden;box-shadow:0 20px 32px -26px rgba(var(--violet-rgb),.22)}
 .preview-frame img{width:100%;height:auto}
 .app-preview{min-width:0}
 .app-preview figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-top:13px;font-size:11px;line-height:1.7;color:var(--muted)}
