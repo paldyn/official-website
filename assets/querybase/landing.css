@@ -20,11 +20,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .nav-links>a:hover{color:var(--app-teal-text)}
 .nav-links>a[aria-current="page"]{color:var(--app-teal-text);font-weight:650}
 .nav-links>a[aria-current="page"]::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:99px;background:var(--app-teal)}
-.nav-release{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border:1px solid var(--app-teal);border-radius:7px;background:var(--app-teal);color:#fff;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background-color .16s,border-color .16s,box-shadow .16s}
-.nav-release:hover{background:var(--app-teal-hover);border-color:var(--app-teal-hover);color:#fff;box-shadow:0 5px 14px rgba(var(--app-teal-rgb),.20)}
+.nav-release{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border:1px solid var(--app-teal);border-radius:7px;background:var(--app-teal);color:var(--app-teal-ink);font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background-color .16s,border-color .16s,box-shadow .16s}
+.nav-release:hover{background:var(--app-teal-hover);border-color:var(--app-teal-hover);color:var(--app-teal-ink);box-shadow:0 5px 14px rgba(var(--app-teal-rgb),.20)}
 .nav-release-chevron{width:14px;height:14px;flex:none;transition:transform .18s}
 .nav-download{position:relative;display:inline-flex;align-items:center}
-.nav-download.is-open .nav-release{background:var(--app-teal-hover);border-color:var(--app-teal-hover);color:#fff;box-shadow:0 5px 14px rgba(var(--app-teal-rgb),.24)}
+.nav-download.is-open .nav-release{background:var(--app-teal-hover);border-color:var(--app-teal-hover);color:var(--app-teal-ink);box-shadow:0 5px 14px rgba(var(--app-teal-rgb),.24)}
 .nav-download.is-open .nav-release-chevron{transform:rotate(180deg)}
 .nav-dl-menu{position:absolute;top:calc(100% + 10px);right:0;z-index:60;width:332px;max-width:calc(100vw - 24px);padding:12px;background:#fff;border:1px solid #d5e2e0;border-radius:14px;box-shadow:0 22px 48px -18px rgba(23,35,38,.24),0 4px 14px rgba(23,35,38,.05);color:var(--ink);text-align:left}
 .nav-dl-menu[hidden]{display:none}
