@@ -93,7 +93,7 @@ h1 span{color:var(--app-teal)}
 .workspace-preview figcaption a:hover{color:var(--app-teal-text);text-decoration:underline;text-underline-offset:3px}
 .database-strip{display:flex;align-items:center;justify-content:space-between;gap:36px;margin-top:48px;padding:30px 0 40px;border-bottom:1px solid var(--line)}
 .database-strip>p{font-size:13px;line-height:1.8;color:var(--muted)}
-.database-strip ul{display:flex;justify-content:flex-end;gap:36px;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+.database-strip ul{display:flex;justify-content:flex-end;gap:14px 28px;flex-wrap:wrap;list-style:none;padding:0;margin:0}
 .database-strip li{font-size:17px;line-height:28px;letter-spacing:-.3px;font-weight:600;color:#46575a}
 .section{padding-block:88px}
 .section-heading{margin-bottom:35px}

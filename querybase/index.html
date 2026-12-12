@@ -29,13 +29,13 @@
   <meta property="og:image" content="https://paldyn.com/assets/querybase/workspace-preview.png">
   <meta property="og:image:width" content="2880">
   <meta property="og:image:height" content="1920">
-  <meta property="og:image:alt" content="QueryBase 개발 화면. 샘플 데이터베이스 탐색기, SQL 편집기와 조회 결과.">
+  <meta property="og:image:alt" content="QueryBase 실제 실행 화면. 아일랜드 스타일 UI, 다중 데이터베이스 탐색기, SQL 편집기와 주문 조회 결과.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/querybase/favicon.png?v=20261007" type="image/png" sizes="128x128">
   <link rel="icon" href="../assets/querybase/favicon.svg?v=20261007" type="image/svg+xml" sizes="any">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/complete/WantedSansVariable.min.css">
-  <link rel="stylesheet" href="../assets/querybase/landing.css?v=20261211-nav-dl4">
+  <link rel="stylesheet" href="../assets/querybase/landing.css?v=20261213-refresh">
   <script defer src="../assets/download-menu.js?v=20261117-four-platforms"></script>
   <script defer src="../assets/querybase/nav-download.js?v=20261211-nav-dl3"></script>
 </head>
@@ -84,12 +84,12 @@
           <p class="hero-status"><span aria-hidden="true"></span> Desktop app · 개인·업무 모두 무료</p>
         </div>
         <figure class="workspace-preview" id="workspace">
-          <div class="preview-frame"><img src="../assets/querybase/workspace-preview.png?v=20261117" alt="QueryBase 실제 개발 화면. 왼쪽의 SQLite 샘플 데이터베이스 탐색기, 중앙의 주문 조회 SQL, 아래의 6행 조회 결과를 함께 보여줍니다." width="2880" height="1920" fetchpriority="high" decoding="async"></div>
-          <figcaption><span>실제 앱 화면 · SQLite 샘플 데이터</span><a href="../assets/querybase/workspace-preview.png?v=20261117" target="_blank" rel="noopener">화면 크게 보기 <span aria-hidden="true">↗</span><span class="sr-only">, 새 창</span></a></figcaption>
+          <div class="preview-frame"><img src="../assets/querybase/workspace-preview.png?v=20261213" alt="QueryBase 실제 실행 화면. 아일랜드 스타일 UI에서 왼쪽의 다중 데이터베이스 탐색기, 중앙의 주문 조회 SQL 편집기, 아래의 6행 조회 결과와 우측 고객지원 도구 막대를 함께 보여줍니다." width="2880" height="1920" fetchpriority="high" decoding="async"></div>
+          <figcaption><span>실제 앱 화면 · 아일랜드 스타일 · SQLite 샘플 데이터</span><a href="../assets/querybase/workspace-preview.png?v=20261213" target="_blank" rel="noopener">화면 크게 보기 <span aria-hidden="true">↗</span><span class="sr-only">, 새 창</span></a></figcaption>
         </figure>
-        <div class="database-strip" aria-label="현재 연결과 SQL 실행을 구현한 데이터베이스">
+        <div class="database-strip" aria-label="연결과 SQL 실행을 지원하는 데이터베이스">
           <p>서로 다른 데이터베이스.<br> 익숙한 하나의 작업 공간.</p>
-          <ul><li>SQLite</li><li>PostgreSQL</li><li>MySQL</li><li>Oracle</li></ul>
+          <ul><li>SQLite</li><li>PostgreSQL</li><li>MySQL</li><li>MariaDB</li><li>Oracle</li><li>SQL Server</li></ul>
         </div>
       </div>
     </section>
@@ -99,18 +99,18 @@
       <div class="feature-grid">
         <article class="feature-card">
           <div class="feature-top"><span>01 / EXPLORE</span><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><ellipse cx="16" cy="8" rx="10" ry="4" stroke="currentColor" stroke-width="1.6"/><path d="M6 8v16c0 2.2 4.5 4 10 4s10-1.8 10-4V8M6 16c0 2.2 4.5 4 10 4s10-1.8 10-4" stroke="currentColor" stroke-width="1.6"/></svg></div>
-          <h3>구조부터 한눈에.</h3><p>연결한 데이터베이스의 스키마, 테이블과 컬럼을 탐색하세요. 객체의 DDL도 함께 살펴볼 수 있어요.</p>
-          <div class="feature-tags"><span>스키마 탐색</span><span>DDL 조회</span></div>
+          <h3>구조부터 관계까지 한눈에.</h3><p>스키마, 테이블, 뷰, 인덱스, 트리거와 프로시저를 탐색하고 DDL·의존성·스키마 관계도(ERD)까지 한 화면에서 살펴보세요. 작업공간과 연결 목록도 드래그로 자유롭게 정리할 수 있어요.</p>
+          <div class="feature-tags"><span>스키마 탐색</span><span>ERD · DDL</span><span>구조 편집</span></div>
         </article>
         <article class="feature-card">
           <div class="feature-top"><span>02 / QUERY</span><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m11 9-7 7 7 7m10-14 7 7-7 7M18 5l-4 22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <h3>SQL을 더 자연스럽게.</h3><p>테이블과 컬럼의 자동 완성으로 SQL을 작성하고, 선택한 영역이나 커서가 놓인 문장을 실행하세요.</p>
-          <div class="feature-tags"><span>자동 완성</span><span>문장 실행</span></div>
+          <h3>SQL을 더 정확하고 빠르게.</h3><p>테이블·컬럼 자동 완성으로 쿼리를 작성하고, 커서가 놓인 문장이나 선택한 다중 스크립트를 실행하세요. 실행 계획(Explain), 트랜잭션·SAVEPOINT, SQL 포맷터까지 함께 제공합니다.</p>
+          <div class="feature-tags"><span>자동 완성</span><span>스크립트 실행</span><span>실행 계획</span></div>
         </article>
         <article class="feature-card">
           <div class="feature-top"><span>03 / RESULTS</span><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="4" y="5" width="24" height="22" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M4 12h24M12 12v15M4 19h24" stroke="currentColor" stroke-width="1.6"/></svg></div>
-          <h3>답을 읽기 쉽게.</h3><p>컬럼과 결과를 그리드에서 확인하세요. 조회한 행은 CSV나 JSON으로 내보내 다음 작업에 사용할 수 있어요.</p>
-          <div class="feature-tags"><span>결과 그리드</span><span>CSV · JSON</span></div>
+          <h3>조회부터 편집·내보내기까지.</h3><p>결과 그리드에서 여러 테이블의 데이터를 인라인으로 추가·수정하고, 외래 키 연관 행을 바로 열어보세요. CSV·JSON·Markdown·INSERT SQL 복사와 DB 간 데이터 전송도 지원합니다.</p>
+          <div class="feature-tags"><span>인라인 편집</span><span>CSV · JSON · SQL</span><span>DB 간 전송</span></div>
         </article>
       </div>
     </section>
@@ -121,10 +121,10 @@
           <div class="sql-note" aria-hidden="true"><span class="sql-note-label">recent_orders.sql</span><code><span class="sql-keyword">SELECT</span> *<br><span class="sql-keyword">FROM</span> orders<br><span class="sql-keyword">ORDER BY</span> created_at <span class="sql-keyword">DESC</span>;</code><div><span class="sql-dot"></span> 하나의 문장부터, 다음 작업까지.</div></div>
         </div>
         <div class="flow-details">
-          <article><span class="detail-number" aria-hidden="true">01</span><div><h3>파일로 이어지는 SQL</h3><p>SQL 파일을 열고 저장하세요. 편집 중인 초안과 작업 탭도 다시 이어갈 수 있어요.</p></div></article>
-          <article><span class="detail-number" aria-hidden="true">02</span><div><h3>다시 찾는 실행 기록</h3><p>실행했던 SQL과 결과 상태를 기록에서 확인하고, 필요한 쿼리를 다시 살펴보세요.</p></div></article>
-          <article><span class="detail-number" aria-hidden="true">03</span><div><h3>연결의 맥락을 확인</h3><p>연결별 환경과 보호 수준을 구분해, 지금 작업하는 데이터베이스를 확인하세요.</p></div></article>
-          <article><span class="detail-number" aria-hidden="true">04</span><div><h3>내게 맞는 작업 화면</h3><p>한국어와 영어, 라이트와 다크 테마, 강조 색과 화면 밀도를 선택할 수 있어요.</p></div></article>
+          <article><span class="detail-number" aria-hidden="true">01</span><div><h3>작업공간과 파일로 이어지는 SQL</h3><p>.sql 파일을 드래그해 바로 열고 저장하세요. 작업공간별 연결 분리, 탭 복제, 닫은 탭 다시 열기와 드래그 정렬로 작업 흐름을 그대로 이어갈 수 있어요.</p></div></article>
+          <article><span class="detail-number" aria-hidden="true">02</span><div><h3>실행 기록 · 스니펫 · 빠른 검색</h3><p>실행했던 쿼리와 결과를 기록에서 다시 찾고, 자주 쓰는 쿼리는 스니펫으로 저장하세요. ⌘P/Ctrl+P 빠른 검색과 내장 SQL 연습 모드도 바로 열 수 있어요.</p></div></article>
+          <article><span class="detail-number" aria-hidden="true">03</span><div><h3>안전하게 구분되는 연결 환경</h3><p>로컬·개발·운영 환경 표시와 읽기 전용·보호 모드, SSH 터널과 SSL/TLS 연결을 지원합니다. Oracle 11g 이상을 포함한 주요 드라이버가 내장되어 별도 설치 없이 바로 연결돼요.</p></div></article>
+          <article><span class="detail-number" aria-hidden="true">04</span><div><h3>내게 맞는 화면과 앱 내 고객지원</h3><p>한국어·영어, 라이트·다크 테마는 물론 기본·아일랜드·클래식(macOS·Windows) UI 스타일을 고를 수 있어요. 궁금한 점이나 버그는 앱 안의 고객지원 팝업에서 화면 캡처와 함께 바로 보낼 수 있습니다.</p></div></article>
         </div>
       </div>
     </section>
@@ -138,21 +138,23 @@
         <div class="start-copy"><p class="section-label">처음 시작하는 QueryBase</p><h2 id="start-title">첫 연결부터,<br>첫 쿼리까지.</h2><p>설치하고 데이터베이스를 연결하면 <br>바로 쿼리를 실행할 수 있어요.</p></div>
         <ol class="start-steps">
           <li><span aria-hidden="true">01</span><div><h3>앱 설치하기</h3><p>Mac에서는 내려받은 DMG를 열고 QueryBase를 응용 프로그램 폴더로 옮기세요. Windows에서는 내려받은 설치 파일을 실행하세요.</p></div></li>
-          <li><span aria-hidden="true">02</span><div><h3>데이터베이스 연결하기</h3><p>SQLite부터 PostgreSQL · MySQL · MariaDB · Oracle · SQL Server까지, 쓰시는 데이터베이스를 연결하고 스키마와 테이블을 탐색하세요. SQL Server 는 아직 일부 기능을 준비하고 있어요.</p></div></li>
-          <li><span aria-hidden="true">03</span><div><h3>첫 쿼리 실행하기</h3><p>자동 완성으로 SQL을 쓰고 커서가 놓인 문장을 실행하세요. 결과는 그리드에서 확인하고 CSV · JSON으로 내보낼 수 있어요.</p></div></li>
+          <li><span aria-hidden="true">02</span><div><h3>데이터베이스 연결하기</h3><p>SQLite부터 PostgreSQL · MySQL · MariaDB · Oracle · SQL Server까지, 별도 드라이버 설치 없이 바로 연결하고 스키마·테이블·ERD를 탐색하세요. SQL Server는 일부 관리 기능을 순차 확대하고 있어요.</p></div></li>
+          <li><span aria-hidden="true">03</span><div><h3>첫 쿼리 실행하기</h3><p>자동 완성으로 SQL을 쓰고 문장이나 스크립트를 실행하세요. 결과 그리드에서 바로 데이터를 편집하거나 CSV · JSON · SQL로 복사·내보내기할 수 있어요.</p></div></li>
         </ol>
       </div>
     </section>
 
     <section class="faq-section section container" aria-labelledby="faq-title">
-      <div class="faq-heading"><p class="section-label">알아두면 좋아요</p><h2 id="faq-title">궁금한 점이 있나요?</h2><a href="mailto:support@paldyn.com?subject=QueryBase">문의하기 <span aria-hidden="true">↗</span></a></div>
+      <div class="faq-heading"><p class="section-label">알아두면 좋아요</p><h2 id="faq-title">궁금한 점이 있나요?</h2><a href="https://support.paldyn.com/products/querybase" target="_blank" rel="noopener noreferrer">고객지원 센터 <span aria-hidden="true">↗</span></a></div>
       <div class="faq-list">
         <details><summary>웹에서도 사용할 수 있나요?<span aria-hidden="true">+</span></summary><p>QueryBase는 데스크톱 데이터베이스 클라이언트예요. 웹 버전은 없고, Mac이나 Windows에 설치해서 사용합니다.</p></details>
-        <details><summary>어떤 데이터베이스를 연결할 수 있나요?<span aria-hidden="true">+</span></summary><p>SQLite, PostgreSQL, MySQL, MariaDB, Oracle, SQL Server를 연결할 수 있어요. SQL Server는 아직 일부 기능을 제공하지 않습니다. 자세한 범위는 <a href="releases/">릴리스 노트</a>에서 확인해 주세요.</p></details>
+        <details><summary>어떤 데이터베이스를 연결할 수 있나요?<span aria-hidden="true">+</span></summary><p>SQLite, PostgreSQL, MySQL, MariaDB, Oracle(11g 이상 포함), SQL Server를 연결할 수 있어요. SQL Server는 일부 고급 관리 기능을 순차 추가하고 있습니다. 자세한 범위는 <a href="releases/">릴리스 노트</a>에서 확인해 주세요.</p></details>
+        <details><summary>드라이버나 별도 런타임을 따로 설치해야 하나요?<span aria-hidden="true">+</span></summary><p>아니요. Oracle 11g 이상용 내장 JDBC 런타임을 포함해 지원하는 모든 데이터베이스 드라이버가 앱 안에 들어 있어, 설치 직후 바로 연결할 수 있어요.</p></details>
+        <details><summary>문의나 버그 신고는 어떻게 하나요?<span aria-hidden="true">+</span></summary><p>앱 우측 하단의 고객지원 버튼에서 로그인 없이 이메일과 화면 캡처·파일 첨부로 바로 문의를 보낼 수 있고, PALDYN 고객지원 계정을 연결하면 앱 안에서 진행 상태와 담당자 답변까지 확인할 수 있어요. 모든 1:1 문의와 첨부파일은 비공개로 보호되며, 공지사항·도움말·기능 제안은 <a href="https://support.paldyn.com/products/querybase" target="_blank" rel="noopener noreferrer">PALDYN 고객지원 포털</a>에서 로그인 없이도 열람할 수 있습니다.</p></details>
         <details><summary>지금 다운로드할 수 있나요?<span aria-hidden="true">+</span></summary><p>네, 위의 다운로드 버튼으로 최신 버전을 받을 수 있어요. Mac은 DMG를 열어 QueryBase를 응용 프로그램 폴더로 옮기고, Windows는 설치 파일을 실행하세요. Windows 설치 파일에는 코드 서명이 없어서 처음 실행할 때 SmartScreen 경고가 나오면 추가 정보, 실행 순서로 누르면 됩니다. Intel Mac과 Windows ARM64용 파일은 다운로드 버튼 오른쪽 <strong>▾</strong> 또는 <a href="releases/">릴리스 페이지</a>에서 받을 수 있어요.</p></details>
       </div>
     </section>
   </main>
-  <footer class="site-footer container"><a class="footer-brand" href="./">QueryBase <span>by PALDYN</span></a><div class="footer-links"><a href="../">PALDYN</a><a href="releases/">릴리스 노트</a><a href="https://github.com/paldyn/QueryBase-releases/blob/main/EULA.ko.md" target="_blank" rel="noopener noreferrer">이용약관</a><a href="mailto:support@paldyn.com?subject=QueryBase">문의</a><span>© 2026 PALDYN</span></div></footer>
+  <footer class="site-footer container"><a class="footer-brand" href="./">QueryBase <span>by PALDYN</span></a><div class="footer-links"><a href="../">PALDYN</a><a href="releases/">릴리스 노트</a><a href="https://support.paldyn.com/products/querybase" target="_blank" rel="noopener noreferrer">고객지원</a><a href="https://github.com/paldyn/QueryBase-releases/blob/main/EULA.ko.md" target="_blank" rel="noopener noreferrer">이용약관</a><span>© 2026 PALDYN</span></div></footer>
 </body>
 </html>
