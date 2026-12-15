@@ -6,8 +6,10 @@
    * with a prefilled inquiry/early-bird request so buttons never dead-end.
    */
   const CHECKOUT_CONFIG = {
+    proMonthlyUrl: '',
     proEarlyBirdUrl: '',
     proRenewUrl: '',
+    teamMonthlyUrl: '',
     teamCheckoutUrl: '',
     supportBaseUrl: 'https://support.paldyn.com/products/branch',
     salesEmail: 'support@paldyn.com',
@@ -25,10 +27,15 @@
       eyebrow: 'BRANCH PRICING · 오프라인 라이선스',
       heroTitle1: '일상 로컬 Git은 영구 무료.',
       heroTitle2: '고급 워크플로만 필요할 때.',
-      heroDesc: 'Branch는 텔레메트리 제로·강제 로그인 없는 로컬-퍼스트 원칙을 지킵니다. 핵심 로컬 Git 기능은 개인·상업용 모두 영구 무료이며, 자동화·호스팅·CI/CD 워크플로는 연간 업데이트 패스(영구 폴백 보장)로 업그레이드할 수 있습니다.',
+      heroDesc: 'Branch는 텔레메트리 제로·강제 로그인 없는 로컬-퍼스트 원칙을 지킵니다. 핵심 로컬 Git 기능은 개인·상업용 모두 영구 무료이며, 자동화·호스팅·CI/CD 워크플로는 월간 구독 또는 연간 업데이트 패스(영구 폴백 보장)로 업그레이드할 수 있습니다.',
       noticeBadge: '30일 사전 공지 · 얼리버드',
       noticeText: '<strong>2027년 1월 1일</strong> 정식 출시 후 <strong>2027년 1월 31일</strong>까지 전 기능을 무료로 체험할 수 있으며, 유료 플랜은 <strong>2027년 2월 1일</strong>부터 적용됩니다. 지금 얼리버드 사전 신청 시 Pro 첫 해 ₩39,000 혜택이 적용됩니다.',
       noticeLink: '이용약관 제4조 보기',
+      billingMonthly: '월간 구독',
+      billingAnnual: '연간 구독',
+      billingAnnualBadge: '2개월 무료 · 영구 폴백',
+      billingHintAnnual: '연간 구독은 월간 대비 2개월 절약되며, 만료 후에도 영구 폴백 라이선스가 제공됩니다.',
+      billingHintMonthly: '월간 구독은 부담 없이 시작하고 언제든 해지할 수 있습니다. (영구 폴백은 연간 구독 전용)',
 
       freeName: 'Branch Free',
       freeSub: '계정 연결이나 텔레메트리 없이 쓰는 완전한 로컬 Git 작업 공간.',
@@ -45,31 +52,42 @@
 
       proName: 'Branch Pro',
       proBadge: '추천 · 얼리버드 20%',
+      proBadgeMonthly: '추천 · 월간',
       proSub: '호스팅 연동, CI/CD, 원클릭 루틴, 코드 검색과 통계를 모두 담은 완성형 워크플로.',
       proAmount: '₩49,000',
       proUnit: '/ 1년',
       proSubline: '<strong>얼리버드 ₩39,000</strong> · 2년 차 갱신 ₩29,000 · 영구 폴백 보장',
+      proAmountMonthly: '₩4,900',
+      proUnitMonthly: '/ 월',
+      proSublineMonthly: '구독 기간 중 전체 이용 · 언제든 해지 · 영구 폴백은 연간 전용',
       proF1: 'GitHub · GitLab · Gitea PR/MR 코드 리뷰, 이슈, 릴리즈 발행',
       proF2: 'Drone CI · GitLab CI · GitHub Actions 제어 및 실시간 ANSI 로그',
       proF3: '원클릭 루틴 자동화, 인앱 퀵 터미널, 멀티 레포 일괄 작업',
       proF4: '3탭 레포 통계, 전역 코드 검색, 비파괴 WIP 스냅샷, 스마트 커밋',
       proF5: '설정+레포 백업/이전, Git Flow, 시각적 .gitignore·훅·설정 편집기',
       proCta: 'Pro 얼리버드 신청 · 구매',
+      proCtaMonthly: 'Pro 월간 구독 신청',
       proNote: '결제 후 이메일로 오프라인 라이선스 키 즉시 발급',
+      proNoteMonthly: '매월 갱신 시 새 오프라인 키 자동 발송 · 언제든 해지 가능',
 
       teamName: 'Branch Team',
       teamBadge: '기업 · 팀',
       teamSub: '사내 Git·폐쇄망 환경, 다좌석 통합 관리 및 세금계산서 도입을 위한 팀 플랜.',
       teamAmount: '₩89,000',
       teamUnit: '/ 좌석 · 년',
-      teamSubline: '오프라인 다좌석 키 · 국내 세금계산서 · 우선 고객지원',
-      teamF1: '모든 좌석에 Branch Pro 전 기능 및 영구 폴백 포함',
+      teamSubline: '오프라인 다좌석 키 · 국내 세금계산서 · 영구 폴백 포함',
+      teamAmountMonthly: '₩8,900',
+      teamUnitMonthly: '/ 좌석 · 월',
+      teamSublineMonthly: '좌석별 월간 구독 · 언제든 좌석 조정 · 영구 폴백은 연간 전용',
+      teamF1: '모든 좌석에 Branch Pro 전 기능 포함 (연간 시 영구 폴백)',
       teamF2: '좌석 수가 서명된 단일 오프라인 팀 라이선스 키 제공',
       teamF3: '외부 라이선스 서버 통신 없음 (폐쇄망·사내망 완벽 대응)',
       teamF4: '국내 전자세금계산서, 법인카드, 견적서·발주서(PO) 처리',
       teamF5: 'PALDYN 고객지원 우선 응답 및 팀 공유 루틴 도입 지원',
       teamCta: '팀 좌석 구매 · 견적 문의',
+      teamCtaMonthly: '팀 월간 구독 문의',
       teamNote: '1좌석부터 도입 가능 · 5좌석 이상 볼륨 견적 협의',
+      teamNoteMonthly: '월 단위 좌석 탄력 운영 · 연간 전환 시 2개월 무료 + 영구 폴백',
 
       trust1Eyebrow: 'PERPETUAL FALLBACK',
       trust1Title: '구독 인질 없는 영구 폴백',
@@ -105,9 +123,10 @@
       rHost2: 'GitHub Actions · GitLab CI · Drone CI 파이프라인 제어 및 실시간 로그',
       grpTeam: '라이선스 · 기업 도입 · 지원',
       rTeam1: '오프라인 Ed25519 라이선스 키 (외부 라이선스 서버 통신 없음)',
-      rTeam2: '연간 업데이트 패스 만료 후 영구 폴백(Perpetual Fallback)',
+      rTeam2: '업데이트 만료 후 영구 폴백(Perpetual Fallback)',
       rTeam3: '다좌석 통합 팀 키, 세금계산서·견적서(PO) 및 우선 고객지원',
       notePerpetual: '영구 무료',
+      noteAnnualOnly: '연간 전용',
       noteIncluded: '포함',
 
       startLabel: '라이선스 활성화 방법',
@@ -125,8 +144,8 @@
       faqSupport: '고객지원 센터',
       faq1Q: '무료 체험 기간과 유료 전환 일정은 어떻게 되나요?',
       faq1A: 'Branch 1.0은 2027년 1월 1일 정식 출시되며, 이용약관 제4조 제2항의 30일 사전 공지 정책에 따라 2027년 1월 31일까지 모든 기능을 무료로 사용하실 수 있습니다. 2027년 2월 1일부터 Free / Pro / Team 구분이 적용되며, Free 범위의 로컬 Git 기능은 이후에도 영구 무료로 유지됩니다.',
-      faq2Q: '1년 업데이트 패스가 만료되면 앱을 사용할 수 없게 되나요?',
-      faq2A: '아닙니다. Branch Pro와 Team은 영구 폴백(Perpetual Fallback)을 기본 보장합니다. 업데이트 패스를 갱신하지 않더라도 만료 시점 이전에 출시된 Branch 버전의 모든 Pro/Team 기능을 기한 제한 없이 계속 사용하실 수 있습니다. 새 기능 업데이트를 계속 받고 싶을 때만 할인가(₩29,000 / $24)로 갱신하시면 됩니다.',
+      faq2Q: '월간 구독과 연간 구독의 차이는 무엇인가요?',
+      faq2A: '월간 구독(Pro ₩4,900/월 · Team ₩8,900/좌석·월)은 부담 없이 시작하고 언제든 해지할 수 있으며 활성 구독 기간 동안 모든 Pro/Team 기능을 이용합니다. 연간 구독(Pro ₩49,000/년 · Team ₩89,000/좌석·년)은 월간 대비 약 2개월이 무료이고, 1년 업데이트 패스가 만료되더라도 해당 시점의 Branch 버전을 평생 계속 쓸 수 있는 영구 폴백(Perpetual Fallback)이 포함됩니다.',
       faq3Q: '폐쇄망이나 인터넷이 없는 사내망에서도 활성화할 수 있나요?',
       faq3A: '네. 라이선스 키는 Ed25519 공개키 서명을 앱 내부에서 직접 검증하므로 활성화나 실행 중 외부 라이선스 서버에 전혀 접속하지 않습니다. 사내 폐쇄망 PC에서도 키 문자열만 입력하면 즉시 작동합니다.',
       faq4Q: '한 사람이 Mac과 Windows PC 여러 대에서 사용할 수 있나요?',
@@ -147,10 +166,15 @@
       eyebrow: 'BRANCH PRICING · OFFLINE LICENSING',
       heroTitle1: 'Core local Git is free forever.',
       heroTitle2: 'Upgrade only when you need more.',
-      heroDesc: 'Branch stays local-first with zero telemetry and no mandatory accounts. Every core local Git workflow is free forever for personal and commercial use, while automation, hosting, and CI/CD workflows unlock with an annual update pass and perpetual fallback.',
+      heroDesc: 'Branch stays local-first with zero telemetry and no mandatory accounts. Every core local Git workflow is free forever for personal and commercial use, while automation, hosting, and CI/CD workflows unlock with a monthly subscription or an annual update pass (with perpetual fallback).',
       noticeBadge: '30-Day Advance Notice · Early Bird',
       noticeText: 'Branch 1.0 launches on <strong>January 1, 2027</strong>. Every feature stays free through <strong>January 31, 2027</strong>, and paid tiers take effect on <strong>February 1, 2027</strong>. Reserve Early Bird Pro now for $29 for your first year.',
       noticeLink: 'Read EULA Section 4',
+      billingMonthly: 'Monthly',
+      billingAnnual: 'Annual',
+      billingAnnualBadge: '2 mo free · Perpetual fallback',
+      billingHintAnnual: 'Annual plans save 2 months over monthly billing and include a perpetual fallback license.',
+      billingHintMonthly: 'Start flexibly and cancel anytime. Perpetual fallback is included with annual plans.',
 
       freeName: 'Branch Free',
       freeSub: 'Complete local Git workspace with zero telemetry and no account required.',
@@ -167,31 +191,42 @@
 
       proName: 'Branch Pro',
       proBadge: 'Popular · Early Bird',
+      proBadgeMonthly: 'Popular · Monthly',
       proSub: 'Full workflow with hosting, CI/CD pipelines, one-click routines, search & analytics.',
       proAmount: '$39',
       proUnit: '/ year',
       proSubline: '<strong>Early bird $29</strong> · Renewal $24 · Perpetual fallback',
+      proAmountMonthly: '$4.90',
+      proUnitMonthly: '/ month',
+      proSublineMonthly: 'Active subscription · Cancel anytime · Fallback is annual-only',
       proF1: 'GitHub, GitLab & Gitea PR/MR code reviews, issues & releases',
       proF2: 'Drone CI, GitLab CI & GitHub Actions controls + live ANSI logs',
       proF3: 'One-click Routines, in-app Quick Terminal & multi-repo batch ops',
       proF4: '3-tab repo statistics, global Code Search, WIP snapshots & Smart Commit',
       proF5: 'Settings+repo backup/transfer, Git Flow, visual .gitignore/hooks/config editors',
       proCta: 'Buy or Reserve Pro',
+      proCtaMonthly: 'Subscribe to Pro Monthly',
       proNote: 'Offline license key delivered immediately by email',
+      proNoteMonthly: 'Fresh offline key emailed each billing cycle · Cancel anytime',
 
       teamName: 'Branch Team',
       teamBadge: 'Teams & Enterprise',
       teamSub: 'For teams using self-hosted Git, air-gapped networks, multi-seat keys, or invoicing.',
       teamAmount: '$69',
       teamUnit: '/ seat · yr',
-      teamSubline: 'Offline multi-seat key · Invoice/PO · Priority support',
-      teamF1: 'Everything in Branch Pro with perpetual fallback for every seat',
+      teamSubline: 'Offline multi-seat key · Invoice/PO · Perpetual fallback',
+      teamAmountMonthly: '$7.90',
+      teamUnitMonthly: '/ seat · mo',
+      teamSublineMonthly: 'Monthly per seat · Cancel anytime · Fallback is annual-only',
+      teamF1: 'Everything in Branch Pro for every seat (perpetual fallback on annual)',
       teamF2: 'Single offline team license key with signed seat count',
       teamF3: 'Zero external license server calls (air-gapped ready)',
       teamF4: 'Commercial invoicing, PO support & Korean tax invoices',
       teamF5: 'Priority responses via PALDYN Support & team rollout help',
       teamCta: 'Buy Team / Request Quote',
+      teamCtaMonthly: 'Subscribe to Team Monthly',
       teamNote: 'Starts at 1 seat · Volume quotes available for 5+ seats',
+      teamNoteMonthly: 'Flexible monthly seats · Switch to annual for 2 months free + fallback',
 
       trust1Eyebrow: 'PERPETUAL FALLBACK',
       trust1Title: 'Keep the version you paid for',
@@ -227,9 +262,10 @@
       rHost2: 'GitHub Actions, GitLab CI & Drone CI pipeline controls & live logs',
       grpTeam: 'Licensing, Procurement & Support',
       rTeam1: 'Offline Ed25519 signed license key (zero license server calls)',
-      rTeam2: 'Perpetual fallback after 1-year update window',
+      rTeam2: 'Perpetual fallback after updates end',
       rTeam3: 'Multi-seat team key, commercial invoicing/PO & priority support',
       notePerpetual: 'Free forever',
+      noteAnnualOnly: 'Annual only',
       noteIncluded: 'Included',
 
       startLabel: 'HOW ACTIVATION WORKS',
@@ -247,8 +283,8 @@
       faqSupport: 'PALDYN Support',
       faq1Q: 'When do paid plans take effect?',
       faq1A: 'Branch 1.0 launches on January 1, 2027. Under Section 4 of our EULA (30-day advance notice), all features remain free through January 31, 2027, and Free / Pro / Team licensing takes effect on February 1, 2027.',
-      faq2Q: 'What happens if I do not renew after 1 year?',
-      faq2A: 'You keep using the last Branch version covered by your update pass forever (Perpetual Fallback). Renewing at the discounted rate ($24/yr for Pro) is only needed if you want another year of new feature updates.',
+      faq2Q: 'What is the difference between Monthly and Annual plans?',
+      faq2A: 'Monthly subscriptions ($4.90/mo for Pro, $7.90/seat/mo for Team) let you start with low commitment and cancel anytime while active. Annual plans ($39/yr for Pro, $69/seat/yr for Team) save 2 months and include Perpetual Fallback, so you keep using the last Branch version covered by your pass forever even if you do not renew.',
       faq3Q: 'Does Branch work in air-gapped or offline environments?',
       faq3A: 'Yes. License keys are cryptographically verified offline inside Branch using Ed25519. No internet connection or external license server is ever required.',
       faq4Q: 'Can I use one Pro license on both my Mac and Windows PC?',
@@ -261,6 +297,7 @@
   };
 
   let activeLocale = 'ko';
+  let activeBilling = 'annual';
 
   function detectInitialLocale() {
     const params = new URLSearchParams(window.location.search);
@@ -270,6 +307,51 @@
     if (saved === 'en' || saved === 'ko') return saved;
     const navLang = (navigator.language || '').toLowerCase();
     return navLang.startsWith('ko') ? 'ko' : 'en';
+  }
+
+  function detectInitialBilling() {
+    const params = new URLSearchParams(window.location.search);
+    const param = (params.get('billing') || '').toLowerCase();
+    if (param === 'monthly' || param === 'annual') return param;
+    return 'annual';
+  }
+
+  function applyBillingDisplay() {
+    const dict = COPY[activeLocale];
+    const isMonthly = activeBilling === 'monthly';
+    const setText = (selector, text) => {
+      const el = document.querySelector(selector);
+      if (el && text !== undefined) el.textContent = text;
+    };
+    const setHtml = (selector, html) => {
+      const el = document.querySelector(selector);
+      if (el && html !== undefined) el.innerHTML = html;
+    };
+
+    document.querySelectorAll('[data-billing-choice]').forEach(btn => {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-billing-choice') === activeBilling ? 'true' : 'false');
+    });
+
+    setText('[data-i18n="billingHintAnnual"]', isMonthly ? dict.billingHintMonthly : dict.billingHintAnnual);
+    setText('[data-i18n="proBadge"]', isMonthly ? dict.proBadgeMonthly : dict.proBadge);
+    setText('[data-i18n="proAmount"]', isMonthly ? dict.proAmountMonthly : dict.proAmount);
+    setText('[data-i18n="proUnit"]', isMonthly ? dict.proUnitMonthly : dict.proUnit);
+    setHtml('[data-i18n-html="proSubline"]', isMonthly ? dict.proSublineMonthly : dict.proSubline);
+    setText('[data-i18n="proCta"]', isMonthly ? dict.proCtaMonthly : dict.proCta);
+    setText('[data-i18n="proNote"]', isMonthly ? dict.proNoteMonthly : dict.proNote);
+
+    setText('[data-i18n="teamAmount"]', isMonthly ? dict.teamAmountMonthly : dict.teamAmount);
+    setText('[data-i18n="teamUnit"]', isMonthly ? dict.teamUnitMonthly : dict.teamUnit);
+    setText('[data-i18n="teamSubline"]', isMonthly ? dict.teamSublineMonthly : dict.teamSubline);
+    setText('[data-i18n="teamCta"]', isMonthly ? dict.teamCtaMonthly : dict.teamCta);
+    setText('[data-i18n="teamNote"]', isMonthly ? dict.teamNoteMonthly : dict.teamNote);
+
+    updateCheckoutLinks();
+  }
+
+  function applyBilling(cycle) {
+    activeBilling = cycle === 'monthly' ? 'monthly' : 'annual';
+    applyBillingDisplay();
   }
 
   function applyLocale(locale, persist = false) {
@@ -312,7 +394,7 @@
       btn.setAttribute('aria-pressed', btn.getAttribute('data-locale-choice') === activeLocale ? 'true' : 'false');
     });
 
-    updateCheckoutLinks();
+    applyBillingDisplay();
   }
 
   function buildMailto(subject, body) {
@@ -321,22 +403,30 @@
 
   function updateCheckoutLinks() {
     const isEn = activeLocale === 'en';
+    const isMonthly = activeBilling === 'monthly';
     const proBtn = document.querySelector('[data-checkout="pro"]');
     const teamBtn = document.querySelector('[data-checkout="team"]');
     const renewBtn = document.querySelector('[data-checkout="renew"]');
     const invoiceBtn = document.querySelector('[data-checkout="invoice"]');
 
     if (proBtn) {
+      const configuredProUrl = isMonthly ? CHECKOUT_CONFIG.proMonthlyUrl : CHECKOUT_CONFIG.proEarlyBirdUrl;
       proBtn.setAttribute(
         'href',
-        CHECKOUT_CONFIG.proEarlyBirdUrl || buildMailto(
-          isEn ? 'Branch Pro Early Bird License Request' : 'Branch Pro 얼리버드 라이선스 신청',
-          isEn
-            ? 'Hello PALDYN team,\n\nI would like to purchase / reserve a Branch Pro license (Early Bird $29/yr).\n\nName / Holder:\nEmail for license key:\n'
-            : '안녕하세요, Branch Pro 얼리버드 라이선스(₩39,000/년) 구매·사전 신청합니다.\n\n라이선스 명의자:\n키 수령 이메일:\n',
+        configuredProUrl || buildMailto(
+          isMonthly
+            ? (isEn ? 'Branch Pro Monthly Subscription Request ($4.90/mo)' : 'Branch Pro 월간 구독 신청 (₩4,900/월)')
+            : (isEn ? 'Branch Pro Early Bird License Request' : 'Branch Pro 얼리버드 라이선스 신청'),
+          isMonthly
+            ? (isEn
+              ? 'Hello PALDYN team,\n\nI would like to subscribe to Branch Pro Monthly ($4.90/mo).\n\nName / Holder:\nEmail for license key:\n'
+              : '안녕하세요, Branch Pro 월간 구독(₩4,900/월)을 신청합니다.\n\n라이선스 명의자:\n키 수령 이메일:\n')
+            : (isEn
+              ? 'Hello PALDYN team,\n\nI would like to purchase / reserve a Branch Pro license (Early Bird $29/yr).\n\nName / Holder:\nEmail for license key:\n'
+              : '안녕하세요, Branch Pro 얼리버드 라이선스(₩39,000/년) 구매·사전 신청합니다.\n\n라이선스 명의자:\n키 수령 이메일:\n'),
         ),
       );
-      if (CHECKOUT_CONFIG.proEarlyBirdUrl) {
+      if (configuredProUrl) {
         proBtn.setAttribute('target', '_blank');
         proBtn.setAttribute('rel', 'noopener noreferrer');
       } else {
@@ -346,16 +436,23 @@
     }
 
     if (teamBtn) {
+      const configuredTeamUrl = isMonthly ? CHECKOUT_CONFIG.teamMonthlyUrl : CHECKOUT_CONFIG.teamCheckoutUrl;
       teamBtn.setAttribute(
         'href',
-        CHECKOUT_CONFIG.teamCheckoutUrl || buildMailto(
-          isEn ? 'Branch Team License Inquiry / Quote' : 'Branch Team 팀 라이선스 구매 · 견적 문의',
-          isEn
-            ? 'Hello PALDYN team,\n\nWe would like to inquire about Branch Team licenses ($69/seat/yr).\n\nOrganization:\nEstimated seats:\nBilling / Invoice email:\n'
-            : '안녕하세요, Branch Team 라이선스(좌석당 ₩89,000/년) 도입·견적 문의드립니다.\n\n회사 / 팀명:\n예상 좌석 수:\n세금계산서 / 담당자 이메일:\n',
+        configuredTeamUrl || buildMailto(
+          isMonthly
+            ? (isEn ? 'Branch Team Monthly Subscription Inquiry ($7.90/seat/mo)' : 'Branch Team 월간 구독 문의 (좌석당 ₩8,900/월)')
+            : (isEn ? 'Branch Team License Inquiry / Quote' : 'Branch Team 팀 라이선스 구매 · 견적 문의'),
+          isMonthly
+            ? (isEn
+              ? 'Hello PALDYN team,\n\nWe would like to inquire about Branch Team Monthly subscriptions ($7.90/seat/mo).\n\nOrganization:\nEstimated seats:\nBilling / Invoice email:\n'
+              : '안녕하세요, Branch Team 월간 구독(좌석당 ₩8,900/월) 도입 문의드립니다.\n\n회사 / 팀명:\n예상 좌석 수:\n담당자 이메일:\n')
+            : (isEn
+              ? 'Hello PALDYN team,\n\nWe would like to inquire about Branch Team licenses ($69/seat/yr).\n\nOrganization:\nEstimated seats:\nBilling / Invoice email:\n'
+              : '안녕하세요, Branch Team 라이선스(좌석당 ₩89,000/년) 도입·견적 문의드립니다.\n\n회사 / 팀명:\n예상 좌석 수:\n세금계산서 / 담당자 이메일:\n'),
         ),
       );
-      if (CHECKOUT_CONFIG.teamCheckoutUrl) {
+      if (configuredTeamUrl) {
         teamBtn.setAttribute('target', '_blank');
         teamBtn.setAttribute('rel', 'noopener noreferrer');
       } else {
@@ -395,8 +492,12 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    activeBilling = detectInitialBilling();
     document.querySelectorAll('[data-locale-choice]').forEach(btn => {
       btn.addEventListener('click', () => applyLocale(btn.getAttribute('data-locale-choice') || 'ko', true));
+    });
+    document.querySelectorAll('[data-billing-choice]').forEach(btn => {
+      btn.addEventListener('click', () => applyBilling(btn.getAttribute('data-billing-choice') || 'annual'));
     });
     applyLocale(detectInitialLocale(), false);
     highlightHashTarget();

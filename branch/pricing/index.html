@@ -20,9 +20,9 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/complete/WantedSansVariable.min.css">
   <link rel="stylesheet" href="../../assets/branch/landing.css?v=20261213-light">
-  <link rel="stylesheet" href="../../assets/branch/pricing.css?v=20261214-v2">
+  <link rel="stylesheet" href="../../assets/branch/pricing.css?v=20261215-v3">
   <script defer src="../../assets/branch/nav-download.js?v=20261211-nav-dl3"></script>
-  <script defer src="../../assets/branch/pricing.js?v=20261214-v2"></script>
+  <script defer src="../../assets/branch/pricing.js?v=20261215-v3"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -44,7 +44,7 @@
         <div class="pricing-hero-copy">
           <p class="eyebrow" data-i18n="eyebrow">BRANCH PRICING · 오프라인 라이선스</p>
           <h1 id="pricing-title"><span data-i18n="heroTitle1">일상 로컬 Git은 영구 무료.</span><br><span class="hero-accent" data-i18n="heroTitle2">고급 워크플로만 필요할 때.</span></h1>
-          <p class="pricing-hero-desc" data-i18n="heroDesc">Branch는 텔레메트리 제로·강제 로그인 없는 로컬-퍼스트 원칙을 지킵니다. 핵심 로컬 Git 기능은 개인·상업용 모두 영구 무료이며, 자동화·호스팅·CI/CD 워크플로는 연간 업데이트 패스(영구 폴백 보장)로 업그레이드할 수 있습니다.</p>
+          <p class="pricing-hero-desc" data-i18n="heroDesc">Branch는 텔레메트리 제로·강제 로그인 없는 로컬-퍼스트 원칙을 지킵니다. 핵심 로컬 Git 기능은 개인·상업용 모두 영구 무료이며, 자동화·호스팅·CI/CD 워크플로는 월간 구독 또는 연간 업데이트 패스(영구 폴백 보장)로 업그레이드할 수 있습니다.</p>
         </div>
         <div class="pricing-locale-switch" role="group" aria-label="언어 및 통화 선택">
           <button type="button" class="pricing-locale-btn" data-locale-choice="ko" aria-pressed="true">한국어 · ₩ KRW</button>
@@ -62,6 +62,18 @@
     </section>
 
     <section class="pricing-tiers-section container" aria-label="Branch 요금제 비교 카드">
+      <div class="pricing-billing-bar">
+        <div class="pricing-billing-switch" role="group" aria-label="결제 주기 선택">
+          <button type="button" class="pricing-billing-btn" data-billing-choice="monthly" aria-pressed="false">
+            <span data-i18n="billingMonthly">월간 구독</span>
+          </button>
+          <button type="button" class="pricing-billing-btn" data-billing-choice="annual" aria-pressed="true">
+            <span data-i18n="billingAnnual">연간 구독</span>
+            <span class="pricing-billing-pill" data-i18n="billingAnnualBadge">2개월 무료 · 영구 폴백</span>
+          </button>
+        </div>
+        <p class="pricing-billing-hint" data-i18n="billingHintAnnual">연간 구독은 월간 대비 2개월 절약되며, 만료 후에도 영구 폴백 라이선스가 제공됩니다.</p>
+      </div>
       <div class="pricing-grid">
         <!-- Free -->
         <article class="tier-card" id="free">
@@ -232,7 +244,7 @@
 
             <tr class="compare-group"><td colspan="4" data-i18n="grpTeam">라이선스 · 기업 도입 · 지원</td></tr>
             <tr><td data-i18n="rTeam1">오프라인 Ed25519 라이선스 키 (외부 라이선스 서버 통신 없음)</td><td><span class="compare-note" data-i18n="notePerpetual">영구 무료</span></td><td class="is-pro"><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
-            <tr><td data-i18n="rTeam2">연간 업데이트 패스 만료 후 영구 폴백(Perpetual Fallback)</td><td><span class="compare-note" data-i18n="notePerpetual">영구 무료</span></td><td class="is-pro"><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
+            <tr><td data-i18n="rTeam2">업데이트 만료 후 영구 폴백(Perpetual Fallback)</td><td><span class="compare-note" data-i18n="notePerpetual">영구 무료</span></td><td class="is-pro"><span class="compare-note" data-i18n="noteAnnualOnly">연간 전용</span></td><td><span class="compare-note" data-i18n="noteAnnualOnly">연간 전용</span></td></tr>
             <tr><td data-i18n="rTeam3">다좌석 통합 팀 키, 세금계산서·견적서(PO) 및 우선 고객지원</td><td><span class="compare-no">—</span></td><td class="is-pro"><span class="compare-no">—</span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
           </tbody>
         </table>
@@ -262,7 +274,7 @@
       </div>
       <div class="faq-list">
         <details open><summary><em class="faq-q" data-i18n="faq1Q">무료 체험 기간과 유료 전환 일정은 어떻게 되나요?</em><span aria-hidden="true">+</span></summary><p data-i18n="faq1A">Branch 1.0은 2027년 1월 1일 정식 출시되며, 이용약관 제4조 제2항의 30일 사전 공지 정책에 따라 2027년 1월 31일까지 모든 기능을 무료로 사용하실 수 있습니다. 2027년 2월 1일부터 Free / Pro / Team 구분이 적용되며, Free 범위의 로컬 Git 기능은 이후에도 영구 무료로 유지됩니다.</p></details>
-        <details><summary><em class="faq-q" data-i18n="faq2Q">1년 업데이트 패스가 만료되면 앱을 사용할 수 없게 되나요?</em><span aria-hidden="true">+</span></summary><p data-i18n="faq2A">아닙니다. Branch Pro와 Team은 영구 폴백(Perpetual Fallback)을 기본 보장합니다. 업데이트 패스를 갱신하지 않더라도 만료 시점 이전에 출시된 Branch 버전의 모든 Pro/Team 기능을 기한 제한 없이 계속 사용하실 수 있습니다. 새 기능 업데이트를 계속 받고 싶을 때만 할인가(₩29,000 / $24)로 갱신하시면 됩니다.</p></details>
+        <details><summary><em class="faq-q" data-i18n="faq2Q">월간 구독과 연간 구독의 차이는 무엇인가요?</em><span aria-hidden="true">+</span></summary><p data-i18n="faq2A">월간 구독(Pro ₩4,900/월 · Team ₩8,900/좌석·월)은 부담 없이 시작하고 언제든 해지할 수 있으며 활성 구독 기간 동안 모든 Pro/Team 기능을 이용합니다. 연간 구독(Pro ₩49,000/년 · Team ₩89,000/좌석·년)은 월간 대비 약 2개월이 무료이고, 1년 업데이트 패스가 만료되더라도 해당 시점의 Branch 버전을 평생 계속 쓸 수 있는 영구 폴백(Perpetual Fallback)이 포함됩니다.</p></details>
         <details><summary><em class="faq-q" data-i18n="faq3Q">폐쇄망이나 인터넷이 없는 사내망에서도 활성화할 수 있나요?</em><span aria-hidden="true">+</span></summary><p data-i18n="faq3A">네. 라이선스 키는 Ed25519 공개키 서명을 앱 내부에서 직접 검증하므로 활성화나 실행 중 외부 라이선스 서버에 전혀 접속하지 않습니다. 사내 폐쇄망 PC에서도 키 문자열만 입력하면 즉시 작동합니다.</p></details>
         <details><summary><em class="faq-q" data-i18n="faq4Q">한 사람이 Mac과 Windows PC 여러 대에서 사용할 수 있나요?</em><span aria-hidden="true">+</span></summary><p data-i18n="faq4A">네. 개인용 Branch Pro 라이선스는 본인 소유의 Mac 및 Windows 기기 최대 3대에 설치해 사용하실 수 있습니다. 여러 팀원이 함께 사용하는 경우 사용자 수에 맞게 Branch Team 좌석을 도입해 주세요.</p></details>
         <details><summary><em class="faq-q" data-i18n="faq5Q">국내 법인 세금계산서 발행이나 해외 영수증(Invoice) 처리가 가능한가요?</em><span aria-hidden="true">+</span></summary><p data-i18n="faq5A">국내 법인·사업자는 Branch Team 플랜에서 전자세금계산서, 견적서·발주서(PO), 법인카드 결제를 지원합니다. 해외 결제는 카드·인보이스 영수증이 자동 발급됩니다.</p></details>
