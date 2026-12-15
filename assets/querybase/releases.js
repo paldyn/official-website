@@ -158,7 +158,7 @@
       if (/^##\s+/.test(trimmed)) {
         flushParagraph();
         flushList();
-        const heading = trimmed.replace(/^##\s+/, '').trim();
+        const heading = trimmed.replace(/^##\s+/, '').replace(/`([^`]+)`/g, '$1').trim();
         currentSection = { title: heading, kind: classifySection(heading), blocks: [] };
         sections.push(currentSection);
         continue;
