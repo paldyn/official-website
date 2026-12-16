@@ -1,0 +1,233 @@
+/* Shared layout for Branch legal & policy pages (Privacy Policy, Refund Policy) */
+
+.legal-page {
+  padding: 52px 0 76px;
+}
+
+.legal-shell {
+  width: min(820px, 100%);
+  margin-inline: auto;
+}
+
+.legal-header {
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.legal-header h1 {
+  margin-top: 12px;
+  font-size: clamp(32px, 4vw, 44px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -1.6px;
+}
+
+.legal-lead {
+  margin-top: 14px;
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: var(--muted);
+}
+
+.legal-meta {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 12.5px;
+  color: #5d6475;
+}
+
+.legal-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legal-summary-card {
+  margin-top: 28px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  border: 1px solid var(--violet-line);
+  background: linear-gradient(135deg, rgba(var(--violet-rgb), 0.08), rgba(var(--violet-rgb), 0.025));
+}
+
+.legal-summary-card > strong {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--violet);
+}
+
+.legal-summary-card p strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.legal-summary-card p {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.legal-body {
+  margin-top: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.legal-section h2 {
+  font-size: 19px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: -0.45px;
+  color: var(--ink);
+}
+
+.legal-section p {
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: #363b49;
+}
+
+.legal-section ul {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: #363b49;
+}
+
+.legal-section li strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.legal-section a {
+  color: var(--violet);
+  border-bottom: 1px solid var(--violet-line);
+}
+
+.legal-section a:hover {
+  color: var(--violet-hover);
+  border-color: var(--violet);
+}
+
+.legal-table-wrap {
+  margin-top: 14px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.legal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  text-align: left;
+}
+
+.legal-table th,
+.legal-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #eef0f6;
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.legal-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.legal-table th {
+  background: #f5f6fa;
+  font-size: 12px;
+  font-weight: 700;
+  color: #4f5668;
+}
+
+.legal-contact-card {
+  margin-top: 8px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.legal-contact-card > div > strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.legal-contact-card p {
+  margin-top: 5px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.legal-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.legal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 9px;
+  border: 1px solid var(--violet);
+  background: var(--violet);
+  color: #fff !important;
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--violet) !important;
+  transition: background-color .15s, border-color .15s;
+}
+
+.legal-btn:hover {
+  background: var(--violet-hover);
+  border-color: var(--violet-hover) !important;
+}
+
+.legal-btn--ghost {
+  background: #fff;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+
+.legal-btn--ghost:hover {
+  border-color: var(--violet) !important;
+  color: var(--violet) !important;
+}
+
+[data-lang-block][hidden] {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .legal-page {
+    padding: 34px 0 56px;
+  }
+  .legal-summary-card,
+  .legal-contact-card {
+    padding: 16px 18px;
+  }
+}

@@ -62,6 +62,8 @@
       navDownload: '다운로드',
       footerSupport: '고객지원',
       footerTerms: '이용약관',
+      footerPrivacy: '개인정보처리방침',
+      footerRefund: '환불 정책',
       eyebrow: 'BRANCH PRICING · 라이선스 안내',
       heroTitle1: '일상 로컬 Git은 영구 무료.',
       heroTitle2: '고급 워크플로만 필요할 때.',
@@ -230,6 +232,8 @@
       navDownload: 'Download',
       footerSupport: 'Support',
       footerTerms: 'Terms',
+      footerPrivacy: 'Privacy Policy',
+      footerRefund: 'Refund Policy',
       eyebrow: 'BRANCH PRICING · LICENSING',
       heroTitle1: 'Core local Git is free forever.',
       heroTitle2: 'Upgrade only when you need more.',
@@ -565,7 +569,7 @@
     });
 
     document.querySelectorAll('[data-site-lang]').forEach(btn => {
-      btn.setAttribute('aria-pressed', btn.getAttribute('data-site-lang') === activeLocale ? 'true' : 'false');
+      btn.setAttribute('aria-checked', btn.getAttribute('data-site-lang') === activeLocale ? 'true' : 'false');
     });
 
     window.dispatchEvent(new CustomEvent('branch:langchange', { detail: { lang: activeLocale } }));

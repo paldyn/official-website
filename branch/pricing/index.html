@@ -19,10 +19,11 @@
   <link rel="icon" href="../../assets/branch/favicon.png?v=20261007-full-icon" type="image/png" sizes="128x128">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/complete/WantedSansVariable.min.css">
-  <link rel="stylesheet" href="../../assets/branch/landing.css?v=20261216-i18n1">
-  <link rel="stylesheet" href="../../assets/branch/pricing.css?v=20261216-v5">
+  <link rel="stylesheet" href="../../assets/branch/landing.css?v=20261216-globe1">
+  <link rel="stylesheet" href="../../assets/branch/pricing.css?v=20261216-v6">
+  <script defer src="../../assets/branch/lang-menu.js?v=20261216-globe1"></script>
   <script defer src="../../assets/branch/nav-download.js?v=20261216-i18n1"></script>
-  <script defer src="../../assets/branch/pricing.js?v=20261216-v6"></script>
+  <script defer src="../../assets/branch/pricing.js?v=20261216-v7"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -33,7 +34,23 @@
         <a class="nav-link" href="../" data-i18n="navOverview">소개</a>
         <a class="nav-link" href="./" aria-current="page" data-i18n="navPricing">요금제</a>
         <a class="nav-link" href="../releases/" data-i18n="navReleases">릴리즈 노트</a>
-        <div class="nav-lang-switch" role="group" aria-label="Language"><button type="button" class="nav-lang-btn" data-site-lang="ko" aria-pressed="true">한국어</button><button type="button" class="nav-lang-btn" data-site-lang="en" aria-pressed="false">EN</button></div>
+        <div class="nav-lang" data-lang-menu>
+          <button type="button" class="nav-lang-trigger" data-lang-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Language">
+            <svg class="nav-lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            <span class="nav-lang-code" data-lang-code>KO</span>
+            <svg class="nav-lang-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+          </button>
+          <div class="nav-lang-menu" data-lang-panel role="menu" aria-label="Language" hidden>
+            <button type="button" class="nav-lang-option" role="menuitemradio" data-site-lang="ko" aria-checked="true">
+              <span>한국어</span>
+              <svg class="nav-lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            </button>
+            <button type="button" class="nav-lang-option" role="menuitemradio" data-site-lang="en" aria-checked="false">
+              <span>English</span>
+              <svg class="nav-lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            </button>
+          </div>
+        </div>
         <div class="nav-download" data-nav-download data-terms-href="../terms/" data-releases-href="../releases/"><a class="nav-release" href="../#download" data-nav-download-trigger aria-haspopup="dialog" aria-expanded="false"><span data-i18n="navDownload">다운로드</span><svg class="nav-release-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5"/></svg></a></div>
       </div>
     </nav>
@@ -352,6 +369,8 @@
       <a href="../releases/" data-i18n="navReleases">릴리즈 노트</a>
       <a href="https://support.paldyn.com/products/branch" target="_blank" rel="noopener noreferrer" data-i18n="footerSupport">고객지원</a>
       <a id="pricing-footer-terms" href="../terms/" data-i18n="footerTerms">이용약관</a>
+      <a href="../privacy/" data-i18n="footerPrivacy">개인정보처리방침</a>
+      <a href="../refund/" data-i18n="footerRefund">환불 정책</a>
       <span>© 2026 PALDYN</span>
     </div>
   </footer>

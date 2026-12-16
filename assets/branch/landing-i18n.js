@@ -114,6 +114,8 @@
 
       footerSupport: '고객지원',
       footerTerms: '이용약관',
+      footerPrivacy: '개인정보처리방침',
+      footerRefund: '환불 정책',
       footerRevision: '이용약관 개정 안내(2027년 1월 1일 시행)',
     },
     en: {
@@ -225,6 +227,8 @@
 
       footerSupport: 'Support',
       footerTerms: 'Terms of Use',
+      footerPrivacy: 'Privacy Policy',
+      footerRefund: 'Refund Policy',
       footerRevision: 'Terms update notice (Effective Jan 1, 2027)',
     },
   };
@@ -269,7 +273,7 @@
     if (footerRev) footerRev.setAttribute('href', activeLang === 'en' ? 'terms/en/#revision' : 'terms/#revision');
 
     document.querySelectorAll('[data-site-lang]').forEach(btn => {
-      btn.setAttribute('aria-pressed', btn.getAttribute('data-site-lang') === activeLang ? 'true' : 'false');
+      btn.setAttribute('aria-checked', btn.getAttribute('data-site-lang') === activeLang ? 'true' : 'false');
     });
 
     window.dispatchEvent(new CustomEvent('branch:langchange', { detail: { lang: activeLang } }));
