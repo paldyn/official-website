@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Branch 요금제 및 라이선스 — PALDYN</title>
-  <meta name="description" content="Branch 데스크톱 Git 클라이언트 요금제 안내. 핵심 로컬 Git 기능은 영구 무료이며, 호스팅·CI/CD·루틴 자동화·통계 등 Pro·Team 기능은 오프라인 Ed25519 라이선스 키와 영구 폴백으로 제공합니다.">
+  <meta name="description" content="Branch 데스크톱 Git 클라이언트 개인(Free·Pro) 및 팀·기업(Team·Enterprise) 요금제 안내. 핵심 로컬 Git은 영구 무료이며, 오프라인 Ed25519 라이선스 키와 연간 영구 폴백을 제공합니다.">
   <meta name="theme-color" content="#6554c0">
   <meta name="color-scheme" content="light">
   <meta name="robots" content="index, follow">
@@ -13,16 +13,16 @@
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="Branch">
   <meta property="og:title" content="Branch 요금제 및 라이선스 — PALDYN">
-  <meta property="og:description" content="일상 로컬 Git은 영구 무료. 호스팅·CI/CD·원클릭 루틴·통계는 연간 업데이트 패스 + 영구 폴백 오프라인 라이선스로 업그레이드하세요.">
+  <meta property="og:description" content="일상 로컬 Git은 영구 무료. 개인 Pro부터 팀 표준화·리포트의 Team, 사내 배포·보안 정책의 Enterprise까지 투명하게 선택하세요.">
   <meta property="og:url" content="https://paldyn.com/branch/pricing/">
   <meta property="og:image" content="https://paldyn.com/assets/branch/workspace-preview.png">
   <link rel="icon" href="../../assets/branch/favicon.png?v=20261007-full-icon" type="image/png" sizes="128x128">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/complete/WantedSansVariable.min.css">
   <link rel="stylesheet" href="../../assets/branch/landing.css?v=20261213-light">
-  <link rel="stylesheet" href="../../assets/branch/pricing.css?v=20261216-v4">
+  <link rel="stylesheet" href="../../assets/branch/pricing.css?v=20261216-v5">
   <script defer src="../../assets/branch/nav-download.js?v=20261211-nav-dl3"></script>
-  <script defer src="../../assets/branch/pricing.js?v=20261216-v4"></script>
+  <script defer src="../../assets/branch/pricing.js?v=20261216-v5"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -44,7 +44,7 @@
         <div class="pricing-hero-copy">
           <p class="eyebrow" data-i18n="eyebrow">BRANCH PRICING · 오프라인 라이선스</p>
           <h1 id="pricing-title"><span data-i18n="heroTitle1">일상 로컬 Git은 영구 무료.</span><br><span class="hero-accent" data-i18n="heroTitle2">고급 워크플로만 필요할 때.</span></h1>
-          <p class="pricing-hero-desc" data-i18n="heroDesc">Branch는 텔레메트리 제로·강제 로그인 없는 로컬-퍼스트 원칙을 지킵니다. 핵심 로컬 Git 기능은 개인·상업용 모두 영구 무료이며, 자동화·호스팅·CI/CD 워크플로는 월간 구독 또는 연간 업데이트 패스(영구 폴백 보장)로 업그레이드할 수 있습니다.</p>
+          <p class="pricing-hero-desc" data-i18n="heroDesc">Branch는 텔레메트리 제로·강제 로그인 없는 로컬-퍼스트 원칙을 지킵니다. 핵심 로컬 Git 기능은 개인·상업용 모두 영구 무료이며, 개인 Pro부터 팀 표준화·사내 배포까지 필요한 규모에 맞춰 선택할 수 있습니다.</p>
         </div>
         <div class="pricing-locale-switch" role="group" aria-label="언어 및 통화 선택">
           <button type="button" class="pricing-locale-btn" data-locale-choice="ko" aria-pressed="true">한국어 · ₩ KRW</button>
@@ -62,21 +62,35 @@
     </section>
 
     <section class="pricing-tiers-section container" aria-label="Branch 요금제 비교 카드">
-      <div class="pricing-billing-bar">
-        <div class="pricing-billing-switch" role="group" aria-label="결제 주기 선택">
-          <button type="button" class="pricing-billing-btn" data-billing-choice="monthly" aria-pressed="false">
-            <span data-i18n="billingMonthly">월간 구독</span>
-          </button>
-          <button type="button" class="pricing-billing-btn" data-billing-choice="annual" aria-pressed="true">
-            <span data-i18n="billingAnnual">연간 구독</span>
-            <span class="pricing-billing-pill" data-i18n="billingAnnualBadge">2개월 무료 · 영구 폴백</span>
-          </button>
+      <div class="pricing-controls-bar">
+        <div class="pricing-controls-row">
+          <div class="pricing-audience-switch" role="tablist" aria-label="플랜 구분">
+            <button type="button" role="tab" class="pricing-audience-btn" data-audience-choice="personal" aria-selected="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span data-i18n="audiencePersonal">개인</span>
+            </button>
+            <button type="button" role="tab" class="pricing-audience-btn" data-audience-choice="team" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span data-i18n="audienceTeam">팀 · 기업</span>
+            </button>
+          </div>
+
+          <div class="pricing-billing-switch" role="group" aria-label="결제 주기 선택">
+            <button type="button" class="pricing-billing-btn" data-billing-choice="monthly" aria-pressed="false">
+              <span data-i18n="billingMonthly">월간 구독</span>
+            </button>
+            <button type="button" class="pricing-billing-btn" data-billing-choice="annual" aria-pressed="true">
+              <span data-i18n="billingAnnual">연간 구독</span>
+              <span class="pricing-billing-pill" data-i18n="billingAnnualBadge">2개월 무료 · 영구 폴백</span>
+            </button>
+          </div>
         </div>
         <p class="pricing-billing-hint" data-i18n="billingHintAnnual">연간 구독은 월간 대비 2개월 절약되며, 만료 후에도 영구 폴백 라이선스가 제공됩니다.</p>
       </div>
-      <div class="pricing-grid">
+
+      <div class="pricing-grid" data-pricing-panel="personal" role="tabpanel">
         <!-- Free -->
-        <article class="tier-card" id="free">
+        <article class="tier-card" id="free" data-tier-audience="personal">
           <div class="tier-head">
             <div class="tier-title-row">
               <div class="tier-name-group">
@@ -109,7 +123,7 @@
         </article>
 
         <!-- Pro -->
-        <article class="tier-card is-recommended" id="pro">
+        <article class="tier-card is-recommended" id="pro" data-tier-audience="personal">
           <div class="tier-head">
             <div class="tier-title-row">
               <div class="tier-name-group">
@@ -120,7 +134,7 @@
               </div>
               <span class="tier-badge" data-i18n="proBadge">추천 · 얼리버드 20%</span>
             </div>
-            <p class="tier-subtitle" data-i18n="proSub">호스팅 연동, CI/CD, 원클릭 루틴, 코드 검색과 통계를 모두 담은 완성형 워크플로.</p>
+            <p class="tier-subtitle" data-i18n="proSub">호스팅 연동, CI/CD, 원클릭 루틴, 코드 검색과 통계를 모두 담은 개인용 완성형 워크플로.</p>
           </div>
           <div class="tier-price-box">
             <div class="tier-price-row">
@@ -141,12 +155,14 @@
               <span data-i18n="proCta">Pro 얼리버드 신청 · 구매</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
-            <p class="tier-action-note" data-i18n="proNote">결제 후 이메일로 오프라인 라이선스 키 즉시 발급</p>
+            <p class="tier-action-note" data-i18n="proNote">개인 소유 기기 최대 3대 · 결제 즉시 이메일로 키 발급</p>
           </div>
         </article>
+      </div>
 
+      <div class="pricing-grid" data-pricing-panel="team" role="tabpanel" hidden>
         <!-- Team -->
-        <article class="tier-card" id="team">
+        <article class="tier-card is-recommended" id="team" data-tier-audience="team">
           <div class="tier-head">
             <div class="tier-title-row">
               <div class="tier-name-group">
@@ -155,33 +171,72 @@
                 </span>
                 <h2 data-i18n="teamName">Branch Team</h2>
               </div>
-              <span class="tier-badge" data-i18n="teamBadge">기업 · 팀</span>
+              <span class="tier-badge" data-i18n="teamBadge">팀 표준화 · 추천</span>
             </div>
-            <p class="tier-subtitle" data-i18n="teamSub">사내 Git·폐쇄망 환경, 다좌석 통합 관리 및 세금계산서 도입을 위한 팀 플랜.</p>
+            <p class="tier-subtitle" data-i18n="teamSub">팀 전체가 같은 Git 규칙·루틴으로 일하고, 회사가 좌석을 중앙 관리하는 팀 플랜.</p>
           </div>
           <div class="tier-price-box">
             <div class="tier-price-row">
               <span class="tier-amount" data-i18n="teamAmount">₩89,000</span>
               <span class="tier-unit" data-i18n="teamUnit">/ 좌석 · 년</span>
             </div>
-            <p class="tier-subline" data-i18n="teamSubline">오프라인 다좌석 키 · 국내 세금계산서 · 우선 고객지원</p>
+            <p class="tier-subline" data-i18n="teamSubline">회사 귀속 좌석(재배정 가능) · 통합 팀 키 · 영구 폴백 포함</p>
           </div>
           <ul class="tier-features">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="teamF1">모든 좌석에 Branch Pro 전 기능 및 영구 폴백 포함</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="teamF2">좌석 수가 서명된 단일 오프라인 팀 라이선스 키 제공</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="teamF3">외부 라이선스 서버 통신 없음 (폐쇄망·사내망 완벽 대응)</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="teamF4">국내 전자세금계산서, 법인카드, 견적서·발주서(PO) 처리</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="teamF5">PALDYN 고객지원 우선 응답 및 팀 공유 루틴 도입 지원</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="teamF1">모든 좌석에 Branch Pro 전 기능 포함 (연간 시 영구 폴백)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="teamF2">레포 내 .branch/ 팀 공용 루틴·규칙 자동 동기화 (입사자 즉시 적용)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="teamF3">보호 브랜치·시크릿 유출 차단·대용량 제한 등 팀 안전 정책 표준화</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="teamF4">팀 통계·기여도·릴리즈 리포트 원클릭 내보내기 (Markdown / CSV)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="teamF5">회사 귀속 좌석 재배정 · 사내 PC 배포용 팀 키 및 우선 고객지원</span></li>
           </ul>
           <div class="tier-actions">
-            <a class="tier-cta" data-checkout="team" href="mailto:support@paldyn.com">
+            <a class="tier-cta is-primary" data-checkout="team" href="mailto:support@paldyn.com">
               <span data-i18n="teamCta">팀 좌석 구매 · 견적 문의</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
-            <p class="tier-action-note" data-i18n="teamNote">1좌석부터 도입 가능 · 5좌석 이상 볼륨 견적 협의</p>
+            <p class="tier-action-note" data-i18n="teamNote">1좌석부터 시작 · 영업일 1일 이내 우선 응답</p>
+          </div>
+        </article>
+
+        <!-- Enterprise -->
+        <article class="tier-card" id="enterprise" data-tier-audience="team">
+          <div class="tier-head">
+            <div class="tier-title-row">
+              <div class="tier-name-group">
+                <span class="tier-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/></svg>
+                </span>
+                <h2 data-i18n="entName">Branch Enterprise</h2>
+              </div>
+              <span class="tier-badge" data-i18n="entBadge">20좌석 이상</span>
+            </div>
+            <p class="tier-subtitle" data-i18n="entSub">사내 전용 업데이트 서버, MDM 대량 배포와 보안 정책 거버넌스가 필요한 조직용 플랜.</p>
+          </div>
+          <div class="tier-price-box">
+            <div class="tier-price-row">
+              <span class="tier-amount" data-i18n="entAmount">맞춤 견적</span>
+              <span class="tier-unit" data-i18n="entUnit">20좌석+</span>
+            </div>
+            <p class="tier-subline" data-i18n="entSubline">볼륨 할인 · 전담 온보딩 · 보안성 검토 · SLA</p>
+          </div>
+          <ul class="tier-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="entF1">Branch Team 전체 기능 포함 (영구 폴백 보장)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="entF2">폐쇄망·사내망 전용 업데이트 피드 서버 URL 지정</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="entF3">MDM · Intune · Jamf 무인 대량 배포 패키지 지원 (PKG / MSI)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="entF4">관리자 보안 정책 잠금(외부 연동·업데이트·셸 제한) 및 감사 기록 내보내기</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="entF5">보안성 검토 서류 · SBOM(소프트웨어 자재명세서) · SLA 및 전담 온보딩</span></li>
+          </ul>
+          <div class="tier-actions">
+            <a class="tier-cta" data-checkout="enterprise" href="mailto:support@paldyn.com">
+              <span data-i18n="entCta">Enterprise 도입 상담</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <p class="tier-action-note" data-i18n="entNote">사내망 PoC 평가판 및 보안 검토 자료 제공</p>
           </div>
         </article>
       </div>
+
+      <p class="pricing-procurement-bar" id="pricing-procurement-bar" data-i18n="procurementBar" hidden>팀·기업 플랜은 국내 전자세금계산서, 법인카드, 견적서·발주서(PO) 및 해외 인보이스 결제를 지원합니다.</p>
     </section>
 
     <section class="renew-section container" id="renew" aria-label="영구 폴백 · 오프라인 검증 · 라이선스 갱신">
@@ -193,8 +248,8 @@
         </article>
         <article class="trust-card">
           <span class="trust-card-eyebrow" data-i18n="trust2Eyebrow">ZERO TELEMETRY · OFFLINE ED25519</span>
-          <h3 data-i18n="trust2Title">완전 오프라인 서명 검증</h3>
-          <p data-i18n="trust2Desc">Branch 라이선스 키(BRANCH-V1.…)는 앱 내부에서 Ed25519 공개키로 오프라인 검증됩니다. 활성화를 위해 외부 라이선스 서버로 데이터를 보내지 않습니다.</p>
+          <h3 data-i18n="trust2Title">전 플랜 100% 오프라인 검증</h3>
+          <p data-i18n="trust2Desc">Branch 라이선스 키(BRANCH-V1.…)는 개인·팀 구분 없이 앱 내부에서 Ed25519 공개키로 오프라인 검증됩니다. 외부 라이선스 서버로 어떤 정보도 보내지 않습니다.</p>
         </article>
         <article class="trust-card" id="renew-card">
           <span class="trust-card-eyebrow" data-i18n="trust3Eyebrow">RENEW &amp; MANAGE</span>
@@ -212,7 +267,7 @@
       <div class="section-heading">
         <p class="section-label" data-i18n="compareLabel">기능 비교</p>
         <h2 id="compare-title" data-i18n="compareTitle">플랜별 제공 기능 한눈에 보기</h2>
-        <p data-i18n="compareDesc">로컬 Git 기본기는 무료로 지키고, 팀 협업·자동화·CI/CD와 기업 도입 기능만 투명하게 구분했습니다.</p>
+        <p data-i18n="compareDesc">로컬 Git 기본기는 무료로 지키고, 개인 생산성·팀 표준화·엔터프라이즈 배포 기능을 투명하게 구분했습니다.</p>
       </div>
       <div class="compare-table-wrap">
         <table class="compare-table">
@@ -222,30 +277,35 @@
               <th scope="col">Free</th>
               <th scope="col" class="is-pro">Pro</th>
               <th scope="col">Team</th>
+              <th scope="col">Enterprise</th>
             </tr>
           </thead>
           <tbody>
-            <tr class="compare-group"><td colspan="4" data-i18n="grpLocal">로컬 Git 핵심 작업</td></tr>
-            <tr><td data-i18n="rLocal1">커밋 그래프(4종 스타일), 시맨틱 Diff, 줄·청크 단위 스테이징</td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td class="is-pro"><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
-            <tr><td data-i18n="rLocal2">병합, 인터랙티브 리베이스, 3-way 충돌 편집기, 스태시</td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td class="is-pro"><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
-            <tr><td data-i18n="rLocal3">파일·폴더 이력, Blame, 워크트리, 서브모듈, Git LFS, Bisect</td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td class="is-pro"><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
-            <tr><td data-i18n="rLocal4">내장 Git(macOS·Windows) 및 다크·라이트 기본 테마</td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td class="is-pro"><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
+            <tr class="compare-group"><td colspan="5" data-i18n="grpLocal">로컬 Git 핵심 작업</td></tr>
+            <tr><td data-i18n="rLocal1">커밋 그래프(4종 스타일), 시맨틱 Diff, 줄·청크 단위 스테이징</td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td class="is-pro"><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
+            <tr><td data-i18n="rLocal2">병합, 인터랙티브 리베이스, 3-way 충돌 편집기, 스태시</td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td class="is-pro"><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
+            <tr><td data-i18n="rLocal3">파일·폴더 이력, Blame, 워크트리, 서브모듈, Git LFS, Bisect</td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td class="is-pro"><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
+            <tr><td data-i18n="rLocal4">내장 Git(macOS·Windows) 및 다크·라이트 기본 테마</td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td class="is-pro"><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
 
-            <tr class="compare-group"><td colspan="4" data-i18n="grpAuto">자동화 · 생산성 · 분석</td></tr>
-            <tr><td data-i18n="rAuto1">원클릭 루틴 자동화(20종 템플릿 · 셸 단계 · 팀 공유 JSON)</td><td><span class="compare-no">—</span></td><td class="is-pro"><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
-            <tr><td data-i18n="rAuto2">작업공간 멀티 레포 일괄 작업(페치·풀·푸시·브랜치 전환·루틴)</td><td><span class="compare-no">—</span></td><td class="is-pro"><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
-            <tr><td data-i18n="rAuto3">인앱 퀵 터미널, 비파괴 WIP 스냅샷, 스마트 커밋, 안전 점검 가드</td><td><span class="compare-no">—</span></td><td class="is-pro"><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
-            <tr><td data-i18n="rAuto4">3탭 레포 통계, 레포 전역 코드 검색(git grep), Sparse-Checkout</td><td><span class="compare-no">—</span></td><td class="is-pro"><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
-            <tr><td data-i18n="rAuto5">설정+레포 백업/이전, Git Flow, 시각적 .gitignore·훅·설정 편집기</td><td><span class="compare-no">—</span></td><td class="is-pro"><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
+            <tr class="compare-group"><td colspan="5" data-i18n="grpAuto">자동화 · 생산성 · 호스팅 · CI/CD</td></tr>
+            <tr><td data-i18n="rAuto1">원클릭 루틴 자동화(20종 템플릿 · 단축키 · 셸 단계)</td><td><span class="compare-no">—</span></td><td class="is-pro"><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
+            <tr><td data-i18n="rAuto2">작업공간 멀티 레포 일괄 작업 · 인앱 퀵 터미널 · WIP 스냅샷</td><td><span class="compare-no">—</span></td><td class="is-pro"><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
+            <tr><td data-i18n="rAuto3">3탭 레포 통계, 전역 코드 검색(git grep), Sparse-Checkout, 백업/이전</td><td><span class="compare-no">—</span></td><td class="is-pro"><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
+            <tr><td data-i18n="rHost1">GitHub · GitLab · Gitea PR/MR 리뷰, 이슈, 호스팅 릴리즈 발행</td><td><span class="compare-no">—</span></td><td class="is-pro"><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
+            <tr><td data-i18n="rHost2">GitHub Actions · GitLab CI · Drone CI 파이프라인 제어 및 실시간 로그</td><td><span class="compare-no">—</span></td><td class="is-pro"><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
 
-            <tr class="compare-group"><td colspan="4" data-i18n="grpHost">호스팅 · CI/CD 연동</td></tr>
-            <tr><td data-i18n="rHost1">GitHub · GitLab · Gitea PR/MR 리뷰, 이슈, 호스팅 릴리즈 발행</td><td><span class="compare-no">—</span></td><td class="is-pro"><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
-            <tr><td data-i18n="rHost2">GitHub Actions · GitLab CI · Drone CI 파이프라인 제어 및 실시간 로그</td><td><span class="compare-no">—</span></td><td class="is-pro"><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
+            <tr class="compare-group"><td colspan="5" data-i18n="grpTeam">팀 표준화 · 리포트 · 좌석 관리</td></tr>
+            <tr><td data-i18n="rTeamSync">레포 내 .branch/ 팀 공용 루틴·안전 점검 가드 정책 자동 동기화</td><td><span class="compare-no">—</span></td><td class="is-pro"><span class="compare-no">—</span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
+            <tr><td data-i18n="rTeamReport">팀 통계·기여도·릴리즈 리포트 내보내기 (Markdown / CSV)</td><td><span class="compare-no">—</span></td><td class="is-pro"><span class="compare-no">—</span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
+            <tr><td data-i18n="rTeamSeats">회사 귀속 좌석(재배정)·통합 팀 키 및 PALDYN 우선 고객지원</td><td><span class="compare-no">—</span></td><td class="is-pro"><span class="compare-no">—</span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
 
-            <tr class="compare-group"><td colspan="4" data-i18n="grpTeam">라이선스 · 기업 도입 · 지원</td></tr>
-            <tr><td data-i18n="rTeam1">오프라인 Ed25519 라이선스 키 (외부 라이선스 서버 통신 없음)</td><td><span class="compare-note" data-i18n="notePerpetual">영구 무료</span></td><td class="is-pro"><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
-            <tr><td data-i18n="rTeam2">업데이트 만료 후 영구 폴백(Perpetual Fallback)</td><td><span class="compare-note" data-i18n="notePerpetual">영구 무료</span></td><td class="is-pro"><span class="compare-note" data-i18n="noteAnnualOnly">연간 전용</span></td><td><span class="compare-note" data-i18n="noteAnnualOnly">연간 전용</span></td></tr>
-            <tr><td data-i18n="rTeam3">다좌석 통합 팀 키, 세금계산서·견적서(PO) 및 우선 고객지원</td><td><span class="compare-no">—</span></td><td class="is-pro"><span class="compare-no">—</span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
+            <tr class="compare-group"><td colspan="5" data-i18n="grpEnt">엔터프라이즈 배포 · 보안 거버넌스</td></tr>
+            <tr><td data-i18n="rEntFeed">사내 전용 업데이트 피드 URL 지정 및 MDM 무인 배포 패키지(PKG / MSI)</td><td><span class="compare-no">—</span></td><td class="is-pro"><span class="compare-no">—</span></td><td><span class="compare-no">—</span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
+            <tr><td data-i18n="rEntPolicy">관리자 보안 정책 잠금, 감사 기록 내보내기, SBOM 및 SLA</td><td><span class="compare-no">—</span></td><td class="is-pro"><span class="compare-no">—</span></td><td><span class="compare-no">—</span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
+
+            <tr class="compare-group"><td colspan="5" data-i18n="grpLic">라이선스 정책</td></tr>
+            <tr><td data-i18n="rLicOffline">오프라인 Ed25519 라이선스 검증 (텔레메트리 제로)</td><td><span class="compare-note" data-i18n="notePerpetual">영구 무료</span></td><td class="is-pro"><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
+            <tr><td data-i18n="rLicFallback">업데이트 만료 후 영구 폴백(Perpetual Fallback)</td><td><span class="compare-note" data-i18n="notePerpetual">영구 무료</span></td><td class="is-pro"><span class="compare-note" data-i18n="noteAnnualOnly">연간 전용</span></td><td><span class="compare-note" data-i18n="noteAnnualOnly">연간 전용</span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
           </tbody>
         </table>
       </div>
@@ -259,7 +319,7 @@
           <p data-i18n="startDesc">별도 계정 로그인이나 상시 인터넷 연결 없이, 서명된 키 한 줄로 바로 활성화됩니다.</p>
         </div>
         <ol class="start-steps">
-          <li><span aria-hidden="true">01</span><div><h3 data-i18n="step1Title">플랜 선택 및 결제 · 신청</h3><p data-i18n="step1Desc">이 페이지에서 Pro 또는 Team 플랜을 선택해 결제하거나 팀 견적·얼리버드를 신청하세요.</p></div></li>
+          <li><span aria-hidden="true">01</span><div><h3 data-i18n="step1Title">플랜 선택 및 결제 · 신청</h3><p data-i18n="step1Desc">개인(Pro) 또는 팀·기업(Team·Enterprise) 플랜을 선택해 결제하거나 도입 문의를 신청하세요.</p></div></li>
           <li><span aria-hidden="true">02</span><div><h3 data-i18n="step2Title">이메일로 라이선스 키 수령</h3><p data-i18n="step2Desc">결제가 완료되면 BRANCH-V1.으로 시작하는 오프라인 서명 라이선스 키가 이메일로 발급됩니다.</p></div></li>
           <li><span aria-hidden="true">03</span><div><h3 data-i18n="step3Title">Branch 앱에 붙여넣기</h3><p data-i18n="step3Desc">Branch 앱의 설정 → 라이선스(또는 우측 열쇠 아이콘)에 키를 붙여넣으면 오프라인 검증 후 즉시 활성화됩니다.</p></div></li>
         </ol>
@@ -273,11 +333,11 @@
         <a href="https://support.paldyn.com/products/branch" target="_blank" rel="noopener noreferrer"><span data-i18n="faqSupport">고객지원 센터</span> <span aria-hidden="true">↗</span></a>
       </div>
       <div class="faq-list">
-        <details open><summary><em class="faq-q" data-i18n="faq1Q">무료 체험 기간과 유료 전환 일정은 어떻게 되나요?</em><span aria-hidden="true">+</span></summary><p data-i18n="faq1A">이용약관 제4조 제2항의 30일 사전 공지 정책에 따라 2027년 1월 31일까지 모든 기능을 무료로 사용하실 수 있습니다. 2027년 2월 1일 Branch 1.0 정식 출시와 함께 Free / Pro / Team 구분이 적용되며, Free 범위의 로컬 Git 기능은 이후에도 영구 무료로 유지됩니다.</p></details>
+        <details open><summary><em class="faq-q" data-i18n="faq1Q">무료 체험 기간과 유료 전환 일정은 어떻게 되나요?</em><span aria-hidden="true">+</span></summary><p data-i18n="faq1A">이용약관 제4조 제2항의 30일 사전 공지 정책에 따라 2027년 1월 31일까지 모든 기능을 무료로 사용하실 수 있습니다. 2027년 2월 1일 Branch 1.0 정식 출시와 함께 개인(Free·Pro) 및 팀·기업(Team·Enterprise) 플랜이 적용되며, Free 범위의 로컬 Git 기능은 이후에도 영구 무료로 유지됩니다.</p></details>
         <details><summary><em class="faq-q" data-i18n="faq2Q">월간 구독과 연간 구독의 차이는 무엇인가요?</em><span aria-hidden="true">+</span></summary><p data-i18n="faq2A">월간 구독(Pro ₩4,900/월 · Team ₩8,900/좌석·월)은 부담 없이 시작하고 언제든 해지할 수 있으며 활성 구독 기간 동안 모든 Pro/Team 기능을 이용합니다. 연간 구독(Pro ₩49,000/년 · Team ₩89,000/좌석·년)은 월간 대비 약 2개월이 무료이고, 1년 업데이트 패스가 만료되더라도 해당 시점의 Branch 버전을 평생 계속 쓸 수 있는 영구 폴백(Perpetual Fallback)이 포함됩니다.</p></details>
-        <details><summary><em class="faq-q" data-i18n="faq3Q">폐쇄망이나 인터넷이 없는 사내망에서도 활성화할 수 있나요?</em><span aria-hidden="true">+</span></summary><p data-i18n="faq3A">네. 라이선스 키는 Ed25519 공개키 서명을 앱 내부에서 직접 검증하므로 활성화나 실행 중 외부 라이선스 서버에 전혀 접속하지 않습니다. 사내 폐쇄망 PC에서도 키 문자열만 입력하면 즉시 작동합니다.</p></details>
-        <details><summary><em class="faq-q" data-i18n="faq4Q">한 사람이 Mac과 Windows PC 여러 대에서 사용할 수 있나요?</em><span aria-hidden="true">+</span></summary><p data-i18n="faq4A">네. 개인용 Branch Pro 라이선스는 본인 소유의 Mac 및 Windows 기기 최대 3대에 설치해 사용하실 수 있습니다. 여러 팀원이 함께 사용하는 경우 사용자 수에 맞게 Branch Team 좌석을 도입해 주세요.</p></details>
-        <details><summary><em class="faq-q" data-i18n="faq5Q">국내 법인 세금계산서 발행이나 해외 영수증(Invoice) 처리가 가능한가요?</em><span aria-hidden="true">+</span></summary><p data-i18n="faq5A">국내 법인·사업자는 Branch Team 플랜에서 전자세금계산서, 견적서·발주서(PO), 법인카드 결제를 지원합니다. 해외 결제는 카드·인보이스 영수증이 자동 발급됩니다.</p></details>
+        <details><summary><em class="faq-q" data-i18n="faq3Q">개인 Pro와 Branch Team의 가장 큰 차이는 무엇인가요?</em><span aria-hidden="true">+</span></summary><p data-i18n="faq3A">개인 Pro는 개인 개발자 본인 소유 기기(최대 3대)용 라이선스입니다. Branch Team은 회사 귀속 좌석으로 퇴사·입사 시 자유롭게 재배정할 수 있으며, 레포 기반 .branch/ 팀 공용 루틴·안전 정책 자동 동기화, 팀 통계·릴리즈 리포트 내보내기 및 우선 고객지원을 제공합니다.</p></details>
+        <details><summary><em class="faq-q" data-i18n="faq4Q">폐쇄망이나 인터넷이 없는 사내망에서도 활성화할 수 있나요?</em><span aria-hidden="true">+</span></summary><p data-i18n="faq4A">네. 모든 Branch 라이선스 키는 앱 내부에서 Ed25519 공개키로 오프라인 검증되므로 활성화나 실행 중 외부 라이선스 서버에 접속하지 않습니다. 사내 전용 업데이트 서버나 MDM 무인 배포가 필요하면 Branch Enterprise를 선택해 주세요.</p></details>
+        <details><summary><em class="faq-q" data-i18n="faq5Q">국내 법인 세금계산서 발행이나 해외 영수증(Invoice) 처리가 가능한가요?</em><span aria-hidden="true">+</span></summary><p data-i18n="faq5A">팀·기업 플랜에서는 국내 전자세금계산서, 견적서·발주서(PO), 법인카드 결제를 지원합니다. 온라인 카드·간편결제 시에는 영수증·인보이스가 자동 발급됩니다.</p></details>
         <details><summary><em class="faq-q" data-i18n="faq6Q">환불 정책은 어떻게 되나요?</em><span aria-hidden="true">+</span></summary><p data-i18n="faq6A">결제 후 14일 이내에 작업 환경에 맞지 않거나 문제가 있는 경우 PALDYN 고객지원(support@paldyn.com)으로 주문 번호를 알려주시면 전액 환불해 드립니다.</p></details>
       </div>
     </section>
