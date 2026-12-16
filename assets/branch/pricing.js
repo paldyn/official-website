@@ -214,8 +214,13 @@
       faq6Q: '환불 정책은 어떻게 되나요?',
       faq6A: '결제 후 14일 이내에 작업 환경에 맞지 않거나 문제가 있는 경우 PALDYN 고객지원(support@paldyn.com)으로 주문 번호를 알려주시면 전액 환불해 드립니다.',
       checkoutDoneTitle: '결제가 완료되었습니다!',
-      checkoutDoneBody: '입력하신 이메일로 라이선스 키(BRANCH-V1.…)가 곧 발송됩니다. Branch 앱 → 설정 → 라이선스에 붙여넣어 바로 활성화해 주세요.',
-      checkoutDoneClose: '닫기',
+      checkoutDoneBody: '입력하신 이메일로 Branch 라이선스 키가 곧 발송됩니다.',
+      checkoutDoneBodyWithEmail: '{email} 주소로 Branch 라이선스 키가 곧 발송됩니다.',
+      checkoutDoneStep1: '이메일의 라이선스 키 영역을 클릭해 전체 선택 후 복사하세요.',
+      checkoutDoneStep2: 'Branch 앱 → 설정 → 라이선스에서 붙여넣기를 눌러 바로 활성화하세요.',
+      checkoutDoneSpamHint: '메일이 보이지 않으면 스팸함을 확인하거나 support@paldyn.com으로 문의해 주세요.',
+      checkoutDoneClose: '확인',
+      checkoutDoneCloseAria: '닫기',
     },
     en: {
       pageTitle: 'Branch Pricing & Licensing — PALDYN',
@@ -377,8 +382,13 @@
       faq6Q: 'What is your refund policy?',
       faq6A: 'If Branch does not fit your workflow, contact PALDYN Support (support@paldyn.com) with your order reference within 14 days of purchase for a full refund.',
       checkoutDoneTitle: 'Payment completed!',
-      checkoutDoneBody: 'Your license key (BRANCH-V1.…) is on its way to your email. Paste it in Branch → Settings → License to activate immediately.',
-      checkoutDoneClose: 'Dismiss',
+      checkoutDoneBody: 'Your Branch license key is on its way to your email inbox.',
+      checkoutDoneBodyWithEmail: 'Your Branch license key is on its way to {email}.',
+      checkoutDoneStep1: 'Click the license key box in the email to select all and copy it.',
+      checkoutDoneStep2: 'Open Branch → Settings → License and click Paste to activate immediately.',
+      checkoutDoneSpamHint: 'Do not see the email? Check spam or reach out to support@paldyn.com.',
+      checkoutDoneClose: 'Done',
+      checkoutDoneCloseAria: 'Close',
     },
   };
 
@@ -570,34 +580,109 @@
 
   let paddleLoaderPromise = null;
   let paddleInitialized = false;
+  let lastCheckoutModalCleanup = null;
 
-  function showCheckoutCompleteBanner() {
-    const dict = COPY[activeLocale];
-    let banner = document.getElementById('paddle-checkout-done');
-    if (!banner) {
-      const host = document.querySelector('.pricing-tiers-section');
-      if (!host) return;
-      banner = document.createElement('div');
-      banner.id = 'paddle-checkout-done';
-      banner.className = 'pricing-checkout-done';
-      banner.setAttribute('role', 'status');
-      host.insertBefore(banner, host.firstChild);
+  function showCheckoutCompleteModal(details = {}) {
+    const dict = COPY[activeLocale] || COPY.ko;
+    if (lastCheckoutModalCleanup) {
+      lastCheckoutModalCleanup();
+      lastCheckoutModalCleanup = null;
     }
-    banner.innerHTML = '';
-    const textWrap = document.createElement('div');
-    textWrap.className = 'pricing-checkout-done-text';
-    const strong = document.createElement('strong');
-    strong.textContent = dict.checkoutDoneTitle;
-    const p = document.createElement('p');
-    p.textContent = dict.checkoutDoneBody;
-    textWrap.append(strong, p);
-    const closeBtn = document.createElement('button');
-    closeBtn.type = 'button';
-    closeBtn.className = 'pricing-checkout-done-close';
-    closeBtn.textContent = dict.checkoutDoneClose;
-    closeBtn.addEventListener('click', () => banner.remove());
-    banner.append(textWrap, closeBtn);
-    banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    const email = typeof details?.email === 'string' ? details.email.trim() : '';
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const backdrop = document.createElement('div');
+    backdrop.id = 'paddle-checkout-done';
+    backdrop.className = 'pricing-checkout-backdrop';
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    backdrop.setAttribute('aria-labelledby', 'paddle-checkout-done-title');
+
+    const dialog = document.createElement('div');
+    dialog.className = 'pricing-checkout-modal';
+
+    const topCloseBtn = document.createElement('button');
+    topCloseBtn.type = 'button';
+    topCloseBtn.className = 'pricing-checkout-x';
+    topCloseBtn.setAttribute('aria-label', dict.checkoutDoneCloseAria || dict.checkoutDoneClose);
+    topCloseBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+
+    const iconWrap = document.createElement('div');
+    iconWrap.className = 'pricing-checkout-badge';
+    iconWrap.setAttribute('aria-hidden', 'true');
+    iconWrap.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+
+    const title = document.createElement('h2');
+    title.id = 'paddle-checkout-done-title';
+    title.className = 'pricing-checkout-title';
+    title.textContent = dict.checkoutDoneTitle;
+
+    const lead = document.createElement('p');
+    lead.className = 'pricing-checkout-lead';
+    if (email && dict.checkoutDoneBodyWithEmail) {
+      const [before, after] = dict.checkoutDoneBodyWithEmail.split('{email}');
+      if (before) lead.append(document.createTextNode(before));
+      const emailSpan = document.createElement('strong');
+      emailSpan.className = 'pricing-checkout-email';
+      emailSpan.textContent = email;
+      lead.append(emailSpan);
+      if (after) lead.append(document.createTextNode(after));
+    } else {
+      lead.textContent = dict.checkoutDoneBody;
+    }
+
+    const stepsList = document.createElement('ol');
+    stepsList.className = 'pricing-checkout-steps';
+    [dict.checkoutDoneStep1, dict.checkoutDoneStep2].forEach((stepText, idx) => {
+      const li = document.createElement('li');
+      const num = document.createElement('span');
+      num.className = 'pricing-checkout-step-num';
+      num.textContent = String(idx + 1);
+      const copy = document.createElement('span');
+      copy.textContent = stepText;
+      li.append(num, copy);
+      stepsList.append(li);
+    });
+
+    const hint = document.createElement('p');
+    hint.className = 'pricing-checkout-hint';
+    hint.textContent = dict.checkoutDoneSpamHint;
+
+    const confirmBtn = document.createElement('button');
+    confirmBtn.type = 'button';
+    confirmBtn.className = 'pricing-checkout-confirm';
+    confirmBtn.textContent = dict.checkoutDoneClose;
+
+    const closeModal = () => {
+      if (lastCheckoutModalCleanup) {
+        lastCheckoutModalCleanup();
+        lastCheckoutModalCleanup = null;
+      }
+    };
+
+    const onKeyDown = event => {
+      if (event.key === 'Escape') closeModal();
+    };
+
+    lastCheckoutModalCleanup = () => {
+      document.removeEventListener('keydown', onKeyDown);
+      backdrop.remove();
+      document.body.style.overflow = prevOverflow;
+    };
+
+    topCloseBtn.addEventListener('click', closeModal);
+    confirmBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', event => {
+      if (event.target === backdrop) closeModal();
+    });
+    document.addEventListener('keydown', onKeyDown);
+
+    dialog.append(topCloseBtn, iconWrap, title, lead, stepsList, hint, confirmBtn);
+    backdrop.append(dialog);
+    document.body.append(backdrop);
+    confirmBtn.focus();
   }
 
   function ensurePaddleLoaded() {
@@ -614,7 +699,14 @@
             window.Paddle.Initialize({
               token: CHECKOUT_CONFIG.paddleClientToken,
               eventCallback(event) {
-                if (event?.name === 'checkout.completed') showCheckoutCompleteBanner();
+                if (event?.name === 'checkout.completed') {
+                  showCheckoutCompleteModal({
+                    email: event?.data?.customer?.email || '',
+                  });
+                } else if (event?.name === 'checkout.closed') {
+                  const btn = document.querySelector('#paddle-checkout-done .pricing-checkout-confirm');
+                  if (btn instanceof HTMLElement) btn.focus();
+                }
               },
             });
             paddleInitialized = true;
