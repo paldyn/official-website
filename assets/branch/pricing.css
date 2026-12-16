@@ -447,6 +447,10 @@
   flex: none;
 }
 
+.pricing-grid:has(.free-download-panel:not([hidden])) {
+  align-items: start;
+}
+
 .tier-actions {
   margin-top: 26px;
   display: flex;
@@ -494,6 +498,239 @@
   width: 15px;
   height: 15px;
   flex: none;
+}
+
+.tier-cta-download[aria-expanded="true"] {
+  border-color: var(--violet);
+  background: var(--violet-soft);
+  color: var(--violet);
+}
+
+.tier-cta-chevron {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.18s ease;
+}
+
+.tier-cta-download[aria-expanded="true"] .tier-cta-chevron {
+  transform: rotate(180deg);
+}
+
+.free-download-panel {
+  margin-top: 2px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #e2e6f2;
+  background: #f7f8fc;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: free-dl-reveal 0.18s ease-out;
+}
+
+.free-download-panel[hidden] {
+  display: none;
+}
+
+@keyframes free-dl-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.free-dl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.free-dl-ver {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(var(--violet-rgb), 0.1);
+  color: var(--violet);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.free-dl-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  border: 1px solid #dfe3ef;
+  background: #fff;
+}
+
+.free-dl-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font: 600 11.5px/1 var(--font);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.free-dl-tab svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+.free-dl-tab:hover {
+  color: var(--ink);
+}
+
+.free-dl-tab[aria-selected="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.free-dl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.free-dl-list[hidden] {
+  display: none;
+}
+
+.free-dl-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid #e4e7f2;
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.free-dl-item:hover {
+  border-color: rgba(var(--violet-rgb), 0.5);
+  background: #fcfcff;
+  box-shadow: 0 6px 16px -12px rgba(var(--violet-rgb), 0.55);
+  transform: translateY(-1px);
+}
+
+.free-dl-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.free-dl-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.free-dl-rec {
+  display: inline-flex;
+  align-items: center;
+  padding: 1.5px 6px;
+  border-radius: 999px;
+  background: rgba(var(--violet-rgb), 0.11);
+  color: var(--violet);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.free-dl-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.free-dl-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  color: var(--violet);
+}
+
+.free-dl-ext {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #f2f4fa;
+  color: #4f5870;
+  font: 650 11px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.free-dl-item:hover .free-dl-ext {
+  background: rgba(var(--violet-rgb), 0.12);
+  color: var(--violet);
+}
+
+.free-dl-arrow {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.free-dl-win-hint {
+  margin: 2px 2px 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.free-dl-win-hint strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.free-dl-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 2px;
+}
+
+.free-dl-foot a {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.free-dl-foot a:hover {
+  color: var(--violet);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .free-download-panel {
+    animation: none;
+  }
+  .free-dl-item:hover {
+    transform: none;
+  }
 }
 
 .tier-action-note {

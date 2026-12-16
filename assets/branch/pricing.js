@@ -91,6 +91,17 @@
       freeF5: '다크·라이트 기본 테마 및 텔레메트리 제로',
       freeCta: '무료 다운로드',
       freeNote: '설치 즉시 사용 · 회원가입 없음',
+      freeDlLatest: '최신 버전',
+      freeDlRec: '권장',
+      freeDlMacArmSub: 'macOS 11+ · M 시리즈',
+      freeDlMacIntelTitle: 'Intel 프로세서',
+      freeDlMacIntelSub: 'macOS 11+ · Intel 칩',
+      freeDlWinX64Title: '64비트 (x64)',
+      freeDlWinX64Sub: 'Windows 10·11 · Intel / AMD',
+      freeDlWinArmTitle: 'ARM64 (64비트)',
+      freeDlWinArmSub: 'Windows 11 · Arm 기반 PC',
+      freeDlSmartScreen: 'SmartScreen 창이 뜨면 <strong>추가 정보 → 실행</strong>을 누르세요.',
+      freeDlAllReleases: '릴리즈 노트 보기 ↗',
 
       proName: 'Branch Pro',
       proBadge: '추천 · 얼리버드 20%',
@@ -198,7 +209,7 @@
       step2Title: '이메일로 라이선스 키 수령',
       step2Desc: '결제가 완료되면 BRANCH-V1.으로 시작하는 라이선스 키가 이메일로 즉시 발급됩니다.',
       step3Title: 'Branch 앱에 붙여넣기',
-      step3Desc: 'Branch 앱의 설정 → 라이선스(또는 우측 열쇠 아이콘)에 키를 붙여넣으면 오프라인 검증 후 즉시 활성화됩니다.',
+      step3Desc: 'Branch 앱의 설정 → 라이선스(또는 하단 상태 표시줄의 플랜 배지)에 키를 붙여넣으면 오프라인 검증 후 즉시 활성화됩니다.',
 
       faqLabel: '자주 묻는 질문',
       faqTitle: '결제와 라이선스가\n궁금하신가요?',
@@ -261,6 +272,17 @@
       freeF5: 'Dark & light themes with zero telemetry',
       freeCta: 'Download Free',
       freeNote: 'Ready on install · No sign-up required',
+      freeDlLatest: 'Latest release',
+      freeDlRec: 'Recommended',
+      freeDlMacArmSub: 'macOS 11+ · Apple M-series',
+      freeDlMacIntelTitle: 'Intel Processor',
+      freeDlMacIntelSub: 'macOS 11+ · Intel chip',
+      freeDlWinX64Title: '64-bit (x64)',
+      freeDlWinX64Sub: 'Windows 10·11 · Intel / AMD',
+      freeDlWinArmTitle: 'ARM64 (64-bit)',
+      freeDlWinArmSub: 'Windows 11 · Arm PC',
+      freeDlSmartScreen: 'If Windows SmartScreen appears, click <strong>More info → Run anyway</strong>.',
+      freeDlAllReleases: 'View release notes ↗',
 
       proName: 'Branch Pro',
       proBadge: 'Popular · Early Bird',
@@ -368,7 +390,7 @@
       step2Title: 'Receive your signed key',
       step2Desc: 'Your signed license key (starting with BRANCH-V1.) is sent straight to your email.',
       step3Title: 'Paste inside Branch',
-      step3Desc: 'Open Settings → License (or the key icon in the right rail) and paste your key to unlock offline.',
+      step3Desc: 'Open Settings → License (or the plan badge in the bottom status bar) and paste your key to unlock offline.',
 
       faqLabel: 'FAQ',
       faqTitle: 'Questions about\npricing & licenses?',
@@ -573,6 +595,7 @@
     });
 
     window.dispatchEvent(new CustomEvent('branch:langchange', { detail: { lang: activeLocale } }));
+    renderFreeDownloadMetadata();
 
     applyAudienceDisplay();
     applyBillingDisplay();
@@ -897,11 +920,120 @@
     }
   }
 
+  // Inline Free card download drawer (resolves live GitHub Release installers on open).
+  const FREE_RELEASE_API = 'https://api.github.com/repos/paldyn/Branch-releases/releases/latest';
+  const FREE_RELEASE_LATEST = 'https://github.com/paldyn/Branch-releases/releases/latest';
+  const FREE_DOWNLOAD_PREFIX = 'https://github.com/paldyn/Branch-releases/releases/download/';
+  const FREE_ASSETS = [
+    { key: 'mac-arm64', subKey: 'freeDlMacArmSub', pick: /^Branch_.+_aarch64\.dmg$/, exact: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_aarch64\.dmg$/ },
+    { key: 'mac-x64', subKey: 'freeDlMacIntelSub', pick: /^Branch_.+_x64\.dmg$/, exact: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_x64\.dmg$/ },
+    { key: 'windows-x64', subKey: 'freeDlWinX64Sub', pick: /^Branch_.+_x64-setup\.exe$/, exact: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_x64-setup\.exe$/ },
+    { key: 'windows-arm64', subKey: 'freeDlWinArmSub', pick: /^Branch_.+_arm64-setup\.exe$/, exact: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_arm64-setup\.exe$/ },
+  ];
+  let freeReleaseFetched = false;
+  let freeReleaseVersion = '';
+  const freeAssetSizes = new Map();
+
+  function detectVisitorOsGroup() {
+    const platform = String(navigator.userAgentData?.platform || navigator.platform || '');
+    const ua = String(navigator.userAgent || '');
+    return /^Win/i.test(platform) || (!platform && /Windows NT/i.test(ua)) ? 'windows' : 'mac';
+  }
+
+  function formatAssetMb(bytes) {
+    if (!bytes || !Number.isFinite(bytes) || bytes <= 0) return '';
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  }
+
+  function renderFreeDownloadMetadata() {
+    const dict = COPY[activeLocale] || COPY.ko;
+    const verEl = document.getElementById('free-dl-version');
+    if (verEl) {
+      verEl.textContent = freeReleaseVersion || dict.freeDlLatest;
+    }
+    FREE_ASSETS.forEach(item => {
+      const subEl = document.querySelector(`[data-free-sub="${item.key}"]`);
+      if (!subEl) return;
+      const base = dict[item.subKey] || '';
+      const size = freeAssetSizes.get(item.key);
+      subEl.textContent = size ? `${base} · ${size}` : base;
+    });
+  }
+
+  function selectFreeOsTab(osGroup) {
+    const group = osGroup === 'windows' ? 'windows' : 'mac';
+    document.querySelectorAll('[data-free-os]').forEach(btn => {
+      btn.setAttribute('aria-selected', btn.getAttribute('data-free-os') === group ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-free-os-panel]').forEach(panel => {
+      panel.hidden = panel.getAttribute('data-free-os-panel') !== group;
+    });
+  }
+
+  async function resolveFreeReleaseAssets() {
+    if (freeReleaseFetched) return;
+    freeReleaseFetched = true;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 4500);
+    try {
+      const response = await fetch(FREE_RELEASE_API, {
+        headers: { Accept: 'application/vnd.github+json' },
+        credentials: 'omit',
+        signal: controller.signal,
+      });
+      if (!response.ok) return;
+      const release = await response.json();
+      if (!release || release.draft || release.prerelease) return;
+      if (typeof release.tag_name === 'string' && /^v?\d+\.\d+\.\d+/.test(release.tag_name)) {
+        freeReleaseVersion = release.tag_name.startsWith('v') ? release.tag_name : `v${release.tag_name}`;
+      }
+      const assets = Array.isArray(release.assets) ? release.assets : [];
+      FREE_ASSETS.forEach(item => {
+        const asset = assets.find(candidate => candidate && typeof candidate.name === 'string' && item.pick.test(candidate.name));
+        const link = document.querySelector(`[data-free-asset="${item.key}"]`);
+        const url = asset && asset.browser_download_url;
+        if (link && asset && item.exact.test(asset.name) && typeof url === 'string' && url.startsWith(FREE_DOWNLOAD_PREFIX) && url.endsWith(`/${asset.name}`)) {
+          link.setAttribute('href', url);
+        } else if (link) {
+          link.setAttribute('href', FREE_RELEASE_LATEST);
+        }
+        const sizeLabel = asset ? formatAssetMb(asset.size) : '';
+        if (sizeLabel) freeAssetSizes.set(item.key, sizeLabel);
+      });
+      renderFreeDownloadMetadata();
+    } catch {
+      // Keep safe fallback links pointing to GitHub Releases latest.
+    } finally {
+      window.clearTimeout(timer);
+    }
+  }
+
+  function setupFreeDownloadPanel() {
+    const toggle = document.getElementById('free-download-toggle');
+    const panel = document.getElementById('free-download-panel');
+    if (!toggle || !panel) return;
+    selectFreeOsTab(detectVisitorOsGroup());
+    toggle.addEventListener('click', () => {
+      const nextOpen = panel.hidden;
+      panel.hidden = !nextOpen;
+      toggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      if (nextOpen) {
+        void resolveFreeReleaseAssets();
+      }
+    });
+    document.querySelectorAll('[data-free-os]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectFreeOsTab(btn.getAttribute('data-free-os') || 'mac');
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const initialLang = detectInitialLocale();
     activeCurrency = detectInitialCurrency(initialLang);
     activeBilling = detectInitialBilling();
     activeAudience = detectInitialAudience();
+    setupFreeDownloadPanel();
     document.querySelectorAll('[data-site-lang]').forEach(btn => {
       btn.addEventListener('click', () => applyLocale(btn.getAttribute('data-site-lang') || 'ko', true));
     });

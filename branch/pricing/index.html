@@ -20,10 +20,10 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/complete/WantedSansVariable.min.css">
   <link rel="stylesheet" href="../../assets/branch/landing.css?v=20261216-globe1">
-  <link rel="stylesheet" href="../../assets/branch/pricing.css?v=20261216-v6">
+  <link rel="stylesheet" href="../../assets/branch/pricing.css?v=20261216-v7">
   <script defer src="../../assets/branch/lang-menu.js?v=20261216-globe1"></script>
   <script defer src="../../assets/branch/nav-download.js?v=20261216-i18n1"></script>
-  <script defer src="../../assets/branch/pricing.js?v=20261216-v7"></script>
+  <script defer src="../../assets/branch/pricing.js?v=20261216-v8"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -135,7 +135,74 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="freeF5">다크·라이트 기본 테마 및 텔레메트리 제로</span></li>
           </ul>
           <div class="tier-actions">
-            <a class="tier-cta" href="../#download" data-i18n="freeCta">무료 다운로드</a>
+            <button type="button" class="tier-cta tier-cta-download" id="free-download-toggle" aria-expanded="false" aria-controls="free-download-panel">
+              <svg class="tier-cta-dl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>
+              <span data-i18n="freeCta">무료 다운로드</span>
+              <svg class="tier-cta-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+            </button>
+            <div class="free-download-panel" id="free-download-panel" hidden>
+              <div class="free-dl-head">
+                <span class="free-dl-ver" id="free-dl-version" data-i18n="freeDlLatest">최신 버전</span>
+                <div class="free-dl-tabs" role="tablist" aria-label="운영체제 선택">
+                  <button type="button" role="tab" class="free-dl-tab" data-free-os="mac" aria-selected="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+                    <span>macOS</span>
+                  </button>
+                  <button type="button" role="tab" class="free-dl-tab" data-free-os="windows" aria-selected="false">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg>
+                    <span>Windows</span>
+                  </button>
+                </div>
+              </div>
+              <div class="free-dl-list" data-free-os-panel="mac" role="tabpanel">
+                <a class="free-dl-item" data-free-asset="mac-arm64" href="https://github.com/paldyn/Branch-releases/releases/latest">
+                  <span class="free-dl-info">
+                    <span class="free-dl-title">Apple Silicon <span class="free-dl-rec" data-i18n="freeDlRec">권장</span></span>
+                    <small class="free-dl-sub" data-free-sub="mac-arm64" data-i18n="freeDlMacArmSub">macOS 11+ · M 시리즈</small>
+                  </span>
+                  <span class="free-dl-right">
+                    <span class="free-dl-ext">.dmg</span>
+                    <svg class="free-dl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>
+                  </span>
+                </a>
+                <a class="free-dl-item" data-free-asset="mac-x64" href="https://github.com/paldyn/Branch-releases/releases/latest">
+                  <span class="free-dl-info">
+                    <span class="free-dl-title" data-i18n="freeDlMacIntelTitle">Intel 프로세서</span>
+                    <small class="free-dl-sub" data-free-sub="mac-x64" data-i18n="freeDlMacIntelSub">macOS 11+ · Intel 칩</small>
+                  </span>
+                  <span class="free-dl-right">
+                    <span class="free-dl-ext">.dmg</span>
+                    <svg class="free-dl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>
+                  </span>
+                </a>
+              </div>
+              <div class="free-dl-list" data-free-os-panel="windows" role="tabpanel" hidden>
+                <a class="free-dl-item" data-free-asset="windows-x64" href="https://github.com/paldyn/Branch-releases/releases/latest">
+                  <span class="free-dl-info">
+                    <span class="free-dl-title"><span data-i18n="freeDlWinX64Title">64비트 (x64)</span> <span class="free-dl-rec" data-i18n="freeDlRec">권장</span></span>
+                    <small class="free-dl-sub" data-free-sub="windows-x64" data-i18n="freeDlWinX64Sub">Windows 10·11 · Intel / AMD</small>
+                  </span>
+                  <span class="free-dl-right">
+                    <span class="free-dl-ext">.exe</span>
+                    <svg class="free-dl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>
+                  </span>
+                </a>
+                <a class="free-dl-item" data-free-asset="windows-arm64" href="https://github.com/paldyn/Branch-releases/releases/latest">
+                  <span class="free-dl-info">
+                    <span class="free-dl-title" data-i18n="freeDlWinArmTitle">ARM64 (64비트)</span>
+                    <small class="free-dl-sub" data-free-sub="windows-arm64" data-i18n="freeDlWinArmSub">Windows 11 · Arm 기반 PC</small>
+                  </span>
+                  <span class="free-dl-right">
+                    <span class="free-dl-ext">.exe</span>
+                    <svg class="free-dl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>
+                  </span>
+                </a>
+                <p class="free-dl-win-hint" data-i18n-html="freeDlSmartScreen">SmartScreen 창이 뜨면 <strong>추가 정보 → 실행</strong>을 누르세요.</p>
+              </div>
+              <div class="free-dl-foot">
+                <a href="../releases/" data-i18n="freeDlAllReleases">릴리즈 노트 보기 ↗</a>
+              </div>
+            </div>
             <p class="tier-action-note" data-i18n="freeNote">설치 즉시 사용 · 회원가입 없음</p>
           </div>
         </article>
