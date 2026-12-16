@@ -28,6 +28,31 @@
     salesEmail: 'support@paldyn.com',
   };
 
+  const LANG_STORAGE_KEY = 'branch.website.lang';
+  const LEGACY_LANG_KEY = 'branch.website.pricing.lang';
+  const CURRENCY_STORAGE_KEY = 'branch.website.pricing.currency';
+
+  const PRICES = {
+    KRW: {
+      free: '₩0',
+      proAnnual: '₩49,000',
+      proEarly: '₩39,000',
+      proRenew: '₩29,000',
+      proMonthly: '₩4,900',
+      teamAnnual: '₩89,000',
+      teamMonthly: '₩8,900',
+    },
+    USD: {
+      free: '$0',
+      proAnnual: '$39',
+      proEarly: '$29',
+      proRenew: '$24',
+      proMonthly: '$4.90',
+      teamAnnual: '$69',
+      teamMonthly: '$7.90',
+    },
+  };
+
   const COPY = {
     ko: {
       pageTitle: 'Branch 요금제 및 라이선스 — PALDYN',
@@ -42,7 +67,7 @@
       heroTitle2: '고급 워크플로만 필요할 때.',
       heroDesc: 'Branch는 텔레메트리 제로·강제 로그인 없는 로컬-퍼스트 원칙을 지킵니다. 핵심 로컬 Git 기능은 개인·상업용 모두 영구 무료이며, 개인 Pro부터 팀 표준화·사내 배포까지 필요한 규모에 맞춰 선택할 수 있습니다.',
       noticeBadge: '30일 사전 공지 · 얼리버드',
-      noticeText: '<strong>2027년 1월 31일</strong>까지 베타 전 기능을 무료로 체험할 수 있으며, <strong>2027년 2월 1일</strong> Branch 1.0 정식 출시와 함께 유료 플랜이 적용됩니다. 지금 얼리버드 사전 신청 시 Pro 첫 해 ₩39,000 혜택이 적용됩니다.',
+      noticeText: '<strong>2027년 1월 31일</strong>까지 베타 전 기능을 무료로 체험할 수 있으며, <strong>2027년 2월 1일</strong> Branch 1.0 정식 출시와 함께 유료 플랜이 적용됩니다. 지금 얼리버드 사전 신청 시 Pro 첫 해 {proEarly} 혜택이 적용됩니다.',
       noticeLink: '이용약관 제4조 보기',
       audiencePersonal: '개인',
       audienceTeam: '팀 · 기업',
@@ -54,7 +79,7 @@
 
       freeName: 'Branch Free',
       freeSub: '계정 연결이나 텔레메트리 없이 쓰는 완전한 로컬 Git 작업 공간.',
-      freeAmount: '₩0',
+      freeAmount: '{free}',
       freeUnit: '영구 무료',
       freeSubline: '개인·상업용 로컬 Git 핵심 기능 전체',
       freeF1: '커밋 그래프, 시맨틱 Diff, 파일·청크·줄 단위 스테이징',
@@ -69,10 +94,10 @@
       proBadge: '추천 · 얼리버드 20%',
       proBadgeMonthly: '추천 · 월간',
       proSub: '호스팅 연동, CI/CD, 원클릭 루틴, 코드 검색과 통계를 모두 담은 개인용 완성형 워크플로.',
-      proAmount: '₩49,000',
+      proAmount: '{proAnnual}',
       proUnit: '/ 1년',
-      proSubline: '<strong>얼리버드 ₩39,000</strong> · 2년 차 갱신 ₩29,000 · 영구 폴백 보장',
-      proAmountMonthly: '₩4,900',
+      proSubline: '<strong>얼리버드 {proEarly}</strong> · 2년 차 갱신 {proRenew} · 영구 폴백 보장',
+      proAmountMonthly: '{proMonthly}',
       proUnitMonthly: '/ 월',
       proSublineMonthly: '구독 기간 중 전체 이용 · 언제든 해지 · 영구 폴백은 연간 전용',
       proF1: 'GitHub · GitLab · Gitea PR/MR 코드 리뷰, 이슈, 릴리즈 발행',
@@ -88,10 +113,10 @@
       teamName: 'Branch Team',
       teamBadge: '팀 표준화 · 추천',
       teamSub: '팀 전체가 같은 Git 규칙·루틴으로 일하고, 회사가 좌석을 중앙 관리하는 팀 플랜.',
-      teamAmount: '₩89,000',
+      teamAmount: '{teamAnnual}',
       teamUnit: '/ 좌석 · 년',
       teamSubline: '회사 귀속 좌석(재배정 가능) · 통합 팀 키 · 영구 폴백 포함',
-      teamAmountMonthly: '₩8,900',
+      teamAmountMonthly: '{teamMonthly}',
       teamUnitMonthly: '/ 좌석 · 월',
       teamSublineMonthly: '좌석별 월간 구독 · 언제든 좌석 조정 · 영구 폴백은 연간 전용',
       teamF1: '모든 좌석에 Branch Pro 전 기능 포함 (연간 시 영구 폴백)',
@@ -130,8 +155,8 @@
 
       trust3Eyebrow: 'RENEW & MANAGE',
       trust3Title: '기존 라이선스 갱신 · 좌석 관리',
-      trust3Desc: '2년 차 Pro 업데이트 패스 갱신은 정가 대비 약 40% 할인된 ₩29,000입니다. 갱신, 팀 좌석 추가, 영수증·세금계산서 재발급이 필요하면 아래에서 바로 요청하세요.',
-      renewBtnPrimary: 'Pro 갱신 요청 (₩29,000)',
+      trust3Desc: '2년 차 Pro 업데이트 패스 갱신은 정가 대비 약 40% 할인된 {proRenew}입니다. 갱신, 팀 좌석 추가, 영수증·세금계산서 재발급이 필요하면 아래에서 바로 요청하세요.',
+      renewBtnPrimary: 'Pro 갱신 요청 ({proRenew})',
       renewBtnSecondary: '영수증 · 좌석 문의',
 
       compareLabel: '기능 비교',
@@ -179,7 +204,7 @@
       faq1Q: '무료 체험 기간과 유료 전환 일정은 어떻게 되나요?',
       faq1A: '이용약관 제4조 제2항의 30일 사전 공지 정책에 따라 2027년 1월 31일까지 모든 기능을 무료로 사용하실 수 있습니다. 2027년 2월 1일 Branch 1.0 정식 출시와 함께 개인(Free·Pro) 및 팀·기업(Team·Enterprise) 플랜이 적용되며, Free 범위의 로컬 Git 기능은 이후에도 영구 무료로 유지됩니다.',
       faq2Q: '월간 구독과 연간 구독의 차이는 무엇인가요?',
-      faq2A: '월간 구독(Pro ₩4,900/월 · Team ₩8,900/좌석·월)은 부담 없이 시작하고 언제든 해지할 수 있으며 활성 구독 기간 동안 모든 Pro/Team 기능을 이용합니다. 연간 구독(Pro ₩49,000/년 · Team ₩89,000/좌석·년)은 월간 대비 약 2개월이 무료이고, 1년 업데이트 패스가 만료되더라도 해당 시점의 Branch 버전을 평생 계속 쓸 수 있는 영구 폴백(Perpetual Fallback)이 포함됩니다.',
+      faq2A: '월간 구독(Pro {proMonthly}/월 · Team {teamMonthly}/좌석·월)은 부담 없이 시작하고 언제든 해지할 수 있으며 활성 구독 기간 동안 모든 Pro/Team 기능을 이용합니다. 연간 구독(Pro {proAnnual}/년 · Team {teamAnnual}/좌석·년)은 월간 대비 약 2개월이 무료이고, 1년 업데이트 패스가 만료되더라도 해당 시점의 Branch 버전을 평생 계속 쓸 수 있는 영구 폴백(Perpetual Fallback)이 포함됩니다.',
       faq3Q: '개인 Pro와 Branch Team의 가장 큰 차이는 무엇인가요?',
       faq3A: '개인 Pro는 개인 개발자 본인 소유 기기(최대 3대)용 라이선스입니다. Branch Team은 회사 귀속 좌석으로 퇴사·입사 시 자유롭게 재배정할 수 있으며, 레포 기반 .branch/ 팀 공용 루틴·안전 정책 자동 동기화, 팀 통계·릴리즈 리포트 내보내기 및 우선 고객지원을 제공합니다.',
       faq4Q: '폐쇄망이나 인터넷이 없는 사내망에서도 활성화할 수 있나요?',
@@ -205,7 +230,7 @@
       heroTitle2: 'Upgrade only when you need more.',
       heroDesc: 'Branch stays local-first with zero telemetry and no mandatory accounts. Core local Git stays free forever for personal and commercial use, while Personal Pro, Team, and Enterprise scale with your workflow.',
       noticeBadge: '30-Day Advance Notice · Early Bird',
-      noticeText: 'Every feature stays free through <strong>January 31, 2027</strong>. Branch 1.0 launches alongside paid tiers on <strong>February 1, 2027</strong>. Reserve Early Bird Pro now for $29 for your first year.',
+      noticeText: 'Every feature stays free through <strong>January 31, 2027</strong>. Branch 1.0 launches alongside paid tiers on <strong>February 1, 2027</strong>. Reserve Early Bird Pro now for {proEarly} for your first year.',
       noticeLink: 'Read EULA Section 4',
       audiencePersonal: 'Personal',
       audienceTeam: 'Team & Enterprise',
@@ -217,7 +242,7 @@
 
       freeName: 'Branch Free',
       freeSub: 'Complete local Git workspace with zero telemetry and no account required.',
-      freeAmount: '$0',
+      freeAmount: '{free}',
       freeUnit: 'Free forever',
       freeSubline: 'Personal & commercial local Git core',
       freeF1: 'Commit graph, semantic diff, file/hunk/line staging',
@@ -232,10 +257,10 @@
       proBadge: 'Popular · Early Bird',
       proBadgeMonthly: 'Popular · Monthly',
       proSub: 'Full personal workflow with hosting, CI/CD pipelines, one-click routines, search & analytics.',
-      proAmount: '$39',
+      proAmount: '{proAnnual}',
       proUnit: '/ year',
-      proSubline: '<strong>Early bird $29</strong> · Renewal $24 · Perpetual fallback',
-      proAmountMonthly: '$4.90',
+      proSubline: '<strong>Early bird {proEarly}</strong> · Renewal {proRenew} · Perpetual fallback',
+      proAmountMonthly: '{proMonthly}',
       proUnitMonthly: '/ month',
       proSublineMonthly: 'Active subscription · Cancel anytime · Fallback is annual-only',
       proF1: 'GitHub, GitLab & Gitea PR/MR code reviews, issues & releases',
@@ -251,10 +276,10 @@
       teamName: 'Branch Team',
       teamBadge: 'Best for teams',
       teamSub: 'Standardized team Git workflows, safety policies, team reports, and transferable seats.',
-      teamAmount: '$69',
+      teamAmount: '{teamAnnual}',
       teamUnit: '/ seat · yr',
       teamSubline: 'Company-owned transferable seats · Team key · Perpetual fallback',
-      teamAmountMonthly: '$7.90',
+      teamAmountMonthly: '{teamMonthly}',
       teamUnitMonthly: '/ seat · mo',
       teamSublineMonthly: 'Monthly per seat · Adjust seats anytime · Fallback is annual-only',
       teamF1: 'Everything in Branch Pro for every seat (perpetual fallback on annual)',
@@ -293,8 +318,8 @@
 
       trust3Eyebrow: 'RENEW & MANAGE',
       trust3Title: 'Renewals & seat management',
-      trust3Desc: 'Year-two Pro update renewals are $24 (~40% off). Use the links below to renew an existing key, add team seats, or request an invoice/receipt.',
-      renewBtnPrimary: 'Renew Pro ($24)',
+      trust3Desc: 'Year-two Pro update renewals are {proRenew} (~40% off). Use the links below to renew an existing key, add team seats, or request an invoice/receipt.',
+      renewBtnPrimary: 'Renew Pro ({proRenew})',
       renewBtnSecondary: 'Invoice & Seat Support',
 
       compareLabel: 'COMPARISON',
@@ -342,7 +367,7 @@
       faq1Q: 'When do paid plans take effect?',
       faq1A: 'Under Section 4 of our EULA (30-day advance notice), all features remain free through January 31, 2027. Branch 1.0 launches alongside Personal (Free / Pro) and Team & Enterprise licensing on February 1, 2027, and core local Git features stay free forever.',
       faq2Q: 'What is the difference between Monthly and Annual plans?',
-      faq2A: 'Monthly subscriptions ($4.90/mo for Pro, $7.90/seat/mo for Team) let you start with low commitment and cancel anytime while active. Annual plans ($39/yr for Pro, $69/seat/yr for Team) save 2 months and include Perpetual Fallback, so you keep using the last Branch version covered by your pass forever even if you do not renew.',
+      faq2A: 'Monthly subscriptions ({proMonthly}/mo for Pro, {teamMonthly}/seat/mo for Team) let you start with low commitment and cancel anytime while active. Annual plans ({proAnnual}/yr for Pro, {teamAnnual}/seat/yr for Team) save 2 months and include Perpetual Fallback, so you keep using the last Branch version covered by your pass forever even if you do not renew.',
       faq3Q: 'How is Branch Team different from Personal Pro?',
       faq3A: 'Personal Pro is registered to an individual for up to 3 personal devices. Branch Team seats belong to your company and can be reassigned whenever teammates join or leave, and unlock repo-synced .branch/ team routines & safety policies, Markdown/CSV team reports, and priority PALDYN support.',
       faq4Q: 'Does Branch work in air-gapped or offline environments?',
@@ -358,17 +383,49 @@
   };
 
   let activeLocale = 'ko';
+  let activeCurrency = 'KRW';
   let activeBilling = 'annual';
   let activeAudience = 'personal';
+
+  function formatPriceTokens(text) {
+    if (typeof text !== 'string') return text;
+    const p = PRICES[activeCurrency] || PRICES.KRW;
+    return text
+      .replace(/\{free\}/g, p.free)
+      .replace(/\{proAnnual\}/g, p.proAnnual)
+      .replace(/\{proEarly\}/g, p.proEarly)
+      .replace(/\{proRenew\}/g, p.proRenew)
+      .replace(/\{proMonthly\}/g, p.proMonthly)
+      .replace(/\{teamAnnual\}/g, p.teamAnnual)
+      .replace(/\{teamMonthly\}/g, p.teamMonthly);
+  }
 
   function detectInitialLocale() {
     const params = new URLSearchParams(window.location.search);
     const param = (params.get('lang') || '').toLowerCase();
     if (param === 'en' || param === 'ko') return param;
-    const saved = (() => { try { return window.localStorage.getItem('branch.website.pricing.lang'); } catch { return null; } })();
+    const saved = (() => {
+      try {
+        return window.localStorage.getItem(LANG_STORAGE_KEY)
+          || window.localStorage.getItem(LEGACY_LANG_KEY);
+      } catch {
+        return null;
+      }
+    })();
     if (saved === 'en' || saved === 'ko') return saved;
     const navLang = (navigator.language || '').toLowerCase();
     return navLang.startsWith('ko') ? 'ko' : 'en';
+  }
+
+  function detectInitialCurrency(initialLang) {
+    const params = new URLSearchParams(window.location.search);
+    const param = (params.get('currency') || '').toUpperCase();
+    if (param === 'KRW' || param === 'USD') return param;
+    const saved = (() => {
+      try { return window.localStorage.getItem(CURRENCY_STORAGE_KEY); } catch { return null; }
+    })();
+    if (saved === 'KRW' || saved === 'USD') return saved;
+    return initialLang === 'en' ? 'USD' : 'KRW';
   }
 
   function detectInitialBilling() {
@@ -411,16 +468,22 @@
     const isMonthly = activeBilling === 'monthly';
     const setText = (selector, text) => {
       const el = document.querySelector(selector);
-      if (el && text !== undefined) el.textContent = text;
+      if (el && text !== undefined) el.textContent = formatPriceTokens(text);
     };
     const setHtml = (selector, html) => {
       const el = document.querySelector(selector);
-      if (el && html !== undefined) el.innerHTML = html;
+      if (el && html !== undefined) el.innerHTML = formatPriceTokens(html);
     };
 
     document.querySelectorAll('[data-billing-choice]').forEach(btn => {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-billing-choice') === activeBilling ? 'true' : 'false');
     });
+
+    setText('[data-i18n="freeAmount"]', dict.freeAmount);
+    setHtml('[data-i18n-html="noticeText"]', dict.noticeText);
+    setText('[data-i18n="trust3Desc"]', dict.trust3Desc);
+    setText('[data-i18n="renewBtnPrimary"]', dict.renewBtnPrimary);
+    setText('[data-i18n="faq2A"]', dict.faq2A);
 
     setText('[data-i18n="billingHintAnnual"]', isMonthly ? dict.billingHintMonthly : dict.billingHintAnnual);
     setText('[data-i18n="proBadge"]', isMonthly ? dict.proBadgeMonthly : dict.proBadge);
@@ -439,6 +502,17 @@
     updateCheckoutLinks();
   }
 
+  function applyCurrency(currency, persist = false) {
+    activeCurrency = currency === 'USD' ? 'USD' : 'KRW';
+    if (persist) {
+      try { window.localStorage.setItem(CURRENCY_STORAGE_KEY, activeCurrency); } catch { /* ignore */ }
+    }
+    document.querySelectorAll('[data-currency-choice]').forEach(btn => {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-currency-choice') === activeCurrency ? 'true' : 'false');
+    });
+    applyBillingDisplay();
+  }
+
   function applyBilling(cycle) {
     activeBilling = cycle === 'monthly' ? 'monthly' : 'annual';
     applyBillingDisplay();
@@ -447,7 +521,7 @@
   function applyLocale(locale, persist = false) {
     activeLocale = locale === 'en' ? 'en' : 'ko';
     if (persist) {
-      try { window.localStorage.setItem('branch.website.pricing.lang', activeLocale); } catch { /* ignore */ }
+      try { window.localStorage.setItem(LANG_STORAGE_KEY, activeLocale); } catch { /* ignore */ }
     }
     const dict = COPY[activeLocale];
     document.documentElement.lang = activeLocale;
@@ -455,16 +529,16 @@
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
-      if (key && dict[key] !== undefined) el.textContent = dict[key];
+      if (key && dict[key] !== undefined) el.textContent = formatPriceTokens(dict[key]);
     });
     document.querySelectorAll('[data-i18n-html]').forEach(el => {
       const key = el.getAttribute('data-i18n-html');
-      if (key && dict[key] !== undefined) el.innerHTML = dict[key];
+      if (key && dict[key] !== undefined) el.innerHTML = formatPriceTokens(dict[key]);
     });
     document.querySelectorAll('[data-i18n-lines]').forEach(el => {
       const key = el.getAttribute('data-i18n-lines');
       if (key && dict[key] !== undefined) {
-        el.innerHTML = dict[key].split('\n').map(line => line.replace(/</g, '&lt;')).join('<br>');
+        el.innerHTML = formatPriceTokens(dict[key]).split('\n').map(line => line.replace(/</g, '&lt;')).join('<br>');
       }
     });
 
@@ -480,9 +554,11 @@
       el.setAttribute('aria-label', dict.noteIncluded);
     });
 
-    document.querySelectorAll('[data-locale-choice]').forEach(btn => {
-      btn.setAttribute('aria-pressed', btn.getAttribute('data-locale-choice') === activeLocale ? 'true' : 'false');
+    document.querySelectorAll('[data-site-lang]').forEach(btn => {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-site-lang') === activeLocale ? 'true' : 'false');
     });
+
+    window.dispatchEvent(new CustomEvent('branch:langchange', { detail: { lang: activeLocale } }));
 
     applyAudienceDisplay();
     applyBillingDisplay();
@@ -617,20 +693,21 @@
     bindPaddleButton(renewBtn, 'renew');
 
     if (proBtn) {
+      const p = PRICES[activeCurrency] || PRICES.KRW;
       const configuredProUrl = isMonthly ? CHECKOUT_CONFIG.proMonthlyUrl : CHECKOUT_CONFIG.proEarlyBirdUrl;
       proBtn.setAttribute(
         'href',
         configuredProUrl || buildMailto(
           isMonthly
-            ? (isEn ? 'Branch Pro Monthly Subscription Request ($4.90/mo)' : 'Branch Pro 월간 구독 신청 (₩4,900/월)')
+            ? (isEn ? `Branch Pro Monthly Subscription Request (${p.proMonthly}/mo)` : `Branch Pro 월간 구독 신청 (${p.proMonthly}/월)`)
             : (isEn ? 'Branch Pro Early Bird License Request' : 'Branch Pro 얼리버드 라이선스 신청'),
           isMonthly
             ? (isEn
-              ? 'Hello PALDYN team,\n\nI would like to subscribe to Branch Pro Monthly ($4.90/mo).\n\nName / Holder:\nEmail for license key:\n'
-              : '안녕하세요, Branch Pro 월간 구독(₩4,900/월)을 신청합니다.\n\n라이선스 명의자:\n키 수령 이메일:\n')
+              ? `Hello PALDYN team,\n\nI would like to subscribe to Branch Pro Monthly (${p.proMonthly}/mo).\n\nName / Holder:\nEmail for license key:\n`
+              : `안녕하세요, Branch Pro 월간 구독(${p.proMonthly}/월)을 신청합니다.\n\n라이선스 명의자:\n키 수령 이메일:\n`)
             : (isEn
-              ? 'Hello PALDYN team,\n\nI would like to purchase / reserve a Branch Pro license (Early Bird $29/yr).\n\nName / Holder:\nEmail for license key:\n'
-              : '안녕하세요, Branch Pro 얼리버드 라이선스(₩39,000/년) 구매·사전 신청합니다.\n\n라이선스 명의자:\n키 수령 이메일:\n'),
+              ? `Hello PALDYN team,\n\nI would like to purchase / reserve a Branch Pro license (Early Bird ${p.proEarly}/yr).\n\nName / Holder:\nEmail for license key:\n`
+              : `안녕하세요, Branch Pro 얼리버드 라이선스(${p.proEarly}/년) 구매·사전 신청합니다.\n\n라이선스 명의자:\n키 수령 이메일:\n`),
         ),
       );
       if (configuredProUrl) {
@@ -643,20 +720,21 @@
     }
 
     if (teamBtn) {
+      const p = PRICES[activeCurrency] || PRICES.KRW;
       const configuredTeamUrl = isMonthly ? CHECKOUT_CONFIG.teamMonthlyUrl : CHECKOUT_CONFIG.teamCheckoutUrl;
       teamBtn.setAttribute(
         'href',
         configuredTeamUrl || buildMailto(
           isMonthly
-            ? (isEn ? 'Branch Team Monthly Subscription Inquiry ($7.90/seat/mo)' : 'Branch Team 월간 구독 문의 (좌석당 ₩8,900/월)')
+            ? (isEn ? `Branch Team Monthly Subscription Inquiry (${p.teamMonthly}/seat/mo)` : `Branch Team 월간 구독 문의 (좌석당 ${p.teamMonthly}/월)`)
             : (isEn ? 'Branch Team License Inquiry / Quote' : 'Branch Team 팀 라이선스 구매 · 견적 문의'),
           isMonthly
             ? (isEn
-              ? 'Hello PALDYN team,\n\nWe would like to inquire about Branch Team Monthly subscriptions ($7.90/seat/mo).\n\nOrganization:\nEstimated seats:\nBilling / Invoice email:\n'
-              : '안녕하세요, Branch Team 월간 구독(좌석당 ₩8,900/월) 도입 문의드립니다.\n\n회사 / 팀명:\n예상 좌석 수:\n담당자 이메일:\n')
+              ? `Hello PALDYN team,\n\nWe would like to inquire about Branch Team Monthly subscriptions (${p.teamMonthly}/seat/mo).\n\nOrganization:\nEstimated seats:\nBilling / Invoice email:\n`
+              : `안녕하세요, Branch Team 월간 구독(좌석당 ${p.teamMonthly}/월) 도입 문의드립니다.\n\n회사 / 팀명:\n예상 좌석 수:\n담당자 이메일:\n`)
             : (isEn
-              ? 'Hello PALDYN team,\n\nWe would like to inquire about Branch Team licenses ($69/seat/yr).\n\nOrganization:\nEstimated seats:\nBilling / Invoice email:\n'
-              : '안녕하세요, Branch Team 라이선스(좌석당 ₩89,000/년) 도입·견적 문의드립니다.\n\n회사 / 팀명:\n예상 좌석 수:\n세금계산서 / 담당자 이메일:\n'),
+              ? `Hello PALDYN team,\n\nWe would like to inquire about Branch Team licenses (${p.teamAnnual}/seat/yr).\n\nOrganization:\nEstimated seats:\nBilling / Invoice email:\n`
+              : `안녕하세요, Branch Team 라이선스(좌석당 ${p.teamAnnual}/년) 도입·견적 문의드립니다.\n\n회사 / 팀명:\n예상 좌석 수:\n세금계산서 / 담당자 이메일:\n`),
         ),
       );
       if (configuredTeamUrl) {
@@ -688,10 +766,11 @@
     }
 
     if (renewBtn) {
+      const p = PRICES[activeCurrency] || PRICES.KRW;
       renewBtn.setAttribute(
         'href',
         CHECKOUT_CONFIG.proRenewUrl || buildMailto(
-          isEn ? 'Branch Pro Renewal Request ($24)' : 'Branch Pro 업데이트 패스 갱신 요청 (₩29,000)',
+          isEn ? `Branch Pro Renewal Request (${p.proRenew})` : `Branch Pro 업데이트 패스 갱신 요청 (${p.proRenew})`,
           isEn
             ? 'Hello PALDYN team,\n\nI would like to renew my Branch Pro update pass.\n\nExisting License ID or Email:\n'
             : '안녕하세요, 기존 Branch Pro 라이선스의 업데이트 패스 갱신을 요청합니다.\n\n기존 라이선스 ID 또는 등록 이메일:\n',
@@ -723,10 +802,15 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    const initialLang = detectInitialLocale();
+    activeCurrency = detectInitialCurrency(initialLang);
     activeBilling = detectInitialBilling();
     activeAudience = detectInitialAudience();
-    document.querySelectorAll('[data-locale-choice]').forEach(btn => {
-      btn.addEventListener('click', () => applyLocale(btn.getAttribute('data-locale-choice') || 'ko', true));
+    document.querySelectorAll('[data-site-lang]').forEach(btn => {
+      btn.addEventListener('click', () => applyLocale(btn.getAttribute('data-site-lang') || 'ko', true));
+    });
+    document.querySelectorAll('[data-currency-choice]').forEach(btn => {
+      btn.addEventListener('click', () => applyCurrency(btn.getAttribute('data-currency-choice') || 'KRW', true));
     });
     document.querySelectorAll('[data-audience-choice]').forEach(btn => {
       btn.addEventListener('click', () => applyAudience(btn.getAttribute('data-audience-choice') || 'personal'));
@@ -734,7 +818,10 @@
     document.querySelectorAll('[data-billing-choice]').forEach(btn => {
       btn.addEventListener('click', () => applyBilling(btn.getAttribute('data-billing-choice') || 'annual'));
     });
-    applyLocale(detectInitialLocale(), false);
+    document.querySelectorAll('[data-currency-choice]').forEach(btn => {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-currency-choice') === activeCurrency ? 'true' : 'false');
+    });
+    applyLocale(initialLang, false);
     highlightHashTarget();
     window.addEventListener('hashchange', highlightHashTarget);
   });

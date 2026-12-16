@@ -5,7 +5,7 @@
   const trigger = container?.querySelector('[data-nav-download-trigger]');
   if (!container || !trigger) return;
 
-  const isEn = /^en\b/i.test(document.documentElement.lang || '');
+  let isEn = /^en\b/i.test(document.documentElement.lang || '');
   const termsHref = container.dataset.termsHref || '';
   const releasesHref = container.dataset.releasesHref || '';
   const isReleasesPage = container.dataset.currentPage === 'releases';
@@ -18,8 +18,10 @@
       group: 'mac',
       key: 'mac-arm64',
       arch: 'arm64',
-      title: 'Apple Silicon',
-      sub: isEn ? 'macOS 11+ · Apple M-series' : 'macOS 11+ · M 시리즈',
+      titleKo: 'Apple Silicon',
+      titleEn: 'Apple Silicon',
+      subKo: 'macOS 11+ · M 시리즈',
+      subEn: 'macOS 11+ · Apple M-series',
       ext: '.dmg',
       pick: /^Branch_.+_aarch64\.dmg$/,
       exact: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_aarch64\.dmg$/,
@@ -28,8 +30,10 @@
       group: 'mac',
       key: 'mac-x64',
       arch: 'x64',
-      title: isEn ? 'Intel Processor' : 'Intel 프로세서',
-      sub: isEn ? 'macOS 11+ · Intel chip' : 'macOS 11+ · Intel 칩',
+      titleKo: 'Intel 프로세서',
+      titleEn: 'Intel Processor',
+      subKo: 'macOS 11+ · Intel 칩',
+      subEn: 'macOS 11+ · Intel chip',
       ext: '.dmg',
       pick: /^Branch_.+_x64\.dmg$/,
       exact: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_x64\.dmg$/,
@@ -38,8 +42,10 @@
       group: 'windows',
       key: 'windows-x64',
       arch: 'x64',
-      title: isEn ? '64-bit (x64)' : '64비트 (x64)',
-      sub: isEn ? 'Windows 10·11 · Intel / AMD' : 'Windows 10·11 · Intel / AMD',
+      titleKo: '64비트 (x64)',
+      titleEn: '64-bit (x64)',
+      subKo: 'Windows 10·11 · Intel / AMD',
+      subEn: 'Windows 10·11 · Intel / AMD',
       ext: '.exe',
       pick: /^Branch_.+_x64-setup\.exe$/,
       exact: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_x64-setup\.exe$/,
@@ -48,8 +54,10 @@
       group: 'windows',
       key: 'windows-arm64',
       arch: 'arm64',
-      title: isEn ? 'ARM64 (64-bit)' : 'ARM64 (64비트)',
-      sub: isEn ? 'Windows 11 · Arm PC' : 'Windows 11 · Arm 기반 PC',
+      titleKo: 'ARM64 (64비트)',
+      titleEn: 'ARM64 (64-bit)',
+      subKo: 'Windows 11 · Arm 기반 PC',
+      subEn: 'Windows 11 · Arm PC',
       ext: '.exe',
       pick: /^Branch_.+_arm64-setup\.exe$/,
       exact: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_arm64-setup\.exe$/,
@@ -177,7 +185,9 @@
 
       const titleRow = document.createElement('span');
       titleRow.className = 'nav-dl-card-title';
-      titleRow.appendChild(document.createTextNode(item.title));
+      const titleLabel = document.createElement('span');
+      titleLabel.textContent = isEn ? item.titleEn : item.titleKo;
+      titleRow.appendChild(titleLabel);
 
       const rec = document.createElement('span');
       rec.className = 'nav-dl-rec';
@@ -186,7 +196,8 @@
 
       const sub = document.createElement('span');
       sub.className = 'nav-dl-card-sub';
-      sub.textContent = `${item.sub} (${item.ext})`;
+      const baseSub = isEn ? item.subEn : item.subKo;
+      sub.textContent = `${baseSub} (${item.ext})`;
 
       textWrap.append(titleRow, sub);
 
@@ -197,7 +208,7 @@
       a.append(textWrap, iconTile);
       panel.appendChild(a);
       linkMap.set(item.key, a);
-      subMap.set(item.key, { el: sub, base: item.sub, ext: item.ext });
+      subMap.set(item.key, { el: sub, titleEl: titleLabel, recEl: rec, item, size: 0 });
     }
     tabPanels.set(group, panel);
   }
@@ -218,36 +229,67 @@
   }
   selectTab(activeTab);
 
+  let legalEl = null;
+  let releasesLinkEl = null;
+
+  function renderFooterLocale() {
+    if (legalEl && termsHref) {
+      legalEl.innerHTML = '';
+      const localizedTerms = isEn && /terms\/?$/.test(termsHref)
+        ? `${termsHref.replace(/\/?$/, '/')}en/`
+        : termsHref;
+      const ta = document.createElement('a');
+      ta.href = localizedTerms;
+      if (isEn) {
+        ta.textContent = 'Terms';
+        legalEl.append('Subject to ', ta, '.');
+      } else {
+        ta.textContent = '이용약관';
+        legalEl.append('설치 시 ', ta, ' 동의');
+      }
+    }
+    if (releasesLinkEl) {
+      releasesLinkEl.textContent = isEn ? 'Release notes →' : '릴리즈 노트 →';
+    }
+  }
+
+  function refreshMenuLocale() {
+    menu.setAttribute('aria-label', isEn ? 'Download Branch' : 'Branch 설치 파일 선택');
+    headTitle.textContent = isEn ? 'Download latest' : '최신 버전 다운로드';
+    tabBar.setAttribute('aria-label', isEn ? 'Operating system' : '운영체제 선택');
+    for (const info of subMap.values()) {
+      info.titleEl.textContent = isEn ? info.item.titleEn : info.item.titleKo;
+      info.recEl.textContent = isEn ? 'Recommended' : '권장';
+      const baseSub = isEn ? info.item.subEn : info.item.subKo;
+      const sz = formatSize(info.size);
+      info.el.textContent = sz ? `${baseSub} · ${sz} (${info.item.ext})` : `${baseSub} (${info.item.ext})`;
+    }
+    renderFooterLocale();
+  }
+
   if (termsHref || (releasesHref && !isReleasesPage)) {
     const foot = document.createElement('div');
     foot.className = 'nav-dl-foot';
     if (termsHref) {
-      const legal = document.createElement('span');
-      legal.className = 'nav-dl-legal';
-      if (isEn) {
-        legal.append('Subject to ');
-        const ta = document.createElement('a');
-        ta.href = termsHref;
-        ta.textContent = 'Terms';
-        legal.append(ta, '.');
-      } else {
-        legal.append('설치 시 ');
-        const ta = document.createElement('a');
-        ta.href = termsHref;
-        ta.textContent = '이용약관';
-        legal.append(ta, ' 동의');
-      }
-      foot.appendChild(legal);
+      legalEl = document.createElement('span');
+      legalEl.className = 'nav-dl-legal';
+      foot.appendChild(legalEl);
     }
     if (releasesHref && !isReleasesPage) {
-      const ra = document.createElement('a');
-      ra.className = 'nav-dl-all';
-      ra.href = releasesHref;
-      ra.textContent = isEn ? 'Release notes →' : '릴리즈 노트 →';
-      foot.appendChild(ra);
+      releasesLinkEl = document.createElement('a');
+      releasesLinkEl.className = 'nav-dl-all';
+      releasesLinkEl.href = releasesHref;
+      foot.appendChild(releasesLinkEl);
     }
+    renderFooterLocale();
     menu.appendChild(foot);
   }
+
+  window.addEventListener('branch:langchange', event => {
+    const nextLang = String(event?.detail?.lang || document.documentElement.lang || '').toLowerCase();
+    isEn = nextLang.startsWith('en');
+    refreshMenuLocale();
+  });
 
   container.appendChild(menu);
   trigger.setAttribute('aria-haspopup', 'dialog');
@@ -314,8 +356,10 @@
       if (!anchor || !entry?.url) continue;
       anchor.href = entry.url;
       if (subInfo) {
-        const sz = formatSize(entry.size);
-        subInfo.el.textContent = sz ? `${subInfo.base} · ${sz} (${subInfo.ext})` : `${subInfo.base} (${subInfo.ext})`;
+        subInfo.size = Number(entry.size) || 0;
+        const baseSub = isEn ? subInfo.item.subEn : subInfo.item.subKo;
+        const sz = formatSize(subInfo.size);
+        subInfo.el.textContent = sz ? `${baseSub} · ${sz} (${subInfo.item.ext})` : `${baseSub} (${subInfo.item.ext})`;
       }
     }
   }

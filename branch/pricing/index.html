@@ -19,10 +19,10 @@
   <link rel="icon" href="../../assets/branch/favicon.png?v=20261007-full-icon" type="image/png" sizes="128x128">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/complete/WantedSansVariable.min.css">
-  <link rel="stylesheet" href="../../assets/branch/landing.css?v=20261213-light">
+  <link rel="stylesheet" href="../../assets/branch/landing.css?v=20261216-i18n1">
   <link rel="stylesheet" href="../../assets/branch/pricing.css?v=20261216-v5">
-  <script defer src="../../assets/branch/nav-download.js?v=20261211-nav-dl3"></script>
-  <script defer src="../../assets/branch/pricing.js?v=20261216-v5"></script>
+  <script defer src="../../assets/branch/nav-download.js?v=20261216-i18n1"></script>
+  <script defer src="../../assets/branch/pricing.js?v=20261216-v6"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -33,6 +33,7 @@
         <a class="nav-link" href="../" data-i18n="navOverview">소개</a>
         <a class="nav-link" href="./" aria-current="page" data-i18n="navPricing">요금제</a>
         <a class="nav-link" href="../releases/" data-i18n="navReleases">릴리즈 노트</a>
+        <div class="nav-lang-switch" role="group" aria-label="Language"><button type="button" class="nav-lang-btn" data-site-lang="ko" aria-pressed="true">한국어</button><button type="button" class="nav-lang-btn" data-site-lang="en" aria-pressed="false">EN</button></div>
         <div class="nav-download" data-nav-download data-terms-href="../terms/" data-releases-href="../releases/"><a class="nav-release" href="../#download" data-nav-download-trigger aria-haspopup="dialog" aria-expanded="false"><span data-i18n="navDownload">다운로드</span><svg class="nav-release-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5"/></svg></a></div>
       </div>
     </nav>
@@ -46,9 +47,9 @@
           <h1 id="pricing-title"><span data-i18n="heroTitle1">일상 로컬 Git은 영구 무료.</span><br><span class="hero-accent" data-i18n="heroTitle2">고급 워크플로만 필요할 때.</span></h1>
           <p class="pricing-hero-desc" data-i18n="heroDesc">Branch는 텔레메트리 제로·강제 로그인 없는 로컬-퍼스트 원칙을 지킵니다. 핵심 로컬 Git 기능은 개인·상업용 모두 영구 무료이며, 개인 Pro부터 팀 표준화·사내 배포까지 필요한 규모에 맞춰 선택할 수 있습니다.</p>
         </div>
-        <div class="pricing-locale-switch" role="group" aria-label="언어 및 통화 선택">
-          <button type="button" class="pricing-locale-btn" data-locale-choice="ko" aria-pressed="true">한국어 · ₩ KRW</button>
-          <button type="button" class="pricing-locale-btn" data-locale-choice="en" aria-pressed="false">English · $ USD</button>
+        <div class="pricing-locale-switch" role="group" aria-label="표시 통화 선택">
+          <button type="button" class="pricing-locale-btn" data-currency-choice="KRW" aria-pressed="true">₩ KRW</button>
+          <button type="button" class="pricing-locale-btn" data-currency-choice="USD" aria-pressed="false">$ USD</button>
         </div>
       </div>
 
