@@ -34,7 +34,7 @@
 
       metricDownloadsLabel: '누적 다운로드',
       metricDownloadsUnit: '회',
-      metricDownloadsSub: '신규 설치 기준 · 자동 업데이트 제외',
+      metricDownloadsSub: '공식 설치 파일 · 실시간 반영',
       metricVersionLabel: '최신 공개 버전',
       metricVersionSub: 'macOS · Windows 4종 네이티브 빌드',
       metricTelemetryLabel: '텔레메트리 수집',
@@ -157,7 +157,7 @@
 
       metricDownloadsLabel: 'Total downloads',
       metricDownloadsUnit: '',
-      metricDownloadsSub: 'New installs · Auto-updates excluded',
+      metricDownloadsSub: 'Official installers · Updated live',
       metricVersionLabel: 'Latest release',
       metricVersionSub: '4 native macOS & Windows builds',
       metricTelemetryLabel: 'Telemetry collected',
