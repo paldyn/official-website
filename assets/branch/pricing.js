@@ -112,28 +112,28 @@
 
       teamName: 'Branch Team',
       teamBadge: '팀 표준화 · 추천',
-      teamSub: '팀 전체가 같은 Git 규칙·루틴으로 일하고, 회사가 좌석을 중앙 관리하는 팀 플랜.',
+      teamSub: '팀 전체가 같은 Git 규칙·루틴으로 일하고, 회사가 구성원 라이선스를 중앙 관리하는 팀 플랜.',
       teamAmount: '{teamAnnual}',
-      teamUnit: '/ 좌석 · 년',
-      teamSubline: '회사 귀속 좌석(재배정 가능) · 통합 팀 키 · 영구 폴백 포함',
+      teamUnit: '/ 1인 · 년',
+      teamSubline: '회사 귀속(인원 변경 가능) · 통합 팀 키 · 영구 폴백 포함',
       teamAmountMonthly: '{teamMonthly}',
-      teamUnitMonthly: '/ 좌석 · 월',
-      teamSublineMonthly: '좌석별 월간 구독 · 언제든 좌석 조정 · 영구 폴백은 연간 전용',
-      teamF1: '모든 좌석에 Branch Pro 전 기능 포함 (연간 시 영구 폴백)',
+      teamUnitMonthly: '/ 1인 · 월',
+      teamSublineMonthly: '인원별 월간 구독 · 언제든 인원 조정 · 영구 폴백은 연간 전용',
+      teamF1: '모든 팀원에게 Branch Pro 전 기능 포함 (연간 시 영구 폴백)',
       teamF2: '레포 내 .branch/ 팀 공용 루틴·규칙 자동 동기화 (입사자 즉시 적용)',
       teamF3: '보호 브랜치·시크릿 유출 차단·대용량 제한 등 팀 안전 정책 표준화',
       teamF4: '팀 통계·기여도·릴리즈 리포트 원클릭 내보내기 (Markdown / CSV)',
-      teamF5: '회사 귀속 좌석 재배정 · 사내 PC 배포용 팀 키 및 우선 고객지원',
-      teamCta: '팀 좌석 구매 · 견적 문의',
+      teamF5: '회사 귀속 라이선스 인원 변경 · 사내 PC 배포용 팀 키 및 우선 고객지원',
+      teamCta: '팀 플랜 구매 · 견적 문의',
       teamCtaMonthly: '팀 월간 구독 문의',
-      teamNote: '1좌석부터 시작 · 영업일 1일 이내 우선 응답',
-      teamNoteMonthly: '월 단위 좌석 탄력 운영 · 연간 전환 시 2개월 무료 + 영구 폴백',
+      teamNote: '1명부터 시작 · 영업일 1일 이내 우선 응답',
+      teamNoteMonthly: '월 단위 인원 탄력 운영 · 연간 전환 시 2개월 무료 + 영구 폴백',
 
       entName: 'Branch Enterprise',
-      entBadge: '20좌석 이상',
+      entBadge: '20명 이상',
       entSub: '사내 전용 업데이트 서버, MDM 대량 배포와 보안 정책 거버넌스가 필요한 조직용 플랜.',
       entAmount: '맞춤 견적',
-      entUnit: '20좌석+',
+      entUnit: '20명+',
       entSubline: '볼륨 할인 · 전담 온보딩 · 보안성 검토 · SLA',
       entF1: 'Branch Team 전체 기능 포함 (영구 폴백 보장)',
       entF2: '폐쇄망·사내망 전용 업데이트 피드 서버 URL 지정',
@@ -154,10 +154,10 @@
       trust2Desc: 'Branch 라이선스 키(BRANCH-V1.…)는 개인·팀 구분 없이 앱 내부에서 Ed25519 공개키로 오프라인 검증됩니다. 외부 라이선스 서버로 어떤 정보도 보내지 않습니다.',
 
       trust3Eyebrow: 'RENEW & MANAGE',
-      trust3Title: '기존 라이선스 갱신 · 좌석 관리',
-      trust3Desc: '2년 차 Pro 업데이트 패스 갱신은 정가 대비 약 40% 할인된 {proRenew}입니다. 갱신, 팀 좌석 추가, 영수증·세금계산서 재발급이 필요하면 아래에서 바로 요청하세요.',
+      trust3Title: '기존 라이선스 갱신 · 인원 관리',
+      trust3Desc: '2년 차 Pro 업데이트 패스 갱신은 정가 대비 약 40% 할인된 {proRenew}입니다. 갱신, 팀 인원 추가, 영수증·세금계산서 재발급이 필요하면 아래에서 바로 요청하세요.',
       renewBtnPrimary: 'Pro 갱신 요청 ({proRenew})',
-      renewBtnSecondary: '영수증 · 좌석 문의',
+      renewBtnSecondary: '영수증 · 팀 플랜 문의',
 
       compareLabel: '기능 비교',
       compareTitle: '플랜별 제공 기능 한눈에 보기',
@@ -174,10 +174,10 @@
       rAuto3: '3탭 레포 통계, 전역 코드 검색(git grep), Sparse-Checkout, 백업/이전',
       rHost1: 'GitHub · GitLab · Gitea PR/MR 리뷰, 이슈, 호스팅 릴리즈 발행',
       rHost2: 'GitHub Actions · GitLab CI · Drone CI 파이프라인 제어 및 실시간 로그',
-      grpTeam: '팀 표준화 · 리포트 · 좌석 관리',
+      grpTeam: '팀 표준화 · 리포트 · 구성원 관리',
       rTeamSync: '레포 내 .branch/ 팀 공용 루틴·안전 점검 가드 정책 자동 동기화',
       rTeamReport: '팀 통계·기여도·릴리즈 리포트 내보내기 (Markdown / CSV)',
-      rTeamSeats: '회사 귀속 좌석(재배정)·통합 팀 키 및 PALDYN 우선 고객지원',
+      rTeamSeats: '회사 귀속 라이선스(인원 변경)·통합 팀 키 및 PALDYN 우선 고객지원',
       grpEnt: '엔터프라이즈 배포 · 보안 거버넌스',
       rEntFeed: '사내 전용 업데이트 피드 URL 지정 및 MDM 무인 배포 패키지(PKG / MSI)',
       rEntPolicy: '관리자 보안 정책 잠금, 감사 기록 내보내기, SBOM 및 SLA',
@@ -204,9 +204,9 @@
       faq1Q: '무료 체험 기간과 유료 전환 일정은 어떻게 되나요?',
       faq1A: '이용약관 제4조 제2항의 30일 사전 공지 정책에 따라 2027년 1월 31일까지 모든 기능을 무료로 사용하실 수 있습니다. 2027년 2월 1일 Branch 1.0 정식 출시와 함께 개인(Free·Pro) 및 팀·기업(Team·Enterprise) 플랜이 적용되며, Free 범위의 로컬 Git 기능은 이후에도 영구 무료로 유지됩니다.',
       faq2Q: '월간 구독과 연간 구독의 차이는 무엇인가요?',
-      faq2A: '월간 구독(Pro {proMonthly}/월 · Team {teamMonthly}/좌석·월)은 부담 없이 시작하고 언제든 해지할 수 있으며 활성 구독 기간 동안 모든 Pro/Team 기능을 이용합니다. 연간 구독(Pro {proAnnual}/년 · Team {teamAnnual}/좌석·년)은 월간 대비 약 2개월이 무료이고, 1년 업데이트 패스가 만료되더라도 해당 시점의 Branch 버전을 평생 계속 쓸 수 있는 영구 폴백(Perpetual Fallback)이 포함됩니다.',
+      faq2A: '월간 구독(Pro {proMonthly}/월 · Team {teamMonthly}/1인·월)은 부담 없이 시작하고 언제든 해지할 수 있으며 활성 구독 기간 동안 모든 Pro/Team 기능을 이용합니다. 연간 구독(Pro {proAnnual}/년 · Team {teamAnnual}/1인·년)은 월간 대비 약 2개월이 무료이고, 1년 업데이트 패스가 만료되더라도 해당 시점의 Branch 버전을 평생 계속 쓸 수 있는 영구 폴백(Perpetual Fallback)이 포함됩니다.',
       faq3Q: '개인 Pro와 Branch Team의 가장 큰 차이는 무엇인가요?',
-      faq3A: '개인 Pro는 개인 개발자 본인 소유 기기(최대 3대)용 라이선스입니다. Branch Team은 회사 귀속 좌석으로 퇴사·입사 시 자유롭게 재배정할 수 있으며, 레포 기반 .branch/ 팀 공용 루틴·안전 정책 자동 동기화, 팀 통계·릴리즈 리포트 내보내기 및 우선 고객지원을 제공합니다.',
+      faq3A: '개인 Pro는 개인 개발자 본인 소유 기기(최대 3대)용 라이선스입니다. Branch Team은 회사 귀속 라이선스로 입·퇴사 시 다른 팀원으로 자유롭게 변경할 수 있으며, 레포 기반 .branch/ 팀 공용 루틴·안전 정책 자동 동기화, 팀 통계·릴리즈 리포트 내보내기 및 우선 고객지원을 제공합니다.',
       faq4Q: '폐쇄망이나 인터넷이 없는 사내망에서도 활성화할 수 있나요?',
       faq4A: '네. 모든 Branch 라이선스 키는 앱 내부에서 Ed25519 공개키로 오프라인 검증되므로 활성화나 실행 중 외부 라이선스 서버에 접속하지 않습니다. 사내 전용 업데이트 서버나 MDM 무인 배포가 필요하면 Branch Enterprise를 선택해 주세요.',
       faq5Q: '국내 법인 세금계산서 발행이나 해외 영수증(Invoice) 처리가 가능한가요?',
@@ -726,15 +726,15 @@
         'href',
         configuredTeamUrl || buildMailto(
           isMonthly
-            ? (isEn ? `Branch Team Monthly Subscription Inquiry (${p.teamMonthly}/seat/mo)` : `Branch Team 월간 구독 문의 (좌석당 ${p.teamMonthly}/월)`)
+            ? (isEn ? `Branch Team Monthly Subscription Inquiry (${p.teamMonthly}/seat/mo)` : `Branch Team 월간 구독 문의 (1인당 ${p.teamMonthly}/월)`)
             : (isEn ? 'Branch Team License Inquiry / Quote' : 'Branch Team 팀 라이선스 구매 · 견적 문의'),
           isMonthly
             ? (isEn
               ? `Hello PALDYN team,\n\nWe would like to inquire about Branch Team Monthly subscriptions (${p.teamMonthly}/seat/mo).\n\nOrganization:\nEstimated seats:\nBilling / Invoice email:\n`
-              : `안녕하세요, Branch Team 월간 구독(좌석당 ${p.teamMonthly}/월) 도입 문의드립니다.\n\n회사 / 팀명:\n예상 좌석 수:\n담당자 이메일:\n`)
+              : `안녕하세요, Branch Team 월간 구독(1인당 ${p.teamMonthly}/월) 도입 문의드립니다.\n\n회사 / 팀명:\n예상 인원 수:\n담당자 이메일:\n`)
             : (isEn
               ? `Hello PALDYN team,\n\nWe would like to inquire about Branch Team licenses (${p.teamAnnual}/seat/yr).\n\nOrganization:\nEstimated seats:\nBilling / Invoice email:\n`
-              : `안녕하세요, Branch Team 라이선스(좌석당 ${p.teamAnnual}/년) 도입·견적 문의드립니다.\n\n회사 / 팀명:\n예상 좌석 수:\n세금계산서 / 담당자 이메일:\n`),
+              : `안녕하세요, Branch Team 라이선스(1인당 ${p.teamAnnual}/년) 도입·견적 문의드립니다.\n\n회사 / 팀명:\n예상 인원 수:\n세금계산서 / 담당자 이메일:\n`),
         ),
       );
       if (configuredTeamUrl) {
@@ -750,10 +750,10 @@
       entBtn.setAttribute(
         'href',
         CHECKOUT_CONFIG.enterpriseUrl || buildMailto(
-          isEn ? 'Branch Enterprise Inquiry (20+ seats)' : 'Branch Enterprise 도입 상담 (20좌석 이상)',
+          isEn ? 'Branch Enterprise Inquiry (20+ seats)' : 'Branch Enterprise 도입 상담 (20명 이상)',
           isEn
             ? 'Hello PALDYN team,\n\nWe would like to discuss Branch Enterprise for our organization.\n\nOrganization:\nEstimated seats (20+):\nDeployment needs (Private update feed / MDM / Policy locks / Security review):\nContact email:\n'
-            : '안녕하세요, Branch Enterprise(20좌석 이상) 도입 상담을 요청합니다.\n\n회사 / 기관명:\n예상 좌석 수:\n필요 항목 (사내 업데이트 서버 / MDM 대량 배포 / 보안 정책 잠금 / 보안성 검토 서류 등):\n담당자 이메일:\n',
+            : '안녕하세요, Branch Enterprise(20명 이상) 도입 상담을 요청합니다.\n\n회사 / 기관명:\n예상 인원 수:\n필요 항목 (사내 업데이트 서버 / MDM 대량 배포 / 보안 정책 잠금 / 보안성 검토 서류 등):\n담당자 이메일:\n',
         ),
       );
       if (CHECKOUT_CONFIG.enterpriseUrl) {
