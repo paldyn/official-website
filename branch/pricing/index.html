@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="../../assets/branch/pricing.css?v=20261216-v7">
   <script defer src="../../assets/branch/lang-menu.js?v=20261216-globe1"></script>
   <script defer src="../../assets/branch/nav-download.js?v=20261216-dl1"></script>
-  <script defer src="../../assets/branch/pricing.js?v=20261216-dl1"></script>
+  <script defer src="../../assets/branch/pricing.js?v=20261216-v9"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -62,7 +62,7 @@
         <div class="pricing-hero-copy">
           <p class="eyebrow" data-i18n="eyebrow">BRANCH PRICING · 라이선스 안내</p>
           <h1 id="pricing-title"><span data-i18n="heroTitle1">일상 로컬 Git은 영구 무료.</span><br><span class="hero-accent" data-i18n="heroTitle2">고급 워크플로만 필요할 때.</span></h1>
-          <p class="pricing-hero-desc" data-i18n="heroDesc">Branch는 텔레메트리 제로·강제 로그인 없는 로컬-퍼스트 원칙을 지킵니다. 핵심 로컬 Git 기능은 개인·상업용 모두 영구 무료이며, 개인 Pro부터 팀 표준화·사내 배포까지 필요한 규모에 맞춰 선택할 수 있습니다.</p>
+          <p class="pricing-hero-desc" data-i18n="heroDesc">Branch는 강제 로그인 없이 바로 시작하는 로컬-퍼스트 Git 클라이언트입니다. 핵심 로컬 Git 기능은 개인·상업용 모두 영구 무료이며, 개인 Pro부터 팀 표준화·사내 배포까지 필요한 규모에 맞춰 선택할 수 있습니다.</p>
         </div>
         <div class="pricing-locale-switch" role="group" aria-label="표시 통화 선택">
           <button type="button" class="pricing-locale-btn" data-currency-choice="KRW" aria-pressed="true">₩ KRW</button>
@@ -118,7 +118,7 @@
                 <h2 data-i18n="freeName">Branch Free</h2>
               </div>
             </div>
-            <p class="tier-subtitle" data-i18n="freeSub">계정 연결이나 텔레메트리 없이 쓰는 완전한 로컬 Git 작업 공간.</p>
+            <p class="tier-subtitle" data-i18n="freeSub">계정 연결 없이 바로 쓰는 완전한 로컬 Git 작업 공간.</p>
           </div>
           <div class="tier-price-box">
             <div class="tier-price-row">
@@ -132,7 +132,7 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="freeF2">병합, 리베이스, 3-way 충돌 편집기 및 스태시</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="freeF3">Blame, 파일·폴더 이력, 워크트리 및 Git LFS</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="freeF4">서브모듈, Git Bisect 및 내장 Git(macOS·Windows)</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="freeF5">다크·라이트 기본 테마 및 텔레메트리 제로</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="freeF5">다크·라이트·시스템 테마 및 한국어·영어 지원</span></li>
           </ul>
           <div class="tier-actions">
             <button type="button" class="tier-cta tier-cta-download" id="free-download-toggle" aria-expanded="false" aria-controls="free-download-panel">
@@ -332,7 +332,7 @@
           <p data-i18n="trust1Desc">1년 업데이트 패스 기간 동안 출시되는 모든 버전을 받을 수 있습니다. 갱신하지 않아도 업데이트 만료 시점의 버전을 평생 계속 사용할 수 있습니다.</p>
         </article>
         <article class="trust-card">
-          <span class="trust-card-eyebrow" data-i18n="trust2Eyebrow">ZERO TELEMETRY · OFFLINE ED25519</span>
+          <span class="trust-card-eyebrow" data-i18n="trust2Eyebrow">LOCAL-FIRST · OFFLINE ED25519</span>
           <h3 data-i18n="trust2Title">전 플랜 100% 오프라인 검증</h3>
           <p data-i18n="trust2Desc">Branch 라이선스 키(BRANCH-V1.…)는 개인·팀 구분 없이 앱 내부에서 Ed25519 공개키로 오프라인 검증됩니다. 외부 라이선스 서버로 어떤 정보도 보내지 않습니다.</p>
         </article>
@@ -389,7 +389,7 @@
             <tr><td data-i18n="rEntPolicy">관리자 보안 정책 잠금, 감사 기록 내보내기, SBOM 및 SLA</td><td><span class="compare-no">—</span></td><td class="is-pro"><span class="compare-no">—</span></td><td><span class="compare-no">—</span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
 
             <tr class="compare-group"><td colspan="5" data-i18n="grpLic">라이선스 정책</td></tr>
-            <tr><td data-i18n="rLicOffline">오프라인 Ed25519 라이선스 검증 (텔레메트리 제로)</td><td><span class="compare-note" data-i18n="notePerpetual">영구 무료</span></td><td class="is-pro"><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
+            <tr><td data-i18n="rLicOffline">오프라인 Ed25519 라이선스 검증</td><td><span class="compare-note" data-i18n="notePerpetual">영구 무료</span></td><td class="is-pro"><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
             <tr><td data-i18n="rLicFallback">업데이트 만료 후 영구 폴백(Perpetual Fallback)</td><td><span class="compare-note" data-i18n="notePerpetual">영구 무료</span></td><td class="is-pro"><span class="compare-note" data-i18n="noteAnnualOnly">연간 전용</span></td><td><span class="compare-note" data-i18n="noteAnnualOnly">연간 전용</span></td><td><span class="compare-yes" aria-label="포함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
           </tbody>
         </table>

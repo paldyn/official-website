@@ -37,8 +37,6 @@
       metricDownloadsSub: '공식 설치 파일 · 실시간 반영',
       metricVersionLabel: '최신 공개 버전',
       metricVersionSub: 'macOS · Windows 4종 네이티브 빌드',
-      metricTelemetryLabel: '텔레메트리 수집',
-      metricTelemetrySub: '강제 로그인·추적 없는 로컬-퍼스트',
       metricFreeLabel: '핵심 로컬 Git',
       metricFreeSub: '개인·상업용 모두 영구 무료',
 
@@ -160,8 +158,6 @@
       metricDownloadsSub: 'Official installers · Updated live',
       metricVersionLabel: 'Latest release',
       metricVersionSub: '4 native macOS & Windows builds',
-      metricTelemetryLabel: 'Telemetry collected',
-      metricTelemetrySub: 'Zero tracking · Local-first',
       metricFreeLabel: 'Core local Git',
       metricFreeSub: 'Free forever · Personal & commercial',
 
