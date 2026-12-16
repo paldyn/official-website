@@ -3,6 +3,7 @@
 
   const API_URL = 'https://api.github.com/repos/paldyn/Branch-releases/releases?per_page=100';
   const DOWNLOAD_PREFIX = 'https://github.com/paldyn/Branch-releases/releases/download/';
+  const COUNTER_ORIGIN = 'https://branch-download-counter.dev21mo-508.workers.dev';
   const RELEASE_TAG_BASE = 'https://github.com/paldyn/Branch-releases/releases/tag/';
   const SEMVER_RE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
 
@@ -767,7 +768,9 @@
         const asset = rel.downloads[spec.key];
         const btn = document.createElement('a');
         btn.className = 'release-dl-btn';
-        btn.href = asset.url;
+        btn.href = isLatest
+          ? `${COUNTER_ORIGIN}/branch/latest/${encodeURIComponent(spec.key)}?src=releases`
+          : asset.url;
         const sizeLabel = formatBytes(asset.size);
         const detail = sizeLabel ? `${spec.title} (${spec.sub} · ${sizeLabel})` : `${spec.title} (${spec.sub})`;
         btn.title = detail;

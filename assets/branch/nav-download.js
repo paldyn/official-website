@@ -12,6 +12,8 @@
   const LATEST_PAGE = 'https://github.com/paldyn/Branch-releases/releases/latest';
   const DOWNLOAD_PREFIX = 'https://github.com/paldyn/Branch-releases/releases/download/';
   const LATEST_API = 'https://api.github.com/repos/paldyn/Branch-releases/releases/latest';
+  const COUNTER_ORIGIN = 'https://branch-download-counter.dev21mo-508.workers.dev';
+  const counterDownloadUrl = key => `${COUNTER_ORIGIN}/branch/latest/${encodeURIComponent(key)}?src=nav`;
 
   const ITEMS = [
     {
@@ -178,7 +180,7 @@
       a.className = `nav-dl-card nav-dl-card--${item.group}`;
       a.dataset.arch = item.arch;
       a.dataset.osGroup = item.group;
-      a.href = LATEST_PAGE;
+      a.href = counterDownloadUrl(item.key);
 
       const textWrap = document.createElement('span');
       textWrap.className = 'nav-dl-card-text';
@@ -354,7 +356,7 @@
       const anchor = linkMap.get(item.key);
       const subInfo = subMap.get(item.key);
       if (!anchor || !entry?.url) continue;
-      anchor.href = entry.url;
+      anchor.href = counterDownloadUrl(item.key);
       if (subInfo) {
         subInfo.size = Number(entry.size) || 0;
         const baseSub = isEn ? subInfo.item.subEn : subInfo.item.subKo;

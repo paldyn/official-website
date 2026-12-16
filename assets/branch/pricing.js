@@ -920,9 +920,10 @@
     }
   }
 
-  // Inline Free card download drawer (resolves live GitHub Release installers on open).
+  // Inline Free card download drawer (routes downloads via Branch download counter and resolves live version/sizes).
   const FREE_RELEASE_API = 'https://api.github.com/repos/paldyn/Branch-releases/releases/latest';
-  const FREE_RELEASE_LATEST = 'https://github.com/paldyn/Branch-releases/releases/latest';
+  const FREE_COUNTER_ORIGIN = 'https://branch-download-counter.dev21mo-508.workers.dev';
+  const freeCounterDownloadUrl = key => `${FREE_COUNTER_ORIGIN}/branch/latest/${encodeURIComponent(key)}?src=pricing`;
   const FREE_DOWNLOAD_PREFIX = 'https://github.com/paldyn/Branch-releases/releases/download/';
   const FREE_ASSETS = [
     { key: 'mac-arm64', subKey: 'freeDlMacArmSub', pick: /^Branch_.+_aarch64\.dmg$/, exact: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_aarch64\.dmg$/ },
@@ -991,13 +992,12 @@
       FREE_ASSETS.forEach(item => {
         const asset = assets.find(candidate => candidate && typeof candidate.name === 'string' && item.pick.test(candidate.name));
         const link = document.querySelector(`[data-free-asset="${item.key}"]`);
-        const url = asset && asset.browser_download_url;
-        if (link && asset && item.exact.test(asset.name) && typeof url === 'string' && url.startsWith(FREE_DOWNLOAD_PREFIX) && url.endsWith(`/${asset.name}`)) {
-          link.setAttribute('href', url);
-        } else if (link) {
-          link.setAttribute('href', FREE_RELEASE_LATEST);
+        if (link) {
+          link.setAttribute('href', freeCounterDownloadUrl(item.key));
         }
-        const sizeLabel = asset ? formatAssetMb(asset.size) : '';
+        const url = asset && asset.browser_download_url;
+        const validAsset = asset && item.exact.test(asset.name) && typeof url === 'string' && url.startsWith(FREE_DOWNLOAD_PREFIX) && url.endsWith(`/${asset.name}`);
+        const sizeLabel = validAsset ? formatAssetMb(asset.size) : '';
         if (sizeLabel) freeAssetSizes.set(item.key, sizeLabel);
       });
       renderFreeDownloadMetadata();
@@ -1013,6 +1013,10 @@
     const panel = document.getElementById('free-download-panel');
     if (!toggle || !panel) return;
     selectFreeOsTab(detectVisitorOsGroup());
+    FREE_ASSETS.forEach(item => {
+      const link = document.querySelector(`[data-free-asset="${item.key}"]`);
+      if (link) link.setAttribute('href', freeCounterDownloadUrl(item.key));
+    });
     toggle.addEventListener('click', () => {
       const nextOpen = panel.hidden;
       panel.hidden = !nextOpen;

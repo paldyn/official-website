@@ -34,10 +34,11 @@
   <link rel="icon" href="../assets/branch/favicon.png?v=20261007-full-icon" type="image/png" sizes="128x128">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/complete/WantedSansVariable.min.css">
-  <link rel="stylesheet" href="../assets/branch/landing.css?v=20261216-globe1">
+  <link rel="stylesheet" href="../assets/branch/landing.css?v=20261216-dl2">
   <script defer src="../assets/download-menu.js?v=20261117-four-platforms"></script>
   <script defer src="../assets/branch/lang-menu.js?v=20261216-globe1"></script>
-  <script defer src="../assets/branch/nav-download.js?v=20261216-i18n1"></script>
+  <script defer src="../assets/branch/download-counter.js?v=20261216-dl1"></script>
+  <script defer src="../assets/branch/nav-download.js?v=20261216-dl1"></script>
   <script defer src="../assets/branch/landing-i18n.js?v=20261216-v0200"></script>
 </head>
 <body>
@@ -57,23 +58,29 @@
               <h2 class="sr-only">운영체제별 다운로드</h2>
               <div class="os-buttons" id="release">
                 <div class="os-split os-mac" data-arch-picker="mac">
-                  <a class="os-split-main" href="https://github.com/paldyn/Branch-releases/releases/latest" aria-label="Mac 다운로드, Apple Silicon용 Branch" data-release-download="mac-arm64"><svg class="os-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span class="os-label"><strong data-i18n="macDownload">Mac 다운로드</strong><small>Apple Silicon</small></span><svg class="os-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg></a>
+                  <a class="os-split-main" href="https://branch-download-counter.dev21mo-508.workers.dev/branch/latest/mac-arm64?src=hero" aria-label="Mac 다운로드, Apple Silicon용 Branch" data-release-download="mac-arm64"><svg class="os-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span class="os-label"><strong data-i18n="macDownload">Mac 다운로드</strong><small>Apple Silicon</small></span><svg class="os-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg></a>
                   <button class="os-split-toggle" type="button" data-arch-toggle aria-expanded="false" aria-controls="branch-menu-mac" aria-label="Mac 다른 아키텍처 선택"><svg class="os-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5"/></svg></button>
                   <div class="arch-menu" id="branch-menu-mac" data-arch-menu role="menu" hidden>
                     <div class="arch-menu-head" data-i18n="macMenuHead">macOS 설치 파일 선택</div>
-                    <a class="arch-item" role="menuitem" data-arch="arm64" href="https://github.com/paldyn/Branch-releases/releases/latest" data-release-download="mac-arm64" data-arch-label="Apple Silicon" data-arch-aria="Mac 다운로드, Apple Silicon용 Branch"><span class="arch-item-text"><span class="arch-item-title">Apple Silicon <span class="arch-badge arch-badge--rec" data-i18n="badgeRec">권장</span></span><span class="arch-item-sub" data-i18n="macArmSub">macOS 11+ · M 시리즈</span></span><span class="arch-ext">.dmg</span></a>
-                    <a class="arch-item" role="menuitem" data-arch="x64" href="https://github.com/paldyn/Branch-releases/releases/latest" data-release-download="mac-x64" data-arch-label="Intel" data-arch-aria="Mac 다운로드, Intel 프로세서용 Branch"><span class="arch-item-text"><span class="arch-item-title"><span data-i18n="macIntelTitle">Intel 프로세서</span> <span class="arch-badge arch-badge--rec" data-i18n="badgeRec">권장</span></span><span class="arch-item-sub" data-i18n="macIntelSub">macOS 11+ · Intel 칩</span></span><span class="arch-ext">.dmg</span></a>
+                    <a class="arch-item" role="menuitem" data-arch="arm64" href="https://branch-download-counter.dev21mo-508.workers.dev/branch/latest/mac-arm64?src=hero" data-release-download="mac-arm64" data-arch-label="Apple Silicon" data-arch-aria="Mac 다운로드, Apple Silicon용 Branch"><span class="arch-item-text"><span class="arch-item-title">Apple Silicon <span class="arch-badge arch-badge--rec" data-i18n="badgeRec">권장</span></span><span class="arch-item-sub" data-i18n="macArmSub">macOS 11+ · M 시리즈</span></span><span class="arch-ext">.dmg</span></a>
+                    <a class="arch-item" role="menuitem" data-arch="x64" href="https://branch-download-counter.dev21mo-508.workers.dev/branch/latest/mac-x64?src=hero" data-release-download="mac-x64" data-arch-label="Intel" data-arch-aria="Mac 다운로드, Intel 프로세서용 Branch"><span class="arch-item-text"><span class="arch-item-title"><span data-i18n="macIntelTitle">Intel 프로세서</span> <span class="arch-badge arch-badge--rec" data-i18n="badgeRec">권장</span></span><span class="arch-item-sub" data-i18n="macIntelSub">macOS 11+ · Intel 칩</span></span><span class="arch-ext">.dmg</span></a>
                   </div>
                 </div>
                 <div class="os-split os-windows" data-arch-picker="windows">
-                  <a class="os-split-main" href="https://github.com/paldyn/Branch-releases/releases/latest" aria-label="Windows 다운로드, Windows 10·11 64비트 x64용 Branch" data-release-download="windows-x64"><svg class="os-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg><span class="os-label"><strong data-i18n="winDownload">Windows 다운로드</strong><small data-i18n="winDefaultSub">Win 10·11 · 64비트 (x64)</small></span><svg class="os-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg></a>
+                  <a class="os-split-main" href="https://branch-download-counter.dev21mo-508.workers.dev/branch/latest/windows-x64?src=hero" aria-label="Windows 다운로드, Windows 10·11 64비트 x64용 Branch" data-release-download="windows-x64"><svg class="os-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg><span class="os-label"><strong data-i18n="winDownload">Windows 다운로드</strong><small data-i18n="winDefaultSub">Win 10·11 · 64비트 (x64)</small></span><svg class="os-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg></a>
                   <button class="os-split-toggle" type="button" data-arch-toggle aria-expanded="false" aria-controls="branch-menu-windows" aria-label="Windows 다른 아키텍처 선택"><svg class="os-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5"/></svg></button>
                   <div class="arch-menu" id="branch-menu-windows" data-arch-menu role="menu" hidden>
                     <div class="arch-menu-head" data-i18n="winMenuHead">Windows 설치 파일 선택</div>
-                    <a class="arch-item" role="menuitem" data-arch="x64" href="https://github.com/paldyn/Branch-releases/releases/latest" data-release-download="windows-x64" data-arch-label="Win 10·11 · 64비트 (x64)" data-arch-aria="Windows 다운로드, Windows 10·11 64비트 x64용 Branch"><span class="arch-item-text"><span class="arch-item-title"><span data-i18n="winX64Title">64비트 (x64)</span> <span class="arch-badge arch-badge--rec" data-i18n="badgeRec">권장</span></span><span class="arch-item-sub" data-i18n="winX64Sub">Windows 10·11 · Intel / AMD</span></span><span class="arch-ext">.exe</span></a>
-                    <a class="arch-item" role="menuitem" data-arch="arm64" href="https://github.com/paldyn/Branch-releases/releases/latest" data-release-download="windows-arm64" data-arch-label="Win 11 · ARM64" data-arch-aria="Windows 다운로드, Windows 11 ARM64용 Branch"><span class="arch-item-text"><span class="arch-item-title"><span data-i18n="winArmTitle">ARM64 (64비트)</span> <span class="arch-badge arch-badge--rec" data-i18n="badgeRec">권장</span></span><span class="arch-item-sub" data-i18n="winArmSub">Windows 11 · Arm 기반 PC</span></span><span class="arch-ext">.exe</span></a>
+                    <a class="arch-item" role="menuitem" data-arch="x64" href="https://branch-download-counter.dev21mo-508.workers.dev/branch/latest/windows-x64?src=hero" data-release-download="windows-x64" data-arch-label="Win 10·11 · 64비트 (x64)" data-arch-aria="Windows 다운로드, Windows 10·11 64비트 x64용 Branch"><span class="arch-item-text"><span class="arch-item-title"><span data-i18n="winX64Title">64비트 (x64)</span> <span class="arch-badge arch-badge--rec" data-i18n="badgeRec">권장</span></span><span class="arch-item-sub" data-i18n="winX64Sub">Windows 10·11 · Intel / AMD</span></span><span class="arch-ext">.exe</span></a>
+                    <a class="arch-item" role="menuitem" data-arch="arm64" href="https://branch-download-counter.dev21mo-508.workers.dev/branch/latest/windows-arm64?src=hero" data-release-download="windows-arm64" data-arch-label="Win 11 · ARM64" data-arch-aria="Windows 다운로드, Windows 11 ARM64용 Branch"><span class="arch-item-text"><span class="arch-item-title"><span data-i18n="winArmTitle">ARM64 (64비트)</span> <span class="arch-badge arch-badge--rec" data-i18n="badgeRec">권장</span></span><span class="arch-item-sub" data-i18n="winArmSub">Windows 11 · Arm 기반 PC</span></span><span class="arch-ext">.exe</span></a>
                   </div>
                 </div>
+              </div>
+              <div class="hero-download-stat" data-download-counter hidden aria-live="polite">
+                <svg class="hero-download-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>
+                <span class="hero-download-stat-text" data-download-counter-text></span>
+                <span class="hero-download-stat-sep" data-download-counter-sep aria-hidden="true" hidden>·</span>
+                <a class="hero-download-stat-ver" href="releases/" data-download-counter-ver hidden></a>
               </div>
               <p class="hero-arch-hint" data-i18n-html="heroArchHintHtml"><a href="#branch-menu-mac" data-arch-open="mac">Intel Mac</a>이나 <a href="#branch-menu-windows" data-arch-open="windows">Windows ARM64</a> PC라면 버튼 오른쪽 <strong>▾</strong>에서 맞는 설치 파일을 고르세요.</p>
               <p class="hero-note" data-i18n-html="heroWinNoteHtml">Windows에서 "Windows의 PC 보호" 창이 뜨면 <strong>추가 정보 → 실행</strong>을 누르세요.</p>
@@ -134,53 +141,5 @@
     </div></section>
   </main>
   <footer class="site-footer container"><a class="footer-brand" href="./">Branch <span>by PALDYN</span></a><div class="footer-links"><a href="../">PALDYN</a><a href="pricing/" data-i18n="navPricing">요금제</a><a href="releases/" data-i18n="navReleases">릴리즈 노트</a><a href="https://support.paldyn.com/products/branch" target="_blank" rel="noopener noreferrer" data-i18n="footerSupport">고객지원</a><a id="landing-footer-terms" href="terms/" data-i18n="footerTerms">이용약관</a><a href="privacy/" data-i18n="footerPrivacy">개인정보처리방침</a><a href="refund/" data-i18n="footerRefund">환불 정책</a><a id="landing-footer-revision" href="terms/#revision" data-i18n="footerRevision">이용약관 개정 안내(2027년 1월 1일 시행)</a><span>© 2026 PALDYN</span></div></footer>
-  <script>
-    // 파일 이름에 버전이 들어 있으므로 정적 HTML 기본 주소는 항상 열리는 최신 릴리즈 페이지로 둔다.
-    // 스크립트가 실행되면 최신 릴리즈에서 운영체제·칩별 설치 파일(Apple silicon·Intel DMG, Windows x64·ARM64 설치 프로그램)을
-    // 찾아 버튼과 메뉴 주소를 직접 다운로드 주소로 바꾸고, 확인하지 못하거나 해당 파일이 없으면 릴리즈 페이지로 유지한다.
-    (async () => {
-      // 첫 화면의 다운로드 버튼을 최신 릴리즈에 맞춘다.
-      const buttons = [...document.querySelectorAll('[data-release-download]')];
-      if (!buttons.length) return;
-      const releases = 'https://github.com/paldyn/Branch-releases/releases/';
-      // 버튼과 메뉴 항목마다 찾을 파일 이름. 대강 고른 뒤 버전 형식까지 맞는 이름만 받는다.
-      const patterns = {
-        'mac-arm64': { pick: /^Branch_.+_aarch64\.dmg$/, exact: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_aarch64\.dmg$/ },
-        'mac-x64': { pick: /^Branch_.+_x64\.dmg$/, exact: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_x64\.dmg$/ },
-        'windows-x64': { pick: /^Branch_.+_x64-setup\.exe$/, exact: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_x64-setup\.exe$/ },
-        'windows-arm64': { pick: /^Branch_.+_arm64-setup\.exe$/, exact: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_arm64-setup\.exe$/ },
-      };
-      const point = (button, href) => { button.href = href; };
-      // 확인하는 동안에는 늘 열리는 릴리즈 페이지로 두고, 최신 파일을 찾은 버튼만 파일 주소로 바꾼다.
-      buttons.forEach((button) => point(button, `${releases}latest`));
-      let timer;
-      try {
-        const controller = new AbortController();
-        timer = setTimeout(() => controller.abort(), 4000);
-        const response = await fetch('https://api.github.com/repos/paldyn/Branch-releases/releases/latest', {
-          headers: { Accept: 'application/vnd.github+json' },
-          credentials: 'omit',
-          signal: controller.signal,
-        });
-        if (!response.ok) throw new Error(`GitHub API ${response.status}`);
-        const release = await response.json();
-        const assets = release && !release.draft && !release.prerelease && Array.isArray(release.assets) ? release.assets : [];
-        buttons.forEach((button) => {
-          const pattern = patterns[button.dataset.releaseDownload];
-          const asset = pattern && assets.find((candidate) => candidate && typeof candidate.name === 'string' && pattern.pick.test(candidate.name));
-          const url = asset && asset.browser_download_url;
-          // 이 운영체제·칩의 파일이 아직 없으면(예: Intel·ARM64 첫 배포 전) 릴리즈 페이지에 그대로 둔다.
-          // 주 버튼은 칩 감지가 고른 항목(data-release-download)을 따른다(assets/download-menu.js).
-          if (asset && pattern.exact.test(asset.name) && typeof url === 'string' && url.startsWith(`${releases}download/`) && url.endsWith(`/${asset.name}`)) {
-            point(button, url);
-          }
-        });
-      } catch (error) {
-        buttons.forEach((button) => point(button, `${releases}latest`));
-      } finally {
-        clearTimeout(timer);
-      }
-    })();
-  </script>
 </body>
 </html>

@@ -139,6 +139,14 @@ a.arch-item:hover{background:var(--violet-soft)}
 [data-download-os="windows"][data-download-arch="arm64"] .os-windows [data-arch="arm64"] .arch-badge--rec{display:inline-flex}
 .arch-badge--muted{background:#eef0f6;color:#606879}
 .arch-ext{font:500 11px/1 ui-monospace,SFMono-Regular,Consolas,monospace;color:#606879;flex:none}
+.hero-download-stat{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:5px 11px 5px 9px;border-radius:999px;background:#fff;border:1px solid #e1e4ee;box-shadow:0 1px 2px rgba(27,29,39,.03);font-size:12px;line-height:1.4;color:#555d6e;letter-spacing:-.1px}
+.hero-download-stat[hidden]{display:none}
+.hero-download-stat-icon{width:13px;height:13px;flex:none;color:var(--violet)}
+.hero-download-stat-text{display:inline}
+.hero-download-stat-count{font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+.hero-download-stat-sep{color:#c5cbd9}
+.hero-download-stat-ver{font:600 11px/1 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--violet);transition:color .15s}
+.hero-download-stat-ver:hover{color:var(--violet-hover);text-decoration:underline;text-underline-offset:2px}
 .hero-arch-hint{margin-top:9px;font-size:11px;line-height:1.65;color:#606879}
 .hero-arch-hint a{color:var(--violet);border-bottom:1px solid var(--violet-line)}
 .hero-arch-hint a:hover{color:var(--violet-hover);border-color:var(--violet)}
