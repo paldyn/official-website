@@ -34,12 +34,12 @@
   <link rel="icon" href="../assets/branch/favicon.png?v=20261007-full-icon" type="image/png" sizes="128x128">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/complete/WantedSansVariable.min.css">
-  <link rel="stylesheet" href="../assets/branch/landing.css?v=20261216-dl2">
+  <link rel="stylesheet" href="../assets/branch/landing.css?v=20261216-metrics1">
   <script defer src="../assets/download-menu.js?v=20261117-four-platforms"></script>
   <script defer src="../assets/branch/lang-menu.js?v=20261216-globe1"></script>
-  <script defer src="../assets/branch/download-counter.js?v=20261216-dl1"></script>
+  <script defer src="../assets/branch/download-counter.js?v=20261216-metrics1"></script>
   <script defer src="../assets/branch/nav-download.js?v=20261216-dl1"></script>
-  <script defer src="../assets/branch/landing-i18n.js?v=20261216-v0200"></script>
+  <script defer src="../assets/branch/landing-i18n.js?v=20261216-metrics1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skipLink">본문으로 바로가기</a>
@@ -76,18 +76,53 @@
                   </div>
                 </div>
               </div>
-              <div class="hero-download-stat" data-download-counter hidden aria-live="polite">
-                <svg class="hero-download-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>
-                <span class="hero-download-stat-text" data-download-counter-text></span>
-                <span class="hero-download-stat-sep" data-download-counter-sep aria-hidden="true" hidden>·</span>
-                <a class="hero-download-stat-ver" href="releases/" data-download-counter-ver hidden></a>
-              </div>
               <p class="hero-arch-hint" data-i18n-html="heroArchHintHtml"><a href="#branch-menu-mac" data-arch-open="mac">Intel Mac</a>이나 <a href="#branch-menu-windows" data-arch-open="windows">Windows ARM64</a> PC라면 버튼 오른쪽 <strong>▾</strong>에서 맞는 설치 파일을 고르세요.</p>
               <p class="hero-note" data-i18n-html="heroWinNoteHtml">Windows에서 "Windows의 PC 보호" 창이 뜨면 <strong>추가 정보 → 실행</strong>을 누르세요.</p>
               <p class="hero-legal" data-i18n-html="heroLegalHtml">설치하거나 사용하면 <a href="terms/">이용약관</a>에 동의하는 것으로 봅니다.</p>
             </div>
           </div>
           <div class="hero-aside" aria-hidden="true"><div class="signature-tile"><img src="../assets/products/branch-mark.png" alt="" width="256" height="256" decoding="async"></div></div>
+        </div>
+        <div class="metrics-band" data-metrics-band>
+          <div class="metrics-card">
+            <div class="metric-item metric-item--featured" data-download-counter aria-live="polite">
+              <div class="metric-head">
+                <span class="metric-live-dot" aria-hidden="true"></span>
+                <span class="metric-label" data-i18n="metricDownloadsLabel">누적 다운로드</span>
+              </div>
+              <div class="metric-value-row">
+                <span class="metric-value metric-value--accent" data-download-counter-value>0</span><span class="metric-unit" data-download-counter-unit data-i18n="metricDownloadsUnit">회</span>
+              </div>
+              <p class="metric-sub" data-download-counter-sub data-i18n="metricDownloadsSub">신규 설치 기준 · 자동 업데이트 제외</p>
+            </div>
+            <div class="metric-item">
+              <div class="metric-head">
+                <span class="metric-label" data-i18n="metricVersionLabel">최신 공개 버전</span>
+              </div>
+              <div class="metric-value-row">
+                <a class="metric-value metric-value--link" href="releases/" data-download-counter-ver><span data-download-counter-ver-text>v0.20.0</span><span class="metric-link-arrow" aria-hidden="true">↗</span></a>
+              </div>
+              <p class="metric-sub" data-i18n="metricVersionSub">macOS · Windows 4종 네이티브 빌드</p>
+            </div>
+            <div class="metric-item">
+              <div class="metric-head">
+                <span class="metric-label" data-i18n="metricTelemetryLabel">텔레메트리 수집</span>
+              </div>
+              <div class="metric-value-row">
+                <span class="metric-value" data-count-up="0">0</span><span class="metric-unit">%</span>
+              </div>
+              <p class="metric-sub" data-i18n="metricTelemetrySub">강제 로그인·추적 없는 로컬-퍼스트</p>
+            </div>
+            <div class="metric-item">
+              <div class="metric-head">
+                <span class="metric-label" data-i18n="metricFreeLabel">핵심 로컬 Git</span>
+              </div>
+              <div class="metric-value-row">
+                <span class="metric-value" data-count-up="100">0</span><span class="metric-unit">%</span>
+              </div>
+              <p class="metric-sub" data-i18n="metricFreeSub">개인·상업용 모두 영구 무료</p>
+            </div>
+          </div>
         </div>
         <div class="workspace-preview" id="app-preview">
           <div class="workspace-copy"><p class="eyebrow">YOUR WORKSPACE.</p><h2 data-i18n-html="wsTitleHtml">열린 작업들 사이에, <br>선명한 흐름.</h2><p class="description" data-i18n-html="wsDescHtml">여러 저장소를 한 화면에서 정리하고, <br>변경 비교부터 루틴 자동화·릴리즈·CI까지 자연스럽게 이어가세요.</p><p class="preview-status" data-i18n="wsStatus">macOS · Windows · 공개 베타</p></div>

@@ -32,6 +32,16 @@
       heroWinNoteHtml: 'Windows에서 "Windows의 PC 보호" 창이 뜨면 <strong>추가 정보 → 실행</strong>을 누르세요.',
       heroLegalHtml: '설치하거나 사용하면 <a href="terms/">이용약관</a>에 동의하는 것으로 봅니다.',
 
+      metricDownloadsLabel: '누적 다운로드',
+      metricDownloadsUnit: '회',
+      metricDownloadsSub: '신규 설치 기준 · 자동 업데이트 제외',
+      metricVersionLabel: '최신 공개 버전',
+      metricVersionSub: 'macOS · Windows 4종 네이티브 빌드',
+      metricTelemetryLabel: '텔레메트리 수집',
+      metricTelemetrySub: '강제 로그인·추적 없는 로컬-퍼스트',
+      metricFreeLabel: '핵심 로컬 Git',
+      metricFreeSub: '개인·상업용 모두 영구 무료',
+
       wsTitleHtml: '열린 작업들 사이에, <br>선명한 흐름.',
       wsDescHtml: '여러 저장소를 한 화면에서 정리하고, <br>변경 비교부터 루틴 자동화·릴리즈·CI까지 자연스럽게 이어가세요.',
       wsStatus: 'macOS · Windows · 공개 베타',
@@ -144,6 +154,16 @@
       heroArchHintHtml: 'Using an <a href="#branch-menu-mac" data-arch-open="mac">Intel Mac</a> or <a href="#branch-menu-windows" data-arch-open="windows">Windows ARM64</a> PC? Pick the matching installer from the <strong>▾</strong> menu.',
       heroWinNoteHtml: 'If Windows SmartScreen shows "Windows protected your PC", click <strong>More info → Run anyway</strong>.',
       heroLegalHtml: 'By installing or using Branch, you agree to the <a href="terms/en/">Terms of Use</a>.',
+
+      metricDownloadsLabel: 'Total downloads',
+      metricDownloadsUnit: '',
+      metricDownloadsSub: 'New installs · Auto-updates excluded',
+      metricVersionLabel: 'Latest release',
+      metricVersionSub: '4 native macOS & Windows builds',
+      metricTelemetryLabel: 'Telemetry collected',
+      metricTelemetrySub: 'Zero tracking · Local-first',
+      metricFreeLabel: 'Core local Git',
+      metricFreeSub: 'Free forever · Personal & commercial',
 
       wsTitleHtml: 'Clear flow across <br>every open repo.',
       wsDescHtml: 'Organize multiple repositories in one workspace and move effortlessly <br>from semantic diffs to routines, releases, and live CI/CD.',
