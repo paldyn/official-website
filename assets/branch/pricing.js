@@ -1,11 +1,23 @@
 (() => {
   /**
-   * Payment & checkout links.
-   * Replace empty strings with live Lemon Squeezy / Paddle / Toss checkout URLs
-   * when commercial checkout opens; empty values gracefully route to PALDYN Support
-   * with a prefilled inquiry/early-bird request so buttons never dead-end.
+   * Paddle Billing checkout configuration.
+   * Fill `paddleClientToken` (`test_...` for Sandbox, `live_...` for Production)
+   * and `paddlePrices` (`pri_...`) once your Paddle catalog is ready to open
+   * Paddle.js Overlay Checkout right on this page (with KRW/USD, Naver Pay,
+   * KakaoPay, Apple Pay, and global cards). Empty values gracefully fall back to
+   * external checkout URLs or a prefilled support inquiry email.
    */
   const CHECKOUT_CONFIG = {
+    paddleEnvironment: 'sandbox', // 'sandbox' | 'production'
+    paddleClientToken: '',
+    paddlePrices: {
+      proMonthly: '',
+      proEarlyBird: '',
+      proAnnual: '',
+      proRenew: '',
+      teamMonthly: '',
+      teamAnnual: '',
+    },
     proMonthlyUrl: '',
     proEarlyBirdUrl: '',
     proRenewUrl: '',
@@ -154,6 +166,9 @@
       faq5A: '국내 법인·사업자는 Branch Team 플랜에서 전자세금계산서, 견적서·발주서(PO), 법인카드 결제를 지원합니다. 해외 결제는 카드·인보이스 영수증이 자동 발급됩니다.',
       faq6Q: '환불 정책은 어떻게 되나요?',
       faq6A: '결제 후 14일 이내에 작업 환경에 맞지 않거나 문제가 있는 경우 PALDYN 고객지원(support@paldyn.com)으로 주문 번호를 알려주시면 전액 환불해 드립니다.',
+      checkoutDoneTitle: '결제가 완료되었습니다!',
+      checkoutDoneBody: '입력하신 이메일로 오프라인 라이선스 키(BRANCH-V1.…)가 곧 발송됩니다. Branch 앱 → 설정 → 라이선스에 붙여넣어 바로 활성화해 주세요.',
+      checkoutDoneClose: '닫기',
     },
     en: {
       pageTitle: 'Branch Pricing & Licensing — PALDYN',
@@ -293,6 +308,9 @@
       faq5A: 'Yes. Branch Team supports commercial invoices, purchase orders (PO), corporate cards, and Korean electronic tax invoices. Standard global purchases automatically issue itemized receipts.',
       faq6Q: 'What is your refund policy?',
       faq6A: 'If Branch does not fit your workflow, contact PALDYN Support (support@paldyn.com) with your order reference within 14 days of purchase for a full refund.',
+      checkoutDoneTitle: 'Payment completed!',
+      checkoutDoneBody: 'Your offline license key (BRANCH-V1.…) is on its way to your email. Paste it in Branch → Settings → License to activate immediately.',
+      checkoutDoneClose: 'Dismiss',
     },
   };
 
@@ -401,6 +419,117 @@
     return `mailto:${CHECKOUT_CONFIG.salesEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
+  let paddleLoaderPromise = null;
+  let paddleInitialized = false;
+
+  function showCheckoutCompleteBanner() {
+    const dict = COPY[activeLocale];
+    let banner = document.getElementById('paddle-checkout-done');
+    if (!banner) {
+      const host = document.querySelector('.pricing-tiers-section');
+      if (!host) return;
+      banner = document.createElement('div');
+      banner.id = 'paddle-checkout-done';
+      banner.className = 'pricing-checkout-done';
+      banner.setAttribute('role', 'status');
+      host.insertBefore(banner, host.firstChild);
+    }
+    banner.innerHTML = '';
+    const textWrap = document.createElement('div');
+    textWrap.className = 'pricing-checkout-done-text';
+    const strong = document.createElement('strong');
+    strong.textContent = dict.checkoutDoneTitle;
+    const p = document.createElement('p');
+    p.textContent = dict.checkoutDoneBody;
+    textWrap.append(strong, p);
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'pricing-checkout-done-close';
+    closeBtn.textContent = dict.checkoutDoneClose;
+    closeBtn.addEventListener('click', () => banner.remove());
+    banner.append(textWrap, closeBtn);
+    banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function ensurePaddleLoaded() {
+    if (!CHECKOUT_CONFIG.paddleClientToken) return Promise.resolve(null);
+    if (window.Paddle && paddleInitialized) return Promise.resolve(window.Paddle);
+    if (!paddleLoaderPromise) {
+      paddleLoaderPromise = new Promise((resolve, reject) => {
+        const initPaddle = () => {
+          if (!window.Paddle) { reject(new Error('Paddle.js unavailable')); return; }
+          if (!paddleInitialized) {
+            if (CHECKOUT_CONFIG.paddleEnvironment === 'sandbox' && window.Paddle.Environment) {
+              window.Paddle.Environment.set('sandbox');
+            }
+            window.Paddle.Initialize({
+              token: CHECKOUT_CONFIG.paddleClientToken,
+              eventCallback(event) {
+                if (event?.name === 'checkout.completed') showCheckoutCompleteBanner();
+              },
+            });
+            paddleInitialized = true;
+          }
+          resolve(window.Paddle);
+        };
+        if (window.Paddle) { initPaddle(); return; }
+        const script = document.createElement('script');
+        script.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
+        script.async = true;
+        script.onload = initPaddle;
+        script.onerror = () => reject(new Error('Failed to load Paddle.js'));
+        document.head.appendChild(script);
+      });
+    }
+    return paddleLoaderPromise;
+  }
+
+  function paddlePriceForAction(action) {
+    if (!CHECKOUT_CONFIG.paddleClientToken) return '';
+    const prices = CHECKOUT_CONFIG.paddlePrices || {};
+    const isMonthly = activeBilling === 'monthly';
+    if (action === 'pro') {
+      return isMonthly ? (prices.proMonthly || '') : (prices.proEarlyBird || prices.proAnnual || '');
+    }
+    if (action === 'team') {
+      return isMonthly ? (prices.teamMonthly || '') : (prices.teamAnnual || '');
+    }
+    if (action === 'renew') {
+      return prices.proRenew || '';
+    }
+    return '';
+  }
+
+  async function openPaddleCheckout(priceId) {
+    try {
+      const Paddle = await ensurePaddleLoaded();
+      if (!Paddle) return false;
+      Paddle.Checkout.open({
+        items: [{ priceId, quantity: 1 }],
+        customData: { locale: activeLocale },
+        settings: {
+          displayMode: 'overlay',
+          theme: 'light',
+          locale: activeLocale === 'ko' ? 'ko' : 'en',
+        },
+      });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function bindPaddleButton(button, action) {
+    if (!button || button.dataset.paddleBound === 'true') return;
+    button.dataset.paddleBound = 'true';
+    button.addEventListener('click', event => {
+      const priceId = paddlePriceForAction(action);
+      if (!priceId) return;
+      event.preventDefault();
+      void openPaddleCheckout(priceId);
+    });
+  }
+
   function updateCheckoutLinks() {
     const isEn = activeLocale === 'en';
     const isMonthly = activeBilling === 'monthly';
@@ -408,6 +537,10 @@
     const teamBtn = document.querySelector('[data-checkout="team"]');
     const renewBtn = document.querySelector('[data-checkout="renew"]');
     const invoiceBtn = document.querySelector('[data-checkout="invoice"]');
+
+    bindPaddleButton(proBtn, 'pro');
+    bindPaddleButton(teamBtn, 'team');
+    bindPaddleButton(renewBtn, 'renew');
 
     if (proBtn) {
       const configuredProUrl = isMonthly ? CHECKOUT_CONFIG.proMonthlyUrl : CHECKOUT_CONFIG.proEarlyBirdUrl;
