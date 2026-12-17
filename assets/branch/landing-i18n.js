@@ -37,9 +37,9 @@
       metricIntegrationsLabel: 'Git · CI 연동',
       metricIntegrationsUnit: '종',
       metricIntegrationsSub: 'GitHub · GitLab · Gitea · CI/CD',
-      metricVcsLabel: '지원 VCS',
+      metricVcsLabel: '추가 VCS 지원',
       metricVcsUnit: '종',
-      metricVcsSub: 'Git · SVN · VSS 한 화면 관리',
+      metricVcsSub: 'Git 외 SVN · VSS 함께 관리',
       metricVersionLabel: '최신 공개 버전',
       metricVersionSub: 'macOS · Windows 4종 네이티브 빌드',
 
@@ -161,9 +161,9 @@
       metricIntegrationsLabel: 'Git & CI integrations',
       metricIntegrationsUnit: '',
       metricIntegrationsSub: 'GitHub · GitLab · Gitea · CI/CD',
-      metricVcsLabel: 'Multi-VCS',
+      metricVcsLabel: 'Extra VCS support',
       metricVcsUnit: '',
-      metricVcsSub: 'Git, SVN & VSS in one app',
+      metricVcsSub: 'SVN & VSS alongside Git',
       metricVersionLabel: 'Latest release',
       metricVersionSub: '4 native macOS & Windows builds',
 
