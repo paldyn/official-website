@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Branch 개인정보처리방침 — PALDYN</title>
-  <meta name="description" content="Branch 데스크톱 Git 클라이언트의 개인정보처리방침입니다. 앱 내 텔레메트리 제로 원칙과 라이선스 결제·이메일 발급 시 처리되는 최소한의 정보를 투명하게 안내합니다.">
+  <meta name="description" content="Branch 데스크톱 Git 클라이언트의 개인정보처리방침입니다. 로컬 우선 원칙, 선택적 익명 사용 통계(언제든 끄기 가능), 오프라인 라이선스 검증 및 결제·고객지원 시 처리되는 최소한의 정보를 투명하게 안내합니다.">
   <meta name="theme-color" content="#f8f9fc">
   <meta name="color-scheme" content="light">
   <meta name="robots" content="index, follow">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Branch">
   <meta property="og:title" content="Branch Privacy Policy — PALDYN">
-  <meta property="og:description" content="Zero telemetry inside the Branch desktop app, and transparent handling of minimal billing and support details.">
+  <meta property="og:description" content="Local-first Git workflow, opt-out anonymous aggregate usage metrics, offline license verification, and transparent handling of minimal billing and support details.">
   <meta property="og:url" content="https://paldyn.com/branch/privacy/">
   <link rel="icon" href="../../assets/branch/favicon.png?v=20261007-full-icon" type="image/png" sizes="128x128">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -61,17 +61,17 @@
         <header class="legal-header">
           <p class="eyebrow">BRANCH PRIVACY POLICY</p>
           <h1>개인정보처리방침</h1>
-          <p class="legal-lead">PALDYN은 사용자의 소스 코드와 작업 환경을 최우선으로 보호합니다. Branch 데스크톱 앱은 텔레메트리를 수집하지 않으며, 라이선스 구매·고객지원 과정에서 꼭 필요한 최소한의 정보만 투명하게 처리합니다.</p>
+          <p class="legal-lead">PALDYN은 사용자의 소스 코드와 작업 환경을 최우선으로 보호합니다. Branch 데스크톱 앱은 소스 코드·저장소·계정 정보를 절대 수집하지 않으며, 품질 개선을 위한 최소한의 익명 사용 통계(설정에서 언제든 끄기 가능)와 라이선스 구매·고객지원에 꼭 필요한 정보만 투명하게 처리합니다.</p>
           <div class="legal-meta">
             <span>운영자: PALDYN</span>
-            <span>시행일: 2026년 12월 16일</span>
+            <span>시행일: 2026년 12월 17일</span>
             <span>문의: support@paldyn.com</span>
           </div>
         </header>
 
         <div class="legal-summary-card">
-          <strong>핵심 요약 — 텔레메트리 제로 &amp; 로컬 검증</strong>
-          <p>Branch 데스크톱 앱은 사용 통계, 오류 리포트 자동 전송, 저장소 내용·커밋 이력·파일 경로를 PALDYN 서버로 보내지 않습니다. 라이선스 키(<code>BRANCH-V1.…</code>) 역시 외부 라이선스 서버 통신 없이 기기 내부에서 Ed25519 공개키로 직접 검증됩니다.</p>
+          <strong>핵심 요약 — 로컬 우선 처리 · 익명 최소 통계(옵트아웃) · 오프라인 검증</strong>
+          <p>Branch 데스크톱 앱은 소스 코드·파일 경로·저장소 이름·커밋 내용·이메일·IP 주소를 PALDYN 서버로 보내지 않습니다. 앱 품질 개선을 위한 익명·집계용 사용 통계(무작위 설치 ID, 버전, OS·아키텍처, 언어·테마·플랜, 허용 목록의 기능 사용 횟수·오류 분류 코드)는 <code>설정 → 데이터 공유</code>에서 언제든 끌 수 있으며, 라이선스 키(<code>BRANCH-V1.…</code>) 검증은 외부 라이선스 서버 통신 없이 기기 내부에서 Ed25519 공개키로 처리됩니다.</p>
         </div>
 
         <div class="legal-body">
@@ -79,6 +79,7 @@
             <h2>1. Branch 데스크톱 앱에서의 데이터 처리</h2>
             <ul>
               <li><strong>로컬 우선 처리:</strong> 모든 Git 작업, 저장소 설정, 워크스페이스 목록 및 라이선스 검증은 사용자 기기 내부에서만 실행됩니다.</li>
+              <li><strong>익명 사용 통계(옵트아웃):</strong> <code>설정 → 데이터 공유</code>에서 끄지 않는 한(기본값 켜짐), 기기에서 무작위로 생성한 익명 설치 ID(하드웨어 식별 정보 없음), 앱 버전, OS·아키텍처, IP 미저장 2자리 국가 코드(Cloudflare 엣지 기준), UI·UX 설정 및 연동 도구 종류(경로·주소·계정명 제외), 플랜·시트·저장소 수 구간, 일일 활성 시간·사용 시간대, 허용 목록 기능 사용 횟수·성능 구간·업데이트/플랜 전환 집계 및 익명 오류 분류 코드만 Cloudflare Workers 집계 엔드포인트로 전송됩니다. 소스 코드·파일 경로·저장소 이름·커밋 내용·스택 트레이스·IP 주소는 수집·저장하지 않으며, 설정에서 끄면 대기 집계가 즉시 삭제되고 모든 전송이 중단됩니다.</li>
               <li><strong>외부 Git 서비스·CI 연동:</strong> 사용자가 직접 GitHub, GitLab, Gitea, Drone CI 등의 개인 액세스 토큰을 등록한 경우, 토큰은 운영체제 보안 저장소(macOS 키체인 또는 Windows 자격 증명 관리자)에 저장되며 해당 서비스 API 호출에만 사용됩니다.</li>
               <li><strong>업데이트 확인:</strong> 사용자가 자동 업데이트 확인을 켜 둔 경우, 앱은 공식 릴리즈 매니페스트(GitHub Releases)에서 최신 버전 정보만 조회하며 개인 식별 정보를 전송하지 않습니다.</li>
             </ul>
@@ -118,8 +119,8 @@
                   </tr>
                   <tr>
                     <td><strong>Cloudflare</strong></td>
-                    <td>결제 웹훅 검증, 라이선스 키 서명 및 중복 발송 방지 원장(Workers / KV)</td>
-                    <td>주문 번호, 이름, 이메일, 플랜 정보</td>
+                    <td>결제 웹훅 검증·라이선스 키 서명(Workers / KV), 신규 설치 다운로드 집계 및 익명 사용 통계 집계(Workers / D1)</td>
+                    <td>결제 시 주문 번호·이름·이메일·플랜 정보 / 사용 통계 시 익명 설치 UUID·버전·OS·집계 카운트(IP 미저장)</td>
                   </tr>
                   <tr>
                     <td><strong>Resend</strong></td>
@@ -164,17 +165,17 @@
         <header class="legal-header">
           <p class="eyebrow">BRANCH PRIVACY POLICY</p>
           <h1>Privacy Policy</h1>
-          <p class="legal-lead">PALDYN respects your source code and development environment. The Branch desktop app collects zero telemetry, and we process only the minimum information required to issue licenses and respond to support requests.</p>
+          <p class="legal-lead">PALDYN respects your source code and development environment. The Branch desktop app never collects source code, repository names, paths, commits, or IP addresses — processing only lightweight, opt-out anonymous usage metrics and the minimum information required for purchases and support.</p>
           <div class="legal-meta">
             <span>Operator: PALDYN</span>
-            <span>Effective: December 16, 2026</span>
+            <span>Effective: December 17, 2026</span>
             <span>Contact: support@paldyn.com</span>
           </div>
         </header>
 
         <div class="legal-summary-card">
-          <strong>At a glance — Zero Telemetry &amp; On-Device Verification</strong>
-          <p>Branch does not send analytics, crash telemetry, repository contents, file paths, or commit history to PALDYN. License keys (<code>BRANCH-V1.…</code>) are cryptographically verified locally on your device using Ed25519 with no background check-ins.</p>
+          <strong>At a glance — Local-First, Opt-Out Anonymous Metrics &amp; On-Device Verification</strong>
+          <p>Branch never sends source code, file paths, repository names, commit history, credentials, or IP addresses to PALDYN. Optional anonymous aggregate usage metrics (random install UUID, version, OS/arch, language/theme/plan, allowlisted feature counts, and coarse error categories) can be turned off anytime in <code>Settings → Data sharing</code>, and license keys (<code>BRANCH-V1.…</code>) are cryptographically verified locally on your device using Ed25519.</p>
         </div>
 
         <div class="legal-body">
@@ -182,6 +183,7 @@
             <h2>1. Data Handling in the Branch Desktop App</h2>
             <ul>
               <li><strong>Local-first execution:</strong> All Git operations, workspace lists, preferences, and license verification run exclusively on your computer.</li>
+              <li><strong>Opt-out anonymous usage statistics:</strong> Unless disabled in <code>Settings → Data sharing</code> (on by default), Branch sends only a locally generated random anonymous install UUID (no hardware fingerprint), app version, OS/architecture, UI language/theme/style, plan tier, allowlisted feature counts, and coarse error category codes to PALDYN's Cloudflare Workers aggregation endpoint. Source code, file paths, repository names, commit content, stack traces, and IP addresses are never collected or stored, and disabling the setting immediately clears queued counts and stops all requests.</li>
               <li><strong>Optional Git hosting &amp; CI integrations:</strong> If you connect GitHub, GitLab, Gitea, or Drone CI accounts, personal access tokens are stored in your OS credential store (macOS Keychain or Windows Credential Manager) and transmitted only directly to the hosting/CI provider you configured.</li>
               <li><strong>Update checks:</strong> When update checking is enabled, Branch fetches the public release manifest from GitHub Releases without sending personally identifiable information.</li>
             </ul>
@@ -221,8 +223,8 @@
                   </tr>
                   <tr>
                     <td><strong>Cloudflare</strong></td>
-                    <td>Webhook verification, Ed25519 license signing, and idempotency ledger (Workers / KV)</td>
-                    <td>Order ID, holder name, email, plan metadata</td>
+                    <td>Webhook verification &amp; Ed25519 license signing (Workers / KV), plus download &amp; anonymous usage aggregation (Workers / D1)</td>
+                    <td>Purchases: order ID, name, email, plan / Telemetry: random install UUID, version, OS &amp; aggregate counts (no IPs stored)</td>
                   </tr>
                   <tr>
                     <td><strong>Resend</strong></td>
