@@ -34,12 +34,12 @@
   <link rel="icon" href="../assets/branch/favicon.png?v=20261007-full-icon" type="image/png" sizes="128x128">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/complete/WantedSansVariable.min.css">
-  <link rel="stylesheet" href="../assets/branch/landing.css?v=20261217-sticky1">
+  <link rel="stylesheet" href="../assets/branch/landing.css?v=20261217-metrics6">
   <script defer src="../assets/download-menu.js?v=20261117-four-platforms"></script>
   <script defer src="../assets/branch/lang-menu.js?v=20261216-globe1"></script>
-  <script defer src="../assets/branch/download-counter.js?v=20261216-metrics1"></script>
+  <script defer src="../assets/branch/download-counter.js?v=20261217-metrics6"></script>
   <script defer src="../assets/branch/nav-download.js?v=20261216-dl1"></script>
-  <script defer src="../assets/branch/landing-i18n.js?v=20261217-metrics5"></script>
+  <script defer src="../assets/branch/landing-i18n.js?v=20261217-metrics6"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skipLink">본문으로 바로가기</a>
@@ -85,24 +85,14 @@
         </div>
         <div class="metrics-band" data-metrics-band>
           <div class="metrics-card">
-            <div class="metric-item metric-item--featured" data-download-counter aria-live="polite">
+            <div class="metric-item metric-item--featured">
               <div class="metric-head">
-                <span class="metric-live-dot" aria-hidden="true"></span>
-                <span class="metric-label" data-i18n="metricDownloadsLabel">누적 다운로드</span>
+                <span class="metric-label" data-i18n="metricFreeLabel">핵심 로컬 Git</span>
               </div>
               <div class="metric-value-row">
-                <span class="metric-value metric-value--accent" data-download-counter-value>0</span><span class="metric-unit" data-download-counter-unit data-i18n="metricDownloadsUnit">회</span>
+                <span class="metric-value metric-value--accent" data-count-up="100">0</span><span class="metric-unit metric-unit--accent">%</span>
               </div>
-              <p class="metric-sub" data-download-counter-sub data-i18n="metricDownloadsSub">공식 데스크톱 설치 파일</p>
-            </div>
-            <div class="metric-item">
-              <div class="metric-head">
-                <span class="metric-label" data-i18n="metricVersionLabel">최신 공개 버전</span>
-              </div>
-              <div class="metric-value-row">
-                <a class="metric-value metric-value--link" href="releases/" data-download-counter-ver><span data-download-counter-ver-text>v0.20.0</span><span class="metric-link-arrow" aria-hidden="true">↗</span></a>
-              </div>
-              <p class="metric-sub" data-i18n="metricVersionSub">macOS · Windows 4종 네이티브 빌드</p>
+              <p class="metric-sub" data-i18n="metricFreeSub">개인·상업용 모두 영구 무료</p>
             </div>
             <div class="metric-item">
               <div class="metric-head">
@@ -115,12 +105,21 @@
             </div>
             <div class="metric-item">
               <div class="metric-head">
-                <span class="metric-label" data-i18n="metricFreeLabel">핵심 로컬 Git</span>
+                <span class="metric-label" data-i18n="metricRoutinesLabel">원클릭 루틴</span>
               </div>
               <div class="metric-value-row">
-                <span class="metric-value" data-count-up="100">0</span><span class="metric-unit">%</span>
+                <span class="metric-value" data-count-up="20">0</span><span class="metric-unit" data-i18n="metricRoutinesUnit">종</span>
               </div>
-              <p class="metric-sub" data-i18n="metricFreeSub">개인·상업용 모두 영구 무료</p>
+              <p class="metric-sub" data-i18n="metricRoutinesSub">브랜치·PR·CI 자동화 템플릿</p>
+            </div>
+            <div class="metric-item">
+              <div class="metric-head">
+                <span class="metric-label" data-i18n="metricVersionLabel">최신 공개 버전</span>
+              </div>
+              <div class="metric-value-row">
+                <a class="metric-value metric-value--link" href="releases/" data-download-counter-ver><span data-download-counter-ver-text>v0.20.0</span><span class="metric-link-arrow" aria-hidden="true">↗</span></a>
+              </div>
+              <p class="metric-sub" data-i18n="metricVersionSub">macOS · Windows 4종 네이티브 빌드</p>
             </div>
           </div>
         </div>

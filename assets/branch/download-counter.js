@@ -12,17 +12,7 @@
     return source ? `${base}?src=${encodeURIComponent(source)}` : base;
   }
 
-  function localPreviewOverride() {
-    const host = window.location.hostname;
-    if (host !== 'localhost' && host !== '127.0.0.1') return null;
-    const raw = new URLSearchParams(window.location.search).get('preview-downloads');
-    if (raw === null) return null;
-    const parsed = Number.parseInt(raw, 10);
-    return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
-  }
-
   async function fetchStats() {
-    const previewTotal = localPreviewOverride();
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 4500);
     try {
@@ -32,19 +22,14 @@
         cache: 'no-store',
         signal: controller.signal,
       });
-      if (!res.ok) {
-        return previewTotal !== null ? { total: previewTotal, latestVersion: 'v0.20.0' } : null;
-      }
+      if (!res.ok) return null;
       const data = await res.json();
       if (!data || typeof data.total !== 'number' || !Number.isFinite(data.total) || data.total < 0) {
-        return previewTotal !== null ? { total: previewTotal, latestVersion: 'v0.20.0' } : null;
-      }
-      if (previewTotal !== null) {
-        return { ...data, total: previewTotal };
+        return null;
       }
       return data;
     } catch {
-      return previewTotal !== null ? { total: previewTotal, latestVersion: 'v0.20.0' } : null;
+      return null;
     } finally {
       window.clearTimeout(timer);
     }
@@ -74,14 +59,12 @@
     if (abs <= 0) return 0;
     if (abs <= 15) return 700;
     if (abs <= 120) return 1100;
-    if (abs <= 1500) return 1350;
-    return 1550;
+    return 1350;
   }
 
   function pulseElement(el) {
     if (!el || prefersReducedMotion()) return;
     el.classList.remove('is-bumped');
-    // Force reflow so repeat increments replay cleanly.
     void el.offsetWidth;
     el.classList.add('is-bumped');
   }
@@ -131,78 +114,26 @@
     activeRafs.set(el, window.requestAnimationFrame(tick));
   }
 
-  let latestStats = null;
-  let displayedTotal = 0;
-  let hasAnimatedDownloads = false;
-  let hasAnimatedStatic = false;
-  let isBandVisible = false;
+  let hasAnimated = false;
 
-  function updatePlatformTooltip(container) {
-    if (!container || !latestStats?.byPlatform) return;
-    const bp = latestStats.byPlatform;
-    const mac = (Number(bp['mac-arm64']) || 0) + (Number(bp['mac-x64']) || 0);
-    const win = (Number(bp['windows-x64']) || 0) + (Number(bp['windows-arm64']) || 0);
-    if (mac + win > 0) {
-      container.title = `macOS ${formatCount(mac)} · Windows ${formatCount(win)}`;
-    }
-  }
-
-  function renderVersion() {
-    const version = typeof latestStats?.latestVersion === 'string' ? latestStats.latestVersion.trim() : '';
-    if (!version) return;
-    const verTextEl = document.querySelector('[data-download-counter-ver-text]');
-    if (verTextEl) {
-      verTextEl.textContent = version.startsWith('v') ? version : `v${version}`;
-    }
-  }
-
-  function renderDownloads(animate) {
-    const container = document.querySelector('[data-download-counter]');
-    const valueEl = container?.querySelector('[data-download-counter-value]');
-    if (!container || !valueEl || !latestStats) return;
-
-    const target = Math.max(0, Math.floor(latestStats.total));
-    renderVersion();
-    updatePlatformTooltip(container);
-
-    if (!animate) {
-      valueEl.textContent = formatCount(target);
-      displayedTotal = target;
-      return;
-    }
-
-    if (!hasAnimatedDownloads) {
-      hasAnimatedDownloads = true;
-      displayedTotal = target;
-      animateValue(valueEl, 0, target, { pulseOnFinish: true });
-      return;
-    }
-
-    if (target !== displayedTotal) {
-      const from = displayedTotal;
-      displayedTotal = target;
-      animateValue(valueEl, from, target, { pulseOnFinish: true });
-    }
-  }
-
-  function triggerStaticCountUps(band) {
-    if (hasAnimatedStatic || !band) return;
-    hasAnimatedStatic = true;
+  function triggerCountUps(band) {
+    if (hasAnimated || !band) return;
+    hasAnimated = true;
     const nodes = [...band.querySelectorAll('[data-count-up]')];
     nodes.forEach((node, idx) => {
       const target = Number.parseInt(node.getAttribute('data-count-up') || '0', 10);
       if (!Number.isFinite(target)) return;
-      animateValue(node, 0, target, { delay: 100 + idx * 110, pulseOnFinish: target > 0 });
+      animateValue(node, 0, target, { delay: idx * 120, pulseOnFinish: target > 0 });
     });
   }
 
-  async function refreshCounter() {
+  async function hydrateLatestVersion() {
+    const verTextEl = document.querySelector('[data-download-counter-ver-text]');
+    if (!verTextEl) return;
     const data = await fetchStats();
-    if (!data) return;
-    latestStats = data;
-    renderVersion();
-    if (isBandVisible) {
-      renderDownloads(true);
+    const version = typeof data?.latestVersion === 'string' ? data.latestVersion.trim() : '';
+    if (version) {
+      verTextEl.textContent = version.startsWith('v') ? version : `v${version}`;
     }
   }
 
@@ -210,50 +141,26 @@
     const band = document.querySelector('[data-metrics-band]');
     if (!band) return;
 
-    const onReveal = () => {
-      if (isBandVisible) return;
-      isBandVisible = true;
-      triggerStaticCountUps(band);
-      if (latestStats) {
-        renderDownloads(true);
-      }
-    };
-
     if (typeof IntersectionObserver === 'function') {
       const observer = new IntersectionObserver(entries => {
         if (entries.some(entry => entry.isIntersecting)) {
           observer.disconnect();
-          onReveal();
+          triggerCountUps(band);
         }
       }, { threshold: 0.15 });
       observer.observe(band);
     } else {
-      onReveal();
+      triggerCountUps(band);
     }
 
-    void refreshCounter();
+    void hydrateLatestVersion();
 
     window.addEventListener('branch:langchange', () => {
-      if (latestStats && hasAnimatedDownloads) {
-        renderDownloads(false);
-      }
-      if (hasAnimatedStatic) {
-        band.querySelectorAll('[data-count-up]').forEach(node => {
-          const target = Number.parseInt(node.getAttribute('data-count-up') || '0', 10);
-          if (Number.isFinite(target)) node.textContent = formatCount(target);
-        });
-      }
-    });
-
-    // When a visitor clicks any download button on this page, re-fetch live count and animate increment.
-    let pendingRefresh = 0;
-    document.addEventListener('click', event => {
-      const link = event.target?.closest?.(`a[href^="${COUNTER_ORIGIN}/branch/latest/"]`);
-      if (!link) return;
-      window.clearTimeout(pendingRefresh);
-      pendingRefresh = window.setTimeout(() => {
-        void refreshCounter();
-      }, 1800);
+      if (!hasAnimated) return;
+      band.querySelectorAll('[data-count-up]').forEach(node => {
+        const target = Number.parseInt(node.getAttribute('data-count-up') || '0', 10);
+        if (Number.isFinite(target)) node.textContent = formatCount(target);
+      });
     });
   });
 })();
