@@ -34,7 +34,7 @@
 
       metricDownloadsLabel: '누적 다운로드',
       metricDownloadsUnit: '회',
-      metricDownloadsSub: '공식 설치 파일 · 실시간 반영',
+      metricDownloadsSub: '공식 데스크톱 설치 파일',
       metricVersionLabel: '최신 공개 버전',
       metricVersionSub: 'macOS · Windows 4종 네이티브 빌드',
       metricIntegrationsLabel: 'Git · CI 연동',
@@ -158,7 +158,7 @@
 
       metricDownloadsLabel: 'Total downloads',
       metricDownloadsUnit: '',
-      metricDownloadsSub: 'Official installers · Updated live',
+      metricDownloadsSub: 'Official desktop installers',
       metricVersionLabel: 'Latest release',
       metricVersionSub: '4 native macOS & Windows builds',
       metricIntegrationsLabel: 'Git & CI integrations',
