@@ -84,7 +84,7 @@
       det3Title: '나에게 맞는 화면과 UI 스타일',
       det3Body: '한국어·영어, 라이트·다크·시스템 테마와 포인트 색상은 물론 기본·아일랜드·클래식(macOS·Windows) UI 스타일과 내장 오픈소스 글꼴을 고를 수 있어요.',
       det4Title: '앱 안에서 바로 연결되는 고객지원',
-      det4Body: '궁금한 점이나 버그가 생기면 우측 하단 고객지원 버튼에서 로그인 없이 화면 캡처와 파일 첨부로 바로 1:1 문의를 보내세요. PALDYN 계정을 연결하면 진행 상태와 답변까지 앱 안에서 확인할 수 있습니다.',
+      det4Body: '궁금한 점이나 버그가 생기면 우측 하단 고객지원 버튼에서 로그인 없이 화면 캡처와 파일 첨부로 바로 1:1 문의를 보내세요. PALDYN 계정을 연결하면 별도의 독립 창에서 실시간 채팅형 내 문의함, 진행 상태 확인, 새 답변 도착 팝오버 알림까지 한 번에 이용할 수 있습니다.',
 
       startLabel: '처음 시작하는 Branch',
       startTitleHtml: '내 프로젝트로,<br>가볍게 시작하세요.',
@@ -208,7 +208,7 @@
       det3Title: 'Tailored themes & UI styles',
       det3Body: 'Switch freely between Korean and English, light/dark/system themes, accent colors, bundled open-source fonts, and Default, Islands, or Classic UI styles on macOS and Windows.',
       det4Title: 'Built-in 1:1 Support right inside the app',
-      det4Body: 'Hit a question or bug? Send a private support ticket directly from the bottom-right Support button with screenshots and attachments — no login required. Connect your PALDYN account to track ticket replies inside Branch.',
+      det4Body: 'Hit a question or bug? Send a private support ticket directly from the bottom-right Support button with screenshots and attachments — no login required. Connect your PALDYN account to track ticket status and real-time chat replies in a detached independent Support window with live reply alerts.',
 
       startLabel: 'GETTING STARTED',
       startTitleHtml: 'Start lightly with <br>your own projects.',
