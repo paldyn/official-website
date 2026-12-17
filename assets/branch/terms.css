@@ -10,7 +10,7 @@
 .terms-meta dt{color:var(--muted)}
 .terms-meta dd{margin:0;font-weight:500}
 /* 개정 안내(현재 약관)와 시행본 안내(보관한 이전 약관). 머리말 바로 아래, 목차 위에 둔다. */
-.terms-notice{margin-top:32px;padding:24px 26px;background:var(--violet-soft);border:1px solid var(--violet-line);border-radius:14px;scroll-margin-top:16px}
+.terms-notice{margin-top:32px;padding:24px 26px;background:var(--violet-soft);border:1px solid var(--violet-line);border-radius:14px;scroll-margin-top:calc(var(--nav-h,81px) + 16px)}
 .terms-notice h2{font-size:17px;line-height:1.5;font-weight:650;letter-spacing:-.4px}
 .terms-notice h3{margin-top:18px;font-size:14px;line-height:1.5;font-weight:650;letter-spacing:-.3px}
 .terms-notice p,.terms-notice li{font-size:14px;line-height:1.8;color:#3e4352}
@@ -26,7 +26,7 @@
 .terms-toc li{break-inside:avoid;padding-block:3px}
 .terms-toc a{color:var(--muted);border-bottom:0}
 .terms-toc a:hover{color:var(--violet)}
-.terms-body section{padding-top:44px;scroll-margin-top:16px}
+.terms-body section{padding-top:44px;scroll-margin-top:calc(var(--nav-h,81px) + 16px)}
 .terms-body h2{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:20px;line-height:1.5;font-weight:600;letter-spacing:-.5px}
 .terms-body p,.terms-body li{font-size:15px;line-height:1.85;color:#3e4352}
 .terms-body p{margin:0 0 12px}

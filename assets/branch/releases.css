@@ -14,8 +14,8 @@
 .releases-layout{display:grid;grid-template-columns:252px minmax(0,1fr) 224px;gap:24px;align-items:start;margin-top:28px}
 
 /* 좌측 고정 높이 버전 사이드바(내부 스크롤) */
-.releases-sidebar{position:sticky;top:24px;min-width:0}
-.releases-sidebar-panel{display:flex;flex-direction:column;height:calc(100vh - 348px);height:calc(100dvh - 348px);min-height:0;max-height:calc(100dvh - 48px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 28px -24px rgba(27,29,39,.16);overflow:hidden}
+.releases-sidebar{position:sticky;top:calc(var(--nav-h,81px) + 20px);min-width:0}
+.releases-sidebar-panel{display:flex;flex-direction:column;height:calc(100vh - 348px);height:calc(100dvh - 348px);min-height:0;max-height:calc(100dvh - var(--nav-h,81px) - 40px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 28px -24px rgba(27,29,39,.16);overflow:hidden}
 .releases-sidebar-top{flex:none;display:flex;flex-direction:column;gap:8px;padding:12px 12px 10px;border-bottom:1px solid #eef0f6;background:#fff}
 
 .releases-search{display:flex;align-items:center;gap:8px;height:38px;padding:0 11px;background:var(--paper);border:1px solid var(--line);border-radius:9px;color:var(--muted);transition:border-color .16s,box-shadow .16s,background-color .16s}
@@ -55,7 +55,7 @@
 .release-notice[hidden]{display:none}
 .release-notice strong{color:var(--ink)}
 
-.release-reader{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px 32px 26px;box-shadow:0 16px 34px -30px rgba(27,29,39,.18);scroll-margin-top:24px}
+.release-reader{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px 32px 26px;box-shadow:0 16px 34px -30px rgba(27,29,39,.18);scroll-margin-top:calc(var(--nav-h,81px) + 20px)}
 
 .release-reader-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid #eef0f6}
 .release-head-left{min-width:0}
@@ -82,7 +82,7 @@
 .release-summary p+p{margin-top:10px}
 
 /* 우측 고정 섹션 목차(데스크톱에서 스크롤 따라옴) */
-.release-toc-rail{position:sticky;top:24px;min-width:0}
+.release-toc-rail{position:sticky;top:calc(var(--nav-h,81px) + 20px);min-width:0}
 .release-toc-rail[hidden]{display:none}
 .release-toc-box{max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;padding:14px 12px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 28px -24px rgba(27,29,39,.14);scrollbar-width:thin;scrollbar-color:#cdd2df transparent}
 .release-toc-box::-webkit-scrollbar{width:5px}
@@ -105,7 +105,7 @@
 
 /* 마크다운 본문 */
 .release-body{margin-top:8px}
-.release-section{padding-top:24px;scroll-margin-top:28px}
+.release-section{padding-top:24px;scroll-margin-top:calc(var(--nav-h,81px) + 20px)}
 .release-section h3{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid #eef0f6;font-size:16.5px;line-height:1.45;font-weight:650;letter-spacing:-.4px;color:var(--ink)}
 .release-sec-dot{width:7px;height:7px;border-radius:50%;flex:none;background:var(--violet)}
 .release-sec-dot.is-fix{background:#c97a16}

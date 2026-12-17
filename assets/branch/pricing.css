@@ -293,7 +293,7 @@
   background: #fff;
   box-shadow: 0 8px 24px -20px rgba(27, 29, 39, 0.25);
   transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-  scroll-margin-top: 32px;
+  scroll-margin-top: calc(var(--nav-h, 81px) + 24px);
 }
 
 .tier-card.is-recommended {
@@ -743,7 +743,7 @@
 /* Trust & Renewal (#renew) Strip */
 .renew-section {
   padding: 0 0 72px;
-  scroll-margin-top: 32px;
+  scroll-margin-top: calc(var(--nav-h, 81px) + 24px);
 }
 
 .trust-grid {
