@@ -91,7 +91,7 @@
       flow3Title: '안전하게 구분되는 연결 환경',
       flow3Body: '로컬·개발·운영 환경 표시와 읽기 전용·보호 모드, SSH 터널과 SSL/TLS 연결을 지원합니다. 로컬 실행 중인 Docker DB 컨테이너를 자동 감지해 원클릭으로 연결 설정을 채울 수 있고, Oracle 11g 이상을 포함한 주요 드라이버가 내장되어 별도 설치 없이 바로 연결돼요.',
       flow4Title: '내게 맞는 화면과 앱 내 고객지원',
-      flow4Body: '한국어·영어, 라이트·다크 테마는 물론 기본·아일랜드·클래식(macOS·Windows) UI 스타일을 고를 수 있어요. 궁금한 점이나 버그는 앱 안의 고객지원 팝업에서 화면 캡처와 함께 바로 보낼 수 있습니다.',
+      flow4Body: '한국어·영어, 라이트·다크 테마와 기본·아일랜드·클래식(macOS·Windows) UI 스타일을 고를 수 있고, 객체 팝업·ERD·고객지원 창을 앱 밖으로 자유롭게 꺼내 멀티 모니터로 작업할 수 있어요. 실시간 채팅형 내 문의함과 앱·OS 답변 알림으로 문의부터 답변 확인까지 한 흐름으로 이어집니다.',
 
       relTitleHtml: '다음 쿼리를 위한 공간.<br>지금 내려받을 수 있어요.',
       relDescHtml: 'macOS와 Windows용 데스크톱 앱을 개인과 업무 모두 무료로 쓸 수 있어요. <br>Linux용은 다음 버전부터 제공합니다.',
@@ -118,7 +118,7 @@
       faq3Q: '드라이버나 별도 런타임을 따로 설치해야 하나요?',
       faq3A: '아니요. Oracle 11g 이상용 내장 JDBC 런타임을 포함해 지원하는 모든 데이터베이스 드라이버가 앱 안에 들어 있어, 설치 직후 바로 연결할 수 있어요.',
       faq4Q: '문의나 버그 신고는 어떻게 하나요?',
-      faq4AHtml: '앱 우측 하단의 고객지원 버튼에서 로그인 없이 이메일과 화면 캡처·파일 첨부로 바로 문의를 보낼 수 있고, PALDYN 고객지원 계정을 연결하면 앱 안에서 진행 상태와 담당자 답변까지 확인할 수 있어요. 모든 1:1 문의와 첨부파일은 비공개로 보호되며, 공지사항·도움말·기능 제안은 <a href="https://support.paldyn.com/products/querybase" target="_blank" rel="noopener noreferrer">PALDYN 고객지원 포털</a>에서 로그인 없이도 열람할 수 있습니다.',
+      faq4AHtml: '앱 우측 하단의 고객지원 독립 창에서 로그인 없이 이메일과 화면 캡처·파일 첨부로 바로 문의를 보낼 수 있고, PALDYN 고객지원 계정을 연결하면 채팅형 내 문의함에서 4단계 진행 상태와 실시간 답변 알림(앱 내·OS 알림)까지 바로 확인할 수 있어요. 모든 1:1 문의와 첨부파일은 비공개로 보호되며, 공지사항·도움말·기능 제안은 <a href="https://support.paldyn.com/products/querybase" target="_blank" rel="noopener noreferrer">PALDYN 고객지원 포털</a>에서 로그인 없이도 열람할 수 있습니다.',
       faq5Q: '지금 다운로드할 수 있나요?',
       faq5AHtml: '네, 위의 다운로드 버튼으로 최신 버전을 받을 수 있어요. Mac은 DMG를 열어 QueryBase를 응용 프로그램 폴더로 옮기고, Windows는 설치 파일을 실행하세요. Windows 설치 파일에는 코드 서명이 없어서 처음 실행할 때 SmartScreen 경고가 나오면 추가 정보, 실행 순서로 누르면 됩니다. Intel Mac과 Windows ARM64용 파일은 다운로드 버튼 오른쪽 <strong>▾</strong> 또는 <a href="releases/">릴리스 페이지</a>에서 받을 수 있어요.',
 
@@ -210,7 +210,7 @@
       flow3Title: 'Clearly separated connection environments',
       flow3Body: 'Tag connections as Local, Dev, or Prod with read-only and safety guards, SSH tunnels, and SSL/TLS. Auto-detect local Docker DB containers to prefill connection forms in one click — all major drivers including Oracle 11g+ are bundled out of the box.',
       flow4Title: 'Custom UI styles & built-in Support',
-      flow4Body: 'Switch between Korean and English, light and dark themes, and Default, Islands, or Classic (macOS/Windows) UI styles. Send questions or bug reports with screenshots directly from the in-app Support drawer.',
+      flow4Body: 'Switch between Korean and English, light and dark themes, and Default, Islands, or Classic (macOS/Windows) UI styles, and pop out object editors, ERDs, and Support as independent OS windows. Track inquiries in a real-time chat inbox with instant in-app and OS desktop reply alerts.',
 
       relTitleHtml: 'A calmer home for SQL.<br>Ready to download today.',
       relDescHtml: 'Free desktop builds for macOS and Windows for both personal and work use. <br>Linux support is planned for a future release.',
@@ -237,7 +237,7 @@
       faq3Q: 'Do I need to install database drivers or Java separately?',
       faq3A: 'No. All supported database drivers — including the bundled JDBC runtime for Oracle 11g+ — are included inside QueryBase, so you can connect immediately after installing.',
       faq4Q: 'How do I ask a question or report a bug?',
-      faq4AHtml: 'Click the Support button in the bottom-right corner of QueryBase to send a private inquiry with screenshots and attachments (no login required), or connect your PALDYN account to track replies inside the app. Notices, docs, and feature requests are also available at the <a href="https://support.paldyn.com/products/querybase" target="_blank" rel="noopener noreferrer">PALDYN Support Portal</a>.',
+      faq4AHtml: 'Open the standalone Support window from the bottom-right button to send a private inquiry with screenshots and attachments (no login required), or connect your PALDYN account to track 4-stage status and receive real-time in-app and OS desktop reply alerts in a chat inbox. Notices, docs, and feature requests are also available at the <a href="https://support.paldyn.com/products/querybase" target="_blank" rel="noopener noreferrer">PALDYN Support Portal</a>.',
       faq5Q: 'Can I download QueryBase right now?',
       faq5AHtml: 'Yes, grab the latest build from the download buttons above. On Mac, open the DMG and move QueryBase to Applications; on Windows, run the installer (if SmartScreen appears because the Windows installer is unsigned, click More info → Run anyway). Intel Mac and Windows ARM64 installers are available in the <strong>▾</strong> menu or on the <a href="releases/">Releases page</a>.',
 
