@@ -5,23 +5,26 @@
   const trigger = container?.querySelector('[data-nav-download-trigger]');
   if (!container || !trigger) return;
 
-  const isEn = /^en\b/i.test(document.documentElement.lang || '');
+  let isEn = /^en\b/i.test(document.documentElement.lang || '');
   const termsHref = container.dataset.termsHref || '';
   const releasesHref = container.dataset.releasesHref || '';
   const isReleasesPage = container.dataset.currentPage === 'releases';
   const LATEST_PAGE = 'https://github.com/paldyn/QueryBase-releases/releases/latest';
   const DOWNLOAD_PREFIX = 'https://github.com/paldyn/QueryBase-releases/releases/download/';
   const LATEST_API = 'https://api.github.com/repos/paldyn/QueryBase-releases/releases/latest';
+  const COUNTER_ORIGIN = 'https://querybase-download-counter.dev21mo-508.workers.dev';
+  const counterDownloadUrl = key => `${COUNTER_ORIGIN}/querybase/latest/${encodeURIComponent(key)}?src=nav`;
 
   const ITEMS = [
     {
       group: 'mac',
       key: 'mac-arm64',
       arch: 'arm64',
-      title: 'Apple Silicon',
-      sub: isEn ? 'macOS 13+ · Apple M-series' : 'macOS 13+ · M 시리즈',
+      titleKo: 'Apple Silicon',
+      titleEn: 'Apple Silicon',
+      subKo: 'macOS 13+ · M 시리즈',
+      subEn: 'macOS 13+ · Apple M-series',
       ext: '.dmg',
-      fallback: 'https://github.com/paldyn/QueryBase-releases/releases/latest/download/QueryBase-mac-arm64.dmg',
       pick: /^QueryBase-.+-mac-arm64\.dmg$/,
       exact: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-mac-arm64\.dmg$/,
     },
@@ -29,10 +32,11 @@
       group: 'mac',
       key: 'mac-x64',
       arch: 'x64',
-      title: isEn ? 'Intel Processor' : 'Intel 프로세서',
-      sub: 'macOS 13+ · x86_64 Mac',
+      titleKo: 'Intel 프로세서',
+      titleEn: 'Intel Processor',
+      subKo: 'macOS 13+ · x86_64 Mac',
+      subEn: 'macOS 13+ · x86_64 Mac',
       ext: '.dmg',
-      fallback: 'https://github.com/paldyn/QueryBase-releases/releases/latest/download/QueryBase-mac-x64.dmg',
       pick: /^QueryBase-.+-mac-x64\.dmg$/,
       exact: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-mac-x64\.dmg$/,
     },
@@ -40,10 +44,11 @@
       group: 'windows',
       key: 'windows-x64',
       arch: 'x64',
-      title: isEn ? '64-bit (x64)' : '64비트 (x64)',
-      sub: 'Windows 10·11 · Intel / AMD',
+      titleKo: '64비트 (x64)',
+      titleEn: '64-bit (x64)',
+      subKo: 'Windows 10·11 · Intel / AMD',
+      subEn: 'Windows 10·11 · Intel / AMD',
       ext: '.exe',
-      fallback: 'https://github.com/paldyn/QueryBase-releases/releases/latest/download/QueryBase-win-x64.exe',
       pick: /^QueryBase-.+-win-x64\.exe$/,
       exact: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-win-x64\.exe$/,
     },
@@ -51,10 +56,11 @@
       group: 'windows',
       key: 'windows-arm64',
       arch: 'arm64',
-      title: isEn ? 'ARM64 (64-bit)' : 'ARM64 (64비트)',
-      sub: 'Windows 10·11 · ARM PC',
+      titleKo: 'ARM64 (64비트)',
+      titleEn: 'ARM64 (64-bit)',
+      subKo: 'Windows 10·11 · ARM PC',
+      subEn: 'Windows 10·11 · ARM PC',
       ext: '.exe',
-      fallback: 'https://github.com/paldyn/QueryBase-releases/releases/latest/download/QueryBase-win-arm64.exe',
       pick: /^QueryBase-.+-win-arm64\.exe$/,
       exact: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-win-arm64\.exe$/,
     },
@@ -174,14 +180,16 @@
       a.className = `nav-dl-card nav-dl-card--${item.group}`;
       a.dataset.arch = item.arch;
       a.dataset.osGroup = item.group;
-      a.href = item.fallback || LATEST_PAGE;
+      a.href = counterDownloadUrl(item.key);
 
       const textWrap = document.createElement('span');
       textWrap.className = 'nav-dl-card-text';
 
       const titleRow = document.createElement('span');
       titleRow.className = 'nav-dl-card-title';
-      titleRow.appendChild(document.createTextNode(item.title));
+      const titleLabel = document.createElement('span');
+      titleLabel.textContent = isEn ? item.titleEn : item.titleKo;
+      titleRow.appendChild(titleLabel);
 
       const rec = document.createElement('span');
       rec.className = 'nav-dl-rec';
@@ -190,7 +198,8 @@
 
       const sub = document.createElement('span');
       sub.className = 'nav-dl-card-sub';
-      sub.textContent = `${item.sub} (${item.ext})`;
+      const baseSub = isEn ? item.subEn : item.subKo;
+      sub.textContent = `${baseSub} (${item.ext})`;
 
       textWrap.append(titleRow, sub);
 
@@ -201,7 +210,7 @@
       a.append(textWrap, iconTile);
       panel.appendChild(a);
       linkMap.set(item.key, a);
-      subMap.set(item.key, { el: sub, base: item.sub, ext: item.ext });
+      subMap.set(item.key, { el: sub, titleEl: titleLabel, recEl: rec, item, size: 0 });
     }
     tabPanels.set(group, panel);
   }
@@ -222,36 +231,71 @@
   }
   selectTab(activeTab);
 
-  if (termsHref || (releasesHref && !isReleasesPage)) {
-    const foot = document.createElement('div');
-    foot.className = 'nav-dl-foot';
-    if (termsHref) {
-      const legal = document.createElement('span');
-      legal.className = 'nav-dl-legal';
+  let legalEl = null;
+  let releasesLinkEl = null;
+
+  function renderFooterLocale() {
+    if (legalEl && termsHref) {
+      legalEl.innerHTML = '';
+      const localizedTerms = isEn && /EULA\.ko\.md$/i.test(termsHref)
+        ? termsHref.replace(/EULA\.ko\.md$/i, 'EULA.en.md')
+        : termsHref;
       const ta = document.createElement('a');
-      ta.href = termsHref;
-      if (/^https?:/i.test(termsHref)) {
+      ta.href = localizedTerms;
+      if (/^https?:/i.test(localizedTerms)) {
         ta.target = '_blank';
         ta.rel = 'noopener noreferrer';
       }
       if (isEn) {
         ta.textContent = 'Terms';
-        legal.append('Subject to ', ta, '.');
+        legalEl.append('Subject to ', ta, '.');
       } else {
         ta.textContent = '이용약관';
-        legal.append('설치 시 ', ta, ' 동의');
+        legalEl.append('설치 시 ', ta, ' 동의');
       }
-      foot.appendChild(legal);
+    }
+    if (releasesLinkEl) {
+      releasesLinkEl.textContent = isEn ? 'Release notes →' : '릴리스 노트 →';
+    }
+  }
+
+  function refreshMenuLocale() {
+    menu.setAttribute('aria-label', isEn ? 'Download QueryBase' : 'QueryBase 설치 파일 선택');
+    headTitle.textContent = isEn ? 'Download latest' : '최신 버전 다운로드';
+    tabBar.setAttribute('aria-label', isEn ? 'Operating system' : '운영체제 선택');
+    for (const info of subMap.values()) {
+      info.titleEl.textContent = isEn ? info.item.titleEn : info.item.titleKo;
+      info.recEl.textContent = isEn ? 'Recommended' : '권장';
+      const baseSub = isEn ? info.item.subEn : info.item.subKo;
+      const sz = formatSize(info.size);
+      info.el.textContent = sz ? `${baseSub} · ${sz} (${info.item.ext})` : `${baseSub} (${info.item.ext})`;
+    }
+    renderFooterLocale();
+  }
+
+  if (termsHref || (releasesHref && !isReleasesPage)) {
+    const foot = document.createElement('div');
+    foot.className = 'nav-dl-foot';
+    if (termsHref) {
+      legalEl = document.createElement('span');
+      legalEl.className = 'nav-dl-legal';
+      foot.appendChild(legalEl);
     }
     if (releasesHref && !isReleasesPage) {
-      const ra = document.createElement('a');
-      ra.className = 'nav-dl-all';
-      ra.href = releasesHref;
-      ra.textContent = isEn ? 'Release notes →' : '릴리스 노트 →';
-      foot.appendChild(ra);
+      releasesLinkEl = document.createElement('a');
+      releasesLinkEl.className = 'nav-dl-all';
+      releasesLinkEl.href = releasesHref;
+      foot.appendChild(releasesLinkEl);
     }
+    renderFooterLocale();
     menu.appendChild(foot);
   }
+
+  window.addEventListener('querybase:langchange', event => {
+    const nextLang = String(event?.detail?.lang || document.documentElement.lang || '').toLowerCase();
+    isEn = nextLang.startsWith('en');
+    refreshMenuLocale();
+  });
 
   container.appendChild(menu);
   trigger.setAttribute('aria-haspopup', 'dialog');
@@ -268,6 +312,9 @@
     event.stopPropagation();
     const willOpen = menu.hidden;
     document.querySelectorAll('[data-arch-picker].is-open [data-arch-toggle]').forEach(btn => {
+      btn.click();
+    });
+    document.querySelectorAll('[data-lang-menu].is-open [data-lang-trigger]').forEach(btn => {
       btn.click();
     });
     setOpen(willOpen);
@@ -316,10 +363,12 @@
       const anchor = linkMap.get(item.key);
       const subInfo = subMap.get(item.key);
       if (!anchor || !entry?.url) continue;
-      anchor.href = entry.url;
+      anchor.href = counterDownloadUrl(item.key);
       if (subInfo) {
-        const sz = formatSize(entry.size);
-        subInfo.el.textContent = sz ? `${subInfo.base} · ${sz} (${subInfo.ext})` : `${subInfo.base} (${subInfo.ext})`;
+        subInfo.size = Number(entry.size) || 0;
+        const baseSub = isEn ? subInfo.item.subEn : subInfo.item.subKo;
+        const sz = formatSize(subInfo.size);
+        subInfo.el.textContent = sz ? `${baseSub} · ${sz} (${subInfo.item.ext})` : `${baseSub} (${subInfo.item.ext})`;
       }
     }
   }

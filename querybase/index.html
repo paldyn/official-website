@@ -35,16 +35,19 @@
   <link rel="icon" href="../assets/querybase/favicon.svg?v=20261007" type="image/svg+xml" sizes="any">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/complete/WantedSansVariable.min.css">
-  <link rel="stylesheet" href="../assets/querybase/landing.css?v=20261213-nav-ink">
+  <link rel="stylesheet" href="../assets/querybase/landing.css?v=20261217-metrics1">
   <script defer src="../assets/download-menu.js?v=20261117-four-platforms"></script>
-  <script defer src="../assets/querybase/nav-download.js?v=20261211-nav-dl3"></script>
+  <script defer src="../assets/querybase/lang-menu.js?v=20261217-globe1"></script>
+  <script defer src="../assets/querybase/download-counter.js?v=20261217-metrics1"></script>
+  <script defer src="../assets/querybase/nav-download.js?v=20261217-dl1"></script>
+  <script defer src="../assets/querybase/landing-i18n.js?v=20261217-metrics1"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">본문으로 바로가기</a>
+  <a class="skip-link" href="#main" data-i18n="skipLink">본문으로 바로가기</a>
   <header class="site-header">
     <nav class="container nav" aria-label="QueryBase 주 메뉴">
       <a class="brand" href="./" aria-label="QueryBase 소개 홈"><img src="../assets/products/querybase-mark.svg" alt="" width="64" height="64"><span>QueryBase</span></a>
-      <div class="nav-links"><a class="nav-link" href="./" aria-current="page">소개</a><a class="nav-link" href="releases/">릴리스 노트</a><div class="nav-download" data-nav-download data-terms-href="https://github.com/paldyn/QueryBase-releases/blob/main/EULA.ko.md" data-releases-href="releases/"><a class="nav-release" href="#downloads" data-nav-download-trigger aria-haspopup="dialog" aria-expanded="false"><span>다운로드</span><svg class="nav-release-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5"/></svg></a></div></div>
+      <div class="nav-links"><a class="nav-link" href="./" aria-current="page" data-i18n="navOverview">소개</a><a class="nav-link" href="releases/" data-i18n="navReleases">릴리스 노트</a><div class="nav-lang" data-lang-menu><button type="button" class="nav-lang-trigger" data-lang-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Language"><svg class="nav-lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span class="nav-lang-code" data-lang-code>KO</span><svg class="nav-lang-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg></button><div class="nav-lang-menu" data-lang-panel role="menu" aria-label="Language" hidden><button type="button" class="nav-lang-option" role="menuitemradio" data-site-lang="ko" aria-checked="true"><span>한국어</span><svg class="nav-lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="nav-lang-option" role="menuitemradio" data-site-lang="en" aria-checked="false"><span>English</span><svg class="nav-lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div></div><div class="nav-download" data-nav-download data-terms-href="https://github.com/paldyn/QueryBase-releases/blob/main/EULA.ko.md" data-releases-href="releases/"><a class="nav-release" href="#downloads" data-nav-download-trigger aria-haspopup="dialog" aria-expanded="false"><span data-i18n="navDownload">다운로드</span><svg class="nav-release-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5"/></svg></a></div></div>
     </nav>
   </header>
   <main id="main">
@@ -52,109 +55,150 @@
       <div class="container">
         <div class="hero-copy">
           <p class="eyebrow">YOUR DATABASE WORKSPACE.</p>
-          <h1 id="hero-title">데이터베이스 작업을,<br><span>하나의 워크스페이스에서.</span></h1>
-          <p class="hero-description">연결하고, SQL을 작성하고, 결과를 확인하세요.<br>매일의 데이터베이스 작업을 위한 데스크톱 앱, QueryBase.</p>
+          <h1 id="hero-title" data-i18n-html="heroTitleHtml">데이터베이스 작업을,<br><span>하나의 워크스페이스에서.</span></h1>
+          <p class="hero-description" data-i18n-html="heroDescHtml">연결하고, SQL을 작성하고, 결과를 확인하세요.<br>매일의 데이터베이스 작업을 위한 데스크톱 앱, QueryBase.</p>
           <div class="hero-downloads" id="downloads">
-            <h2 class="sr-only">운영체제별 다운로드</h2>
+            <h2 class="sr-only" data-i18n="downloadsHeading">운영체제별 다운로드</h2>
             <div class="os-buttons">
               <div class="os-split os-mac" data-arch-picker="mac">
-                <a class="download-button" data-download="mac" href="https://github.com/paldyn/QueryBase-releases/releases/latest/download/QueryBase-mac-arm64.dmg" aria-label="Mac 다운로드, macOS 13 이상 Apple Silicon용 QueryBase"><svg class="download-os-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span class="download-label"><strong>Mac 다운로드</strong><small>macOS 13+ · Apple Silicon</small></span><svg class="download-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg></a>
+                <a class="download-button" data-download="mac" data-release-download="mac-arm64" href="https://querybase-download-counter.dev21mo-508.workers.dev/querybase/latest/mac-arm64?src=hero" aria-label="Mac 다운로드, macOS 13 이상 Apple Silicon용 QueryBase"><svg class="download-os-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span class="download-label"><strong data-i18n="macDownload">Mac 다운로드</strong><small>macOS 13+ · Apple Silicon</small></span><svg class="download-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg></a>
                 <button class="os-split-toggle" type="button" data-arch-toggle aria-expanded="false" aria-controls="qb-menu-mac" aria-label="Mac 다른 아키텍처 선택"><svg class="os-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5"/></svg></button>
                 <div class="arch-menu" id="qb-menu-mac" data-arch-menu role="menu" hidden>
-                  <div class="arch-menu-head">macOS 설치 파일 선택 (macOS 13 이상)</div>
-                  <a class="arch-item" role="menuitem" data-arch="arm64" data-arch-label="macOS 13+ · Apple Silicon" data-arch-aria="Mac 다운로드, macOS 13 이상 Apple Silicon용 QueryBase" href="https://github.com/paldyn/QueryBase-releases/releases/latest/download/QueryBase-mac-arm64.dmg"><span class="arch-item-text"><span class="arch-item-title">Apple Silicon <span class="arch-badge arch-badge--rec">권장</span></span><span class="arch-item-sub">M 시리즈</span></span><span class="arch-ext">.dmg</span></a>
-                  <a class="arch-item" role="menuitem" data-arch="x64" data-arch-label="macOS 13+ · Intel" data-arch-aria="Mac 다운로드, macOS 13 이상 Intel용 QueryBase" href="https://github.com/paldyn/QueryBase-releases/releases/latest/download/QueryBase-mac-x64.dmg"><span class="arch-item-text"><span class="arch-item-title">Intel 프로세서 <span class="arch-badge arch-badge--rec">권장</span></span><span class="arch-item-sub">x86_64 Mac</span></span><span class="arch-ext">.dmg</span></a>
+                  <div class="arch-menu-head" data-i18n="macMenuHead">macOS 설치 파일 선택 (macOS 13 이상)</div>
+                  <a class="arch-item" role="menuitem" data-arch="arm64" data-release-download="mac-arm64" data-arch-label="macOS 13+ · Apple Silicon" data-arch-aria="Mac 다운로드, macOS 13 이상 Apple Silicon용 QueryBase" href="https://querybase-download-counter.dev21mo-508.workers.dev/querybase/latest/mac-arm64?src=hero"><span class="arch-item-text"><span class="arch-item-title">Apple Silicon <span class="arch-badge arch-badge--rec" data-i18n="badgeRec">권장</span></span><span class="arch-item-sub" data-i18n="macArmSub">M 시리즈</span></span><span class="arch-ext">.dmg</span></a>
+                  <a class="arch-item" role="menuitem" data-arch="x64" data-release-download="mac-x64" data-arch-label="macOS 13+ · Intel" data-arch-aria="Mac 다운로드, macOS 13 이상 Intel용 QueryBase" href="https://querybase-download-counter.dev21mo-508.workers.dev/querybase/latest/mac-x64?src=hero"><span class="arch-item-text"><span class="arch-item-title"><span data-i18n="macIntelTitle">Intel 프로세서</span> <span class="arch-badge arch-badge--rec" data-i18n="badgeRec">권장</span></span><span class="arch-item-sub" data-i18n="macIntelSub">x86_64 Mac</span></span><span class="arch-ext">.dmg</span></a>
                 </div>
               </div>
               <div class="os-split os-windows" data-arch-picker="windows">
-                <a class="download-button" data-download="windows" href="https://github.com/paldyn/QueryBase-releases/releases/latest/download/QueryBase-win-x64.exe" aria-label="Windows 다운로드, Windows 10·11 64비트 x64용 QueryBase"><svg class="download-os-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg><span class="download-label"><strong>Windows 다운로드</strong><small>Win 10·11 · 64비트 (x64)</small></span><svg class="download-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg></a>
+                <a class="download-button" data-download="windows" data-release-download="windows-x64" href="https://querybase-download-counter.dev21mo-508.workers.dev/querybase/latest/windows-x64?src=hero" aria-label="Windows 다운로드, Windows 10·11 64비트 x64용 QueryBase"><svg class="download-os-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg><span class="download-label"><strong data-i18n="winDownload">Windows 다운로드</strong><small>Win 10·11 · 64비트 (x64)</small></span><svg class="download-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg></a>
                 <button class="os-split-toggle" type="button" data-arch-toggle aria-expanded="false" aria-controls="qb-menu-windows" aria-label="Windows 다른 아키텍처 선택"><svg class="os-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5"/></svg></button>
                 <div class="arch-menu" id="qb-menu-windows" data-arch-menu role="menu" hidden>
-                  <div class="arch-menu-head">Windows 설치 파일 선택 (Windows 10·11)</div>
-                  <a class="arch-item" role="menuitem" data-arch="x64" data-arch-label="Win 10·11 · 64비트 (x64)" data-arch-aria="Windows 다운로드, Windows 10·11 64비트 x64용 QueryBase" href="https://github.com/paldyn/QueryBase-releases/releases/latest/download/QueryBase-win-x64.exe"><span class="arch-item-text"><span class="arch-item-title">64비트 (x64) <span class="arch-badge arch-badge--rec">권장</span></span><span class="arch-item-sub">Intel / AMD 일반 PC</span></span><span class="arch-ext">.exe</span></a>
-                  <a class="arch-item" role="menuitem" data-arch="arm64" data-arch-label="Win 10·11 · ARM64" data-arch-aria="Windows 다운로드, Windows 10·11 ARM64용 QueryBase" href="https://github.com/paldyn/QueryBase-releases/releases/latest/download/QueryBase-win-arm64.exe"><span class="arch-item-text"><span class="arch-item-title">ARM64 (64비트) <span class="arch-badge arch-badge--rec">권장</span></span><span class="arch-item-sub">Snapdragon 등 ARM PC</span></span><span class="arch-ext">.exe</span></a>
+                  <div class="arch-menu-head" data-i18n="winMenuHead">Windows 설치 파일 선택 (Windows 10·11)</div>
+                  <a class="arch-item" role="menuitem" data-arch="x64" data-release-download="windows-x64" data-arch-label="Win 10·11 · 64비트 (x64)" data-arch-aria="Windows 다운로드, Windows 10·11 64비트 x64용 QueryBase" href="https://querybase-download-counter.dev21mo-508.workers.dev/querybase/latest/windows-x64?src=hero"><span class="arch-item-text"><span class="arch-item-title"><span data-i18n="winX64Title">64비트 (x64)</span> <span class="arch-badge arch-badge--rec" data-i18n="badgeRec">권장</span></span><span class="arch-item-sub" data-i18n="winX64Sub">Intel / AMD 일반 PC</span></span><span class="arch-ext">.exe</span></a>
+                  <a class="arch-item" role="menuitem" data-arch="arm64" data-release-download="windows-arm64" data-arch-label="Win 10·11 · ARM64" data-arch-aria="Windows 다운로드, Windows 10·11 ARM64용 QueryBase" href="https://querybase-download-counter.dev21mo-508.workers.dev/querybase/latest/windows-arm64?src=hero"><span class="arch-item-text"><span class="arch-item-title"><span data-i18n="winArmTitle">ARM64 (64비트)</span> <span class="arch-badge arch-badge--rec" data-i18n="badgeRec">권장</span></span><span class="arch-item-sub" data-i18n="winArmSub">Snapdragon 등 ARM PC</span></span><span class="arch-ext">.exe</span></a>
                 </div>
               </div>
             </div>
-            <p class="hero-arch-hint">다른 칩을 쓰시나요? 각 버튼 오른쪽 <strong>▾</strong>에서 <a href="#qb-menu-mac" data-arch-open="mac">Intel Mac</a> · <a href="#qb-menu-windows" data-arch-open="windows">Windows ARM64</a>용 파일을 선택할 수 있어요.</p>
-            <p class="hero-note">Windows에서 "Windows의 PC 보호" 창이 뜨면 <strong>추가 정보 → 실행</strong>을 누르세요.</p>
-            <p class="hero-legal">설치하거나 사용하면 <a href="https://github.com/paldyn/QueryBase-releases/blob/main/EULA.ko.md">이용약관</a>에 동의하는 것으로 봅니다.</p>
+            <p class="hero-arch-hint" data-i18n-html="heroArchHintHtml">다른 칩을 쓰시나요? 각 버튼 오른쪽 <strong>▾</strong>에서 <a href="#qb-menu-mac" data-arch-open="mac">Intel Mac</a> · <a href="#qb-menu-windows" data-arch-open="windows">Windows ARM64</a>용 파일을 선택할 수 있어요.</p>
+            <p class="hero-note" data-i18n-html="heroWinNoteHtml">Windows에서 "Windows의 PC 보호" 창이 뜨면 <strong>추가 정보 → 실행</strong>을 누르세요.</p>
+            <p class="hero-legal" data-i18n-html="heroLegalHtml">설치하거나 사용하면 <a href="https://github.com/paldyn/QueryBase-releases/blob/main/EULA.ko.md" target="_blank" rel="noopener noreferrer">이용약관</a>에 동의하는 것으로 봅니다.</p>
           </div>
-          <a class="button hero-link" href="#workspace">작업 공간 둘러보기 <span aria-hidden="true">↓</span></a>
-          <p class="hero-status"><span aria-hidden="true"></span> Desktop app · 개인·업무 모두 무료</p>
+          <a class="button hero-link" href="#workspace"><span data-i18n="heroLink">작업 공간 둘러보기</span> <span aria-hidden="true">↓</span></a>
+          <p class="hero-status"><span aria-hidden="true"></span> <span data-i18n="heroStatus">Desktop app · 개인·업무 모두 무료</span></p>
+        </div>
+        <div class="metrics-band" data-metrics-band>
+          <div class="metrics-card">
+            <div class="metric-item metric-item--featured" data-download-counter aria-live="polite">
+              <div class="metric-head">
+                <span class="metric-live-dot" aria-hidden="true"></span>
+                <span class="metric-label" data-i18n="metricDownloadsLabel">누적 다운로드</span>
+              </div>
+              <div class="metric-value-row">
+                <span class="metric-value metric-value--accent" data-download-counter-value>0</span><span class="metric-unit" data-download-counter-unit data-i18n="metricDownloadsUnit">회</span>
+              </div>
+              <p class="metric-sub" data-download-counter-sub data-i18n="metricDownloadsSub">공식 설치 파일 · 실시간 반영</p>
+            </div>
+            <div class="metric-item">
+              <div class="metric-head">
+                <span class="metric-label" data-i18n="metricVersionLabel">최신 공개 버전</span>
+              </div>
+              <div class="metric-value-row">
+                <a class="metric-value metric-value--link" href="releases/" data-download-counter-ver><span data-download-counter-ver-text>v0.8.1</span><span class="metric-link-arrow" aria-hidden="true">↗</span></a>
+              </div>
+              <p class="metric-sub" data-i18n="metricVersionSub">macOS · Windows 4종 네이티브 빌드</p>
+            </div>
+            <div class="metric-item">
+              <div class="metric-head">
+                <span class="metric-label" data-i18n="metricDbsLabel">지원 데이터베이스</span>
+              </div>
+              <div class="metric-value-row">
+                <span class="metric-value" data-count-up="6">0</span><span class="metric-unit" data-i18n="metricDbsUnit">종</span>
+              </div>
+              <p class="metric-sub" data-i18n="metricDbsSub">SQLite · PostgreSQL · MySQL · Oracle 등</p>
+            </div>
+            <div class="metric-item">
+              <div class="metric-head">
+                <span class="metric-label" data-i18n="metricFreeLabel">개인 · 업무 사용</span>
+              </div>
+              <div class="metric-value-row">
+                <span class="metric-value" data-count-up="100">0</span><span class="metric-unit">%</span>
+              </div>
+              <p class="metric-sub" data-i18n="metricFreeSub">무료 · 주요 DB 드라이버 내장</p>
+            </div>
+          </div>
         </div>
         <figure class="workspace-preview" id="workspace">
           <div class="preview-frame"><img src="../assets/querybase/workspace-preview.png?v=20261217-v081" alt="QueryBase 0.8.1 실제 실행 화면. 왼쪽의 다중 데이터베이스 탐색기, 중앙의 주문 조회 SQL 편집기, 아래의 6행 조회 결과와 우측 고객지원 도구 막대를 함께 보여줍니다." width="2880" height="1920" fetchpriority="high" decoding="async"></div>
-          <figcaption><span>실제 앱 화면 · SQLite 샘플 데이터</span><a href="../assets/querybase/workspace-preview.png?v=20261217-v081" target="_blank" rel="noopener">화면 크게 보기 <span aria-hidden="true">↗</span><span class="sr-only">, 새 창</span></a></figcaption>
+          <figcaption><span data-i18n="wsCaption">실제 앱 화면 · SQLite 샘플 데이터</span><a href="../assets/querybase/workspace-preview.png?v=20261217-v081" target="_blank" rel="noopener"><span data-i18n="wsZoom">화면 크게 보기</span> <span aria-hidden="true">↗</span><span class="sr-only">, 새 창</span></a></figcaption>
         </figure>
         <div class="database-strip" aria-label="연결과 SQL 실행을 지원하는 데이터베이스">
-          <p>서로 다른 데이터베이스.<br> 익숙한 하나의 작업 공간.</p>
+          <p data-i18n-html="dbStripHtml">서로 다른 데이터베이스.<br> 익숙한 하나의 작업 공간.</p>
           <ul><li>SQLite</li><li>PostgreSQL</li><li>MySQL</li><li>MariaDB</li><li>Oracle</li><li>SQL Server</li></ul>
         </div>
       </div>
     </section>
 
     <section class="features-section section container" id="features" aria-labelledby="features-title">
-      <div class="section-heading"><p class="section-label">연결에서 결과까지</p><h2 id="features-title">쿼리에 집중하는 흐름.</h2><p>데이터를 찾고, 질문을 쓰고, 답을 확인하는 일을<br class="desktop-break"> 하나의 화면에서 이어가세요.</p></div>
+      <div class="section-heading"><p class="section-label" data-i18n="featLabel">연결에서 결과까지</p><h2 id="features-title" data-i18n="featTitle">쿼리에 집중하는 흐름.</h2><p data-i18n-html="featDescHtml">데이터를 찾고, 질문을 쓰고, 답을 확인하는 일을<br class="desktop-break"> 하나의 화면에서 이어가세요.</p></div>
       <div class="feature-grid">
         <article class="feature-card">
           <div class="feature-top"><span>01 / EXPLORE</span><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><ellipse cx="16" cy="8" rx="10" ry="4" stroke="currentColor" stroke-width="1.6"/><path d="M6 8v16c0 2.2 4.5 4 10 4s10-1.8 10-4V8M6 16c0 2.2 4.5 4 10 4s10-1.8 10-4" stroke="currentColor" stroke-width="1.6"/></svg></div>
-          <h3>구조부터 관계까지 한눈에.</h3><p>스키마, 테이블, 뷰, 인덱스, 트리거는 물론 Oracle·MariaDB 패키지(목차·명세/본문 분할 편집·안전 컴파일)와 PostgreSQL·MySQL·MariaDB·Oracle 프로시저·함수 편집·정의 비교, ERD까지 한 화면에서 다루세요. 외부 DDL 변경도 자동 동기화와 F5 새로고침으로 최신 상태를 유지해요.</p>
-          <div class="feature-tags"><span>스키마 · 패키지</span><span>ERD · 자동 동기화</span><span>루틴 · 소스 편집</span></div>
+          <h3 data-i18n="feat1Title">구조부터 관계까지 한눈에.</h3><p data-i18n="feat1Body">스키마, 테이블, 뷰, 인덱스, 트리거는 물론 Oracle·MariaDB 패키지(목차·명세/본문 분할 편집·안전 컴파일)와 PostgreSQL·MySQL·MariaDB·Oracle 프로시저·함수 편집·정의 비교, ERD까지 한 화면에서 다루세요. 외부 DDL 변경도 자동 동기화와 F5 새로고침으로 최신 상태를 유지해요.</p>
+          <div class="feature-tags"><span data-i18n="feat1Tag1">스키마 · 패키지</span><span data-i18n="feat1Tag2">ERD · 자동 동기화</span><span data-i18n="feat1Tag3">루틴 · 소스 편집</span></div>
         </article>
         <article class="feature-card">
           <div class="feature-top"><span>02 / QUERY</span><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m11 9-7 7 7 7m10-14 7 7-7 7M18 5l-4 22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <h3>SQL을 더 정확하고 빠르게.</h3><p>테이블·컬럼 자동 완성으로 쿼리를 작성하고, 커서가 놓인 문장이나 드래그한 여러 쿼리·대용량 SQL 스크립트를 문장 수 제한 없이 순차 실행하며 오류 시 중단·계속을 선택하세요. 실행 계획(Explain), 트랜잭션·SAVEPOINT, SQL 포맷터와 컴파일·검토 진단 트레이까지 함께 제공합니다.</p>
-          <div class="feature-tags"><span>자동 완성</span><span>스크립트 실행</span><span>실행 계획 · 진단</span></div>
+          <h3 data-i18n="feat2Title">SQL을 더 정확하고 빠르게.</h3><p data-i18n="feat2Body">테이블·컬럼 자동 완성으로 쿼리를 작성하고, 커서가 놓인 문장이나 드래그한 여러 쿼리·대용량 SQL 스크립트를 문장 수 제한 없이 순차 실행하며 오류 시 중단·계속을 선택하세요. 실행 계획(Explain), 트랜잭션·SAVEPOINT, SQL 포맷터와 컴파일·검토 진단 트레이까지 함께 제공합니다.</p>
+          <div class="feature-tags"><span data-i18n="feat2Tag1">자동 완성</span><span data-i18n="feat2Tag2">스크립트 실행</span><span data-i18n="feat2Tag3">실행 계획 · 진단</span></div>
         </article>
         <article class="feature-card">
           <div class="feature-top"><span>03 / RESULTS</span><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="4" y="5" width="24" height="22" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M4 12h24M12 12v15M4 19h24" stroke="currentColor" stroke-width="1.6"/></svg></div>
-          <h3>조회부터 편집·내보내기까지.</h3><p>결과 그리드에서 여러 테이블의 데이터를 인라인으로 추가·수정하고, 셀 값 뷰어에서 JSON·XML·로컬 파일을 바로 확인·교체하세요. CSV·JSON·Excel(.xlsx) 통합 가져오기·내보내기와 누락 테이블 자동 생성을 지원하는 DB 간 다중 테이블 복사까지 제공합니다.</p>
-          <div class="feature-tags"><span>인라인 편집</span><span>CSV · JSON · Excel</span><span>다중 테이블 복사</span></div>
+          <h3 data-i18n="feat3Title">조회부터 편집·내보내기까지.</h3><p data-i18n="feat3Body">결과 그리드에서 여러 테이블의 데이터를 인라인으로 추가·수정하고, 셀 값 뷰어에서 JSON·XML·로컬 파일을 바로 확인·교체하세요. CSV·JSON·Excel(.xlsx) 통합 가져오기·내보내기와 누락 테이블 자동 생성을 지원하는 DB 간 다중 테이블 복사까지 제공합니다.</p>
+          <div class="feature-tags"><span data-i18n="feat3Tag1">인라인 편집</span><span data-i18n="feat3Tag2">CSV · JSON · Excel</span><span data-i18n="feat3Tag3">다중 테이블 복사</span></div>
         </article>
       </div>
     </section>
 
     <section class="flow-section section" aria-labelledby="flow-title">
       <div class="container flow-layout">
-        <div class="flow-copy"><p class="section-label">오늘의 작업을 이어서</p><h2 id="flow-title">생각의 흐름은,<br>끊기지 않게.</h2><p>파일로 남기고, 기록에서 찾고,<br>내가 편한 화면으로 작업하세요.</p>
-          <div class="sql-note" aria-hidden="true"><span class="sql-note-label">recent_orders.sql</span><code><span class="sql-keyword">SELECT</span> *<br><span class="sql-keyword">FROM</span> orders<br><span class="sql-keyword">ORDER BY</span> created_at <span class="sql-keyword">DESC</span>;</code><div><span class="sql-dot"></span> 하나의 문장부터, 다음 작업까지.</div></div>
+        <div class="flow-copy"><p class="section-label" data-i18n="flowLabel">오늘의 작업을 이어서</p><h2 id="flow-title" data-i18n-html="flowTitleHtml">생각의 흐름은,<br>끊기지 않게.</h2><p data-i18n-html="flowDescHtml">파일로 남기고, 기록에서 찾고,<br>내가 편한 화면으로 작업하세요.</p>
+          <div class="sql-note" aria-hidden="true"><span class="sql-note-label">recent_orders.sql</span><code><span class="sql-keyword">SELECT</span> *<br><span class="sql-keyword">FROM</span> orders<br><span class="sql-keyword">ORDER BY</span> created_at <span class="sql-keyword">DESC</span>;</code><div><span class="sql-dot"></span> <span data-i18n="sqlNoteFoot">하나의 문장부터, 다음 작업까지.</span></div></div>
         </div>
         <div class="flow-details">
-          <article><span class="detail-number" aria-hidden="true">01</span><div><h3>SQL 프로젝트 폴더 · Git Diff · 전체 백업</h3><p>로컬 SQL 프로젝트 폴더를 마운트해 중첩 .sql 파일을 탐색·편집·저장하고, 현재 Git 브랜치·변경 상태 배지와 HEAD 대비 Diff 비교까지 바로 확인할 수 있습니다. 작업공간·연결·스니펫·설정·ERD 배치와 프리셋은 단일 .qbbackup 파일로 안전하게 백업·복원할 수 있어요.</p></div></article>
-          <article><span class="detail-number" aria-hidden="true">02</span><div><h3>실행 기록 · 스니펫 · SQL 문제 탐색</h3><p>실행했던 쿼리와 결과를 기록에서 다시 찾고, 자주 쓰는 쿼리는 스니펫으로 저장하세요. ⌘P/Ctrl+P 빠른 검색, 설정 전체 검색, 인터랙티브 앱 내 가이드와 5단계(Lv.1~Lv.5) 60문제로 구성된 SQL 문제 탐색도 바로 열 수 있어요.</p></div></article>
-          <article><span class="detail-number" aria-hidden="true">03</span><div><h3>안전하게 구분되는 연결 환경</h3><p>로컬·개발·운영 환경 표시와 읽기 전용·보호 모드, SSH 터널과 SSL/TLS 연결을 지원합니다. 로컬 실행 중인 Docker DB 컨테이너를 자동 감지해 원클릭으로 연결 설정을 채울 수 있고, Oracle 11g 이상을 포함한 주요 드라이버가 내장되어 별도 설치 없이 바로 연결돼요.</p></div></article>
-          <article><span class="detail-number" aria-hidden="true">04</span><div><h3>내게 맞는 화면과 앱 내 고객지원</h3><p>한국어·영어, 라이트·다크 테마는 물론 기본·아일랜드·클래식(macOS·Windows) UI 스타일을 고를 수 있어요. 궁금한 점이나 버그는 앱 안의 고객지원 팝업에서 화면 캡처와 함께 바로 보낼 수 있습니다.</p></div></article>
+          <article><span class="detail-number" aria-hidden="true">01</span><div><h3 data-i18n="flow1Title">SQL 프로젝트 폴더 · Git Diff · 전체 백업</h3><p data-i18n="flow1Body">로컬 SQL 프로젝트 폴더를 마운트해 중첩 .sql 파일을 탐색·편집·저장하고, 현재 Git 브랜치·변경 상태 배지와 HEAD 대비 Diff 비교까지 바로 확인할 수 있습니다. 작업공간·연결·스니펫·설정·ERD 배치와 프리셋은 단일 .qbbackup 파일로 안전하게 백업·복원할 수 있어요.</p></div></article>
+          <article><span class="detail-number" aria-hidden="true">02</span><div><h3 data-i18n="flow2Title">실행 기록 · 스니펫 · SQL 문제 탐색</h3><p data-i18n="flow2Body">실행했던 쿼리와 결과를 기록에서 다시 찾고, 자주 쓰는 쿼리는 스니펫으로 저장하세요. ⌘P/Ctrl+P 빠른 검색, 설정 전체 검색, 인터랙티브 앱 내 가이드와 5단계(Lv.1~Lv.5) 60문제로 구성된 SQL 문제 탐색도 바로 열 수 있어요.</p></div></article>
+          <article><span class="detail-number" aria-hidden="true">03</span><div><h3 data-i18n="flow3Title">안전하게 구분되는 연결 환경</h3><p data-i18n="flow3Body">로컬·개발·운영 환경 표시와 읽기 전용·보호 모드, SSH 터널과 SSL/TLS 연결을 지원합니다. 로컬 실행 중인 Docker DB 컨테이너를 자동 감지해 원클릭으로 연결 설정을 채울 수 있고, Oracle 11g 이상을 포함한 주요 드라이버가 내장되어 별도 설치 없이 바로 연결돼요.</p></div></article>
+          <article><span class="detail-number" aria-hidden="true">04</span><div><h3 data-i18n="flow4Title">내게 맞는 화면과 앱 내 고객지원</h3><p data-i18n="flow4Body">한국어·영어, 라이트·다크 테마는 물론 기본·아일랜드·클래식(macOS·Windows) UI 스타일을 고를 수 있어요. 궁금한 점이나 버그는 앱 안의 고객지원 팝업에서 화면 캡처와 함께 바로 보낼 수 있습니다.</p></div></article>
         </div>
       </div>
     </section>
 
     <section class="release-section section container" id="release" aria-labelledby="release-title">
-      <div class="release-panel"><div class="release-copy"><p class="section-label">QUERYBASE FOR DESKTOP</p><h2 id="release-title">다음 쿼리를 위한 공간.<br>지금 내려받을 수 있어요.</h2><p>macOS와 Windows용 데스크톱 앱을 개인과 업무 모두 무료로 쓸 수 있어요. <br>Linux용은 다음 버전부터 제공합니다.</p></div><div class="release-status"><a class="development-badge" href="releases/"><span aria-hidden="true"></span> 최신 버전 보기</a><p>새 버전은 앱이 알아서 알려 줍니다.</p></div></div>
+      <div class="release-panel"><div class="release-copy"><p class="section-label">QUERYBASE FOR DESKTOP</p><h2 id="release-title" data-i18n-html="relTitleHtml">다음 쿼리를 위한 공간.<br>지금 내려받을 수 있어요.</h2><p data-i18n-html="relDescHtml">macOS와 Windows용 데스크톱 앱을 개인과 업무 모두 무료로 쓸 수 있어요. <br>Linux용은 다음 버전부터 제공합니다.</p></div><div class="release-status"><a class="development-badge" href="releases/"><span aria-hidden="true"></span> <span data-i18n="relBadge">최신 버전 보기</span></a><p data-i18n="relSub">새 버전은 앱이 알아서 알려 줍니다.</p></div></div>
     </section>
 
     <section class="start-section section container" id="getting-started" aria-labelledby="start-title">
       <div class="start-panel">
-        <div class="start-copy"><p class="section-label">처음 시작하는 QueryBase</p><h2 id="start-title">첫 연결부터,<br>첫 쿼리까지.</h2><p>설치하고 데이터베이스를 연결하면 <br>바로 쿼리를 실행할 수 있어요.</p></div>
+        <div class="start-copy"><p class="section-label" data-i18n="startLabel">처음 시작하는 QueryBase</p><h2 id="start-title" data-i18n-html="startTitleHtml">첫 연결부터,<br>첫 쿼리까지.</h2><p data-i18n-html="startDescHtml">설치하고 데이터베이스를 연결하면 <br>바로 쿼리를 실행할 수 있어요.</p></div>
         <ol class="start-steps">
-          <li><span aria-hidden="true">01</span><div><h3>앱 설치하기</h3><p>Mac에서는 내려받은 DMG를 열고 QueryBase를 응용 프로그램 폴더로 옮기세요. Windows에서는 내려받은 설치 파일을 실행하세요.</p></div></li>
-          <li><span aria-hidden="true">02</span><div><h3>데이터베이스 연결하기</h3><p>SQLite부터 PostgreSQL · MySQL · MariaDB · Oracle · SQL Server까지, 별도 드라이버 설치 없이 바로 연결하고 스키마·테이블·ERD를 탐색하세요. SQL Server는 일부 관리 기능을 순차 확대하고 있어요.</p></div></li>
-          <li><span aria-hidden="true">03</span><div><h3>첫 쿼리 실행하기</h3><p>자동 완성으로 SQL을 쓰고 문장이나 스크립트를 실행하세요. 결과 그리드에서 바로 데이터를 편집하거나 CSV · JSON · SQL로 복사·내보내기할 수 있어요.</p></div></li>
+          <li><span aria-hidden="true">01</span><div><h3 data-i18n="step1Title">앱 설치하기</h3><p data-i18n="step1Body">Mac에서는 내려받은 DMG를 열고 QueryBase를 응용 프로그램 폴더로 옮기세요. Windows에서는 내려받은 설치 파일을 실행하세요.</p></div></li>
+          <li><span aria-hidden="true">02</span><div><h3 data-i18n="step2Title">데이터베이스 연결하기</h3><p data-i18n="step2Body">SQLite부터 PostgreSQL · MySQL · MariaDB · Oracle · SQL Server까지, 별도 드라이버 설치 없이 바로 연결하고 스키마·테이블·ERD를 탐색하세요. SQL Server는 일부 관리 기능을 순차 확대하고 있어요.</p></div></li>
+          <li><span aria-hidden="true">03</span><div><h3 data-i18n="step3Title">첫 쿼리 실행하기</h3><p data-i18n="step3Body">자동 완성으로 SQL을 쓰고 문장이나 스크립트를 실행하세요. 결과 그리드에서 바로 데이터를 편집하거나 CSV · JSON · SQL로 복사·내보내기할 수 있어요.</p></div></li>
         </ol>
       </div>
     </section>
 
     <section class="faq-section section container" aria-labelledby="faq-title">
-      <div class="faq-heading"><p class="section-label">알아두면 좋아요</p><h2 id="faq-title">궁금한 점이 있나요?</h2><a href="https://support.paldyn.com/products/querybase" target="_blank" rel="noopener noreferrer">고객지원 센터 <span aria-hidden="true">↗</span></a></div>
+      <div class="faq-heading"><p class="section-label" data-i18n="faqLabel">알아두면 좋아요</p><h2 id="faq-title" data-i18n="faqTitle">궁금한 점이 있나요?</h2><a href="https://support.paldyn.com/products/querybase" target="_blank" rel="noopener noreferrer"><span data-i18n="faqSupport">고객지원 센터</span> <span aria-hidden="true">↗</span></a></div>
       <div class="faq-list">
-        <details><summary>웹에서도 사용할 수 있나요?<span aria-hidden="true">+</span></summary><p>QueryBase는 데스크톱 데이터베이스 클라이언트예요. 웹 버전은 없고, Mac이나 Windows에 설치해서 사용합니다.</p></details>
-        <details><summary>어떤 데이터베이스를 연결할 수 있나요?<span aria-hidden="true">+</span></summary><p>SQLite, PostgreSQL, MySQL, MariaDB, Oracle(11g 이상 포함), SQL Server를 연결할 수 있어요. SQL Server는 일부 고급 관리 기능을 순차 추가하고 있습니다. 자세한 범위는 <a href="releases/">릴리스 노트</a>에서 확인해 주세요.</p></details>
-        <details><summary>드라이버나 별도 런타임을 따로 설치해야 하나요?<span aria-hidden="true">+</span></summary><p>아니요. Oracle 11g 이상용 내장 JDBC 런타임을 포함해 지원하는 모든 데이터베이스 드라이버가 앱 안에 들어 있어, 설치 직후 바로 연결할 수 있어요.</p></details>
-        <details><summary>문의나 버그 신고는 어떻게 하나요?<span aria-hidden="true">+</span></summary><p>앱 우측 하단의 고객지원 버튼에서 로그인 없이 이메일과 화면 캡처·파일 첨부로 바로 문의를 보낼 수 있고, PALDYN 고객지원 계정을 연결하면 앱 안에서 진행 상태와 담당자 답변까지 확인할 수 있어요. 모든 1:1 문의와 첨부파일은 비공개로 보호되며, 공지사항·도움말·기능 제안은 <a href="https://support.paldyn.com/products/querybase" target="_blank" rel="noopener noreferrer">PALDYN 고객지원 포털</a>에서 로그인 없이도 열람할 수 있습니다.</p></details>
-        <details><summary>지금 다운로드할 수 있나요?<span aria-hidden="true">+</span></summary><p>네, 위의 다운로드 버튼으로 최신 버전을 받을 수 있어요. Mac은 DMG를 열어 QueryBase를 응용 프로그램 폴더로 옮기고, Windows는 설치 파일을 실행하세요. Windows 설치 파일에는 코드 서명이 없어서 처음 실행할 때 SmartScreen 경고가 나오면 추가 정보, 실행 순서로 누르면 됩니다. Intel Mac과 Windows ARM64용 파일은 다운로드 버튼 오른쪽 <strong>▾</strong> 또는 <a href="releases/">릴리스 페이지</a>에서 받을 수 있어요.</p></details>
+        <details><summary><span data-i18n="faq1Q">웹에서도 사용할 수 있나요?</span><span aria-hidden="true">+</span></summary><p data-i18n="faq1A">QueryBase는 데스크톱 데이터베이스 클라이언트예요. 웹 버전은 없고, Mac이나 Windows에 설치해서 사용합니다.</p></details>
+        <details><summary><span data-i18n="faq2Q">어떤 데이터베이스를 연결할 수 있나요?</span><span aria-hidden="true">+</span></summary><p data-i18n-html="faq2AHtml">SQLite, PostgreSQL, MySQL, MariaDB, Oracle(11g 이상 포함), SQL Server를 연결할 수 있어요. SQL Server는 일부 고급 관리 기능을 순차 추가하고 있습니다. 자세한 범위는 <a href="releases/">릴리스 노트</a>에서 확인해 주세요.</p></details>
+        <details><summary><span data-i18n="faq3Q">드라이버나 별도 런타임을 따로 설치해야 하나요?</span><span aria-hidden="true">+</span></summary><p data-i18n="faq3A">아니요. Oracle 11g 이상용 내장 JDBC 런타임을 포함해 지원하는 모든 데이터베이스 드라이버가 앱 안에 들어 있어, 설치 직후 바로 연결할 수 있어요.</p></details>
+        <details><summary><span data-i18n="faq4Q">문의나 버그 신고는 어떻게 하나요?</span><span aria-hidden="true">+</span></summary><p data-i18n-html="faq4AHtml">앱 우측 하단의 고객지원 버튼에서 로그인 없이 이메일과 화면 캡처·파일 첨부로 바로 문의를 보낼 수 있고, PALDYN 고객지원 계정을 연결하면 앱 안에서 진행 상태와 담당자 답변까지 확인할 수 있어요. 모든 1:1 문의와 첨부파일은 비공개로 보호되며, 공지사항·도움말·기능 제안은 <a href="https://support.paldyn.com/products/querybase" target="_blank" rel="noopener noreferrer">PALDYN 고객지원 포털</a>에서 로그인 없이도 열람할 수 있습니다.</p></details>
+        <details><summary><span data-i18n="faq5Q">지금 다운로드할 수 있나요?</span><span aria-hidden="true">+</span></summary><p data-i18n-html="faq5AHtml">네, 위의 다운로드 버튼으로 최신 버전을 받을 수 있어요. Mac은 DMG를 열어 QueryBase를 응용 프로그램 폴더로 옮기고, Windows는 설치 파일을 실행하세요. Windows 설치 파일에는 코드 서명이 없어서 처음 실행할 때 SmartScreen 경고가 나오면 추가 정보, 실행 순서로 누르면 됩니다. Intel Mac과 Windows ARM64용 파일은 다운로드 버튼 오른쪽 <strong>▾</strong> 또는 <a href="releases/">릴리스 페이지</a>에서 받을 수 있어요.</p></details>
       </div>
     </section>
   </main>
-  <footer class="site-footer container"><a class="footer-brand" href="./">QueryBase <span>by PALDYN</span></a><div class="footer-links"><a href="../">PALDYN</a><a href="releases/">릴리스 노트</a><a href="https://support.paldyn.com/products/querybase" target="_blank" rel="noopener noreferrer">고객지원</a><a href="https://github.com/paldyn/QueryBase-releases/blob/main/EULA.ko.md" target="_blank" rel="noopener noreferrer">이용약관</a><span>© 2026 PALDYN</span></div></footer>
+  <footer class="site-footer container"><a class="footer-brand" href="./">QueryBase <span>by PALDYN</span></a><div class="footer-links"><a href="../">PALDYN</a><a href="releases/" data-i18n="navReleases">릴리스 노트</a><a href="https://support.paldyn.com/products/querybase" target="_blank" rel="noopener noreferrer" data-i18n="footerSupport">고객지원</a><a id="landing-footer-terms" href="https://github.com/paldyn/QueryBase-releases/blob/main/EULA.ko.md" target="_blank" rel="noopener noreferrer" data-i18n="footerTerms">이용약관</a><span>© 2026 PALDYN</span></div></footer>
 </body>
 </html>
