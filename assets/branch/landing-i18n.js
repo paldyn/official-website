@@ -37,6 +37,9 @@
       metricDownloadsSub: '공식 설치 파일 · 실시간 반영',
       metricVersionLabel: '최신 공개 버전',
       metricVersionSub: 'macOS · Windows 4종 네이티브 빌드',
+      metricIntegrationsLabel: 'Git · CI 연동',
+      metricIntegrationsUnit: '종',
+      metricIntegrationsSub: 'GitHub · GitLab · Gitea · CI/CD',
       metricFreeLabel: '핵심 로컬 Git',
       metricFreeSub: '개인·상업용 모두 영구 무료',
 
@@ -158,6 +161,9 @@
       metricDownloadsSub: 'Official installers · Updated live',
       metricVersionLabel: 'Latest release',
       metricVersionSub: '4 native macOS & Windows builds',
+      metricIntegrationsLabel: 'Git & CI integrations',
+      metricIntegrationsUnit: '',
+      metricIntegrationsSub: 'GitHub · GitLab · Gitea · CI/CD',
       metricFreeLabel: 'Core local Git',
       metricFreeSub: 'Free forever · Personal & commercial',
 
