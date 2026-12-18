@@ -88,6 +88,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .nav-dl-legal a:hover{color:var(--violet-hover);border-color:var(--violet)}
 .nav-dl-all{font-weight:600;color:var(--violet);white-space:nowrap}
 .nav-dl-all:hover{color:var(--violet-hover)}
+.nav-dl-brew{margin-top:2px;padding:8px 9px;border:1px solid #e6e9f2;border-radius:9px;background:#f7f8fc;display:flex;flex-direction:column;gap:5px;transition:border-color .15s,background-color .15s}
+.nav-dl-brew:hover{border-color:var(--violet-line)}
+.nav-dl-brew.is-copied{border-color:var(--violet);background:rgba(var(--violet-rgb),.05)}
+.nav-dl-brew-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nav-dl-brew-tag{font:650 10px/1 var(--font);letter-spacing:.2px;color:var(--violet)}
+.nav-dl-brew-cmd{display:block;font:500 11px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#2c3242;white-space:nowrap;overflow-x:auto;scrollbar-width:none;user-select:all}
+.nav-dl-brew-cmd::-webkit-scrollbar{display:none}
+.nav-dl-brew-copy{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 7px;border:1px solid #dfe3ef;border-radius:5px;background:#fff;color:#4f5668;font:600 10.5px/1 var(--font);cursor:pointer;white-space:nowrap;transition:background-color .14s,border-color .14s,color .14s}
+.nav-dl-brew-copy:hover{border-color:var(--violet);background:var(--violet-soft);color:var(--violet)}
+.nav-dl-brew-copy svg{width:11px;height:11px;flex:none}
+.nav-dl-brew-copy .brew-icon-check{display:none}
+.nav-dl-brew-copy.is-copied{border-color:var(--violet);background:var(--violet);color:#fff}
+.nav-dl-brew-copy.is-copied .brew-icon-copy{display:none}
+.nav-dl-brew-copy.is-copied .brew-icon-check{display:block}
 .hero{background:var(--paper)}
 .hero-main{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:center;gap:72px;min-height:440px;padding:44px 0 38px}
 .eyebrow{font-size:11px;line-height:20px;font-weight:600;letter-spacing:1.8px;color:var(--muted)}
@@ -139,6 +153,20 @@ a.arch-item:hover{background:var(--violet-soft)}
 [data-download-os="windows"][data-download-arch="arm64"] .os-windows [data-arch="arm64"] .arch-badge--rec{display:inline-flex}
 .arch-badge--muted{background:#eef0f6;color:#606879}
 .arch-ext{font:500 11px/1 ui-monospace,SFMono-Regular,Consolas,monospace;color:#606879;flex:none}
+.hero-brew{display:flex;align-items:center;gap:8px;margin-top:10px;min-height:40px;padding:4px 5px 4px 10px;border:1px solid #dcdfe9;border-radius:9px;background:#fff;transition:border-color .16s,box-shadow .16s,background-color .16s}
+.hero-brew:hover{border-color:var(--violet-line);box-shadow:0 4px 14px -10px rgba(var(--violet-rgb),.38)}
+.hero-brew.is-copied{border-color:var(--violet);background:rgba(var(--violet-rgb),.035)}
+.hero-brew-tag{flex:none;padding:3px 7px;border-radius:5px;background:var(--violet-soft);color:var(--violet);font:650 10.5px/1.2 var(--font);letter-spacing:-.1px}
+.hero-brew-cmd{flex:1 1 auto;min-width:0;font:500 12px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#2c3242;white-space:nowrap;overflow-x:auto;scrollbar-width:none;user-select:all}
+.hero-brew-cmd::-webkit-scrollbar{display:none}
+.hero-brew-copy{flex:none;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;border:1px solid #e2e5ef;border-radius:6px;background:#f7f8fc;color:#464e61;font:600 11.5px/1 var(--font);cursor:pointer;white-space:nowrap;transition:background-color .14s,border-color .14s,color .14s}
+.hero-brew-copy:hover{border-color:var(--violet);background:var(--violet-soft);color:var(--violet)}
+.hero-brew-copy:focus-visible{outline-offset:2px}
+.hero-brew-copy svg{width:13px;height:13px;flex:none}
+.hero-brew-copy .brew-icon-check{display:none}
+.hero-brew-copy.is-copied{border-color:var(--violet);background:var(--violet);color:#fff}
+.hero-brew-copy.is-copied .brew-icon-copy{display:none}
+.hero-brew-copy.is-copied .brew-icon-check{display:block}
 .hero-arch-hint{margin-top:9px;font-size:11px;line-height:1.65;color:#606879}
 .hero-arch-hint a{color:var(--violet);border-bottom:1px solid var(--violet-line)}
 .hero-arch-hint a:hover{color:var(--violet-hover);border-color:var(--violet)}
@@ -270,6 +298,6 @@ h2{font-size:clamp(28px,3.1vw,40px);line-height:1.3;font-weight:600;letter-spaci
 .start-section{padding-bottom:0}.start-panel{grid-template-columns:1fr;gap:28px;padding:29px 24px;border-radius:13px}.start-copy h2{font-size:28px;letter-spacing:-1px}.start-copy>p:last-child{font-size:13px;margin-top:14px}.start-steps li{gap:15px;padding-block:19px}.start-steps p{font-size:13px}
 .faq-section{grid-template-columns:1fr;gap:25px}.faq-heading h2{font-size:28px}.faq-heading>a{font-size:12px;margin-top:10px}.faq-list summary{font-size:14px;padding-block:20px;gap:18px}.faq-list details p{font-size:13px;padding-right:16px}.site-footer{padding-block:23px 25px;flex-direction:column;align-items:flex-start;gap:12px}.footer-brand{font-size:16px}.footer-links{gap:22px;font-size:11px}
 }
-@media(max-width:520px){.os-buttons{grid-template-columns:1fr}.metrics-card{grid-template-columns:1fr}.metric-item{padding:18px 20px}.metric-item:nth-child(even){border-left:0}.metric-item+.metric-item{border-top:1px solid #eceff5}}
+@media(max-width:520px){.os-buttons{grid-template-columns:1fr}.hero-brew{padding:4px 5px 4px 10px;gap:6px}.hero-brew-tag{display:none}.hero-brew-cmd{font-size:10.5px;letter-spacing:-.2px}.hero-brew-copy{padding:0 8px;font-size:11px}.metrics-card{grid-template-columns:1fr}.metric-item{padding:18px 20px}.metric-item:nth-child(even){border-left:0}.metric-item+.metric-item{border-top:1px solid #eceff5}}
 @media(max-width:360px){.container{width:calc(100% - 32px)}.brand{font-size:19px;gap:6px}.brand img{width:26px;height:26px}.nav-links{gap:11px;font-size:12px}.nav-release{padding:7px 9px;font-size:11px}h1{font-size:43px;letter-spacing:-2.4px}.workspace-copy h2{font-size:26px}.workspace-copy .description{font-size:13px}.workflow-card{padding:22px}.workflow-card h3{font-size:20px}.start-panel{padding:27px 20px}.start-copy h2{font-size:26px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.metric-live-dot::after,.metric-value.is-bumped{animation:none!important}}

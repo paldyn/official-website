@@ -14,6 +14,72 @@
   const LATEST_API = 'https://api.github.com/repos/paldyn/Branch-releases/releases/latest';
   const COUNTER_ORIGIN = 'https://branch-download-counter.dev21mo-508.workers.dev';
   const counterDownloadUrl = key => `${COUNTER_ORIGIN}/branch/latest/${encodeURIComponent(key)}?src=nav`;
+  const BREW_INSTALL_CMD = 'brew install --cask paldyn/tap/branch';
+  const copyTimers = new WeakMap();
+
+  async function copyCommandText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch { /* fall through to textarea fallback */ }
+    }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      ta.style.pointerEvents = 'none';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+
+  function syncCopyButtonLocale(btn) {
+    const label = btn.querySelector('[data-copy-label]');
+    const copied = btn.classList.contains('is-copied');
+    if (label) {
+      label.textContent = copied ? (isEn ? 'Copied' : '복사됨') : (isEn ? 'Copy' : '복사');
+    }
+    btn.setAttribute('aria-label', isEn ? 'Copy Homebrew install command' : 'Homebrew 설치 명령어 복사');
+  }
+
+  function syncAllCopyButtonsLocale() {
+    document.querySelectorAll('[data-copy-cmd]').forEach(syncCopyButtonLocale);
+  }
+
+  function triggerCopyButton(btn, event) {
+    event.preventDefault();
+    event.stopPropagation();
+    const cmd = btn.getAttribute('data-copy-cmd') || BREW_INSTALL_CMD;
+    copyCommandText(cmd).then(ok => {
+      if (!ok) return;
+      const box = btn.closest('[data-brew-box]');
+      const prevTimer = copyTimers.get(btn);
+      if (prevTimer) clearTimeout(prevTimer);
+      btn.classList.add('is-copied');
+      if (box) box.classList.add('is-copied');
+      syncCopyButtonLocale(btn);
+      const timer = setTimeout(() => {
+        btn.classList.remove('is-copied');
+        if (box) box.classList.remove('is-copied');
+        syncCopyButtonLocale(btn);
+      }, 1800);
+      copyTimers.set(btn, timer);
+    });
+  }
+
+  document.addEventListener('click', event => {
+    const btn = event.target?.closest?.('[data-copy-cmd]');
+    if (!btn) return;
+    triggerCopyButton(btn, event);
+  });
 
   const ITEMS = [
     {
@@ -212,6 +278,36 @@
       linkMap.set(item.key, a);
       subMap.set(item.key, { el: sub, titleEl: titleLabel, recEl: rec, item, size: 0 });
     }
+    if (group === 'mac') {
+      const brewBox = document.createElement('div');
+      brewBox.className = 'nav-dl-brew';
+      brewBox.setAttribute('data-brew-box', '');
+
+      const brewHead = document.createElement('div');
+      brewHead.className = 'nav-dl-brew-head';
+      const brewTag = document.createElement('span');
+      brewTag.className = 'nav-dl-brew-tag';
+      brewTag.textContent = 'Homebrew';
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'nav-dl-brew-copy';
+      copyBtn.setAttribute('data-copy-cmd', BREW_INSTALL_CMD);
+      copyBtn.setAttribute('aria-label', isEn ? 'Copy Homebrew install command' : 'Homebrew 설치 명령어 복사');
+      copyBtn.innerHTML =
+        '<svg class="brew-icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
+        '<svg class="brew-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' +
+        `<span data-copy-label>${isEn ? 'Copy' : '복사'}</span>`;
+
+      brewHead.append(brewTag, copyBtn);
+
+      const brewCmd = document.createElement('code');
+      brewCmd.className = 'nav-dl-brew-cmd';
+      brewCmd.textContent = BREW_INSTALL_CMD;
+
+      brewBox.append(brewHead, brewCmd);
+      panel.appendChild(brewBox);
+    }
     tabPanels.set(group, panel);
   }
 
@@ -267,6 +363,7 @@
       info.el.textContent = sz ? `${baseSub} · ${sz} (${info.item.ext})` : `${baseSub} (${info.item.ext})`;
     }
     renderFooterLocale();
+    syncAllCopyButtonsLocale();
   }
 
   if (termsHref || (releasesHref && !isReleasesPage)) {
@@ -294,6 +391,7 @@
   });
 
   container.appendChild(menu);
+  syncAllCopyButtonsLocale();
   trigger.setAttribute('aria-haspopup', 'dialog');
   trigger.setAttribute('aria-controls', menu.id);
 
@@ -314,6 +412,11 @@
   });
 
   menu.addEventListener('click', event => {
+    const copyBtn = event.target.closest('[data-copy-cmd]');
+    if (copyBtn) {
+      triggerCopyButton(copyBtn, event);
+      return;
+    }
     const link = event.target.closest('a[href]');
     if (link) setOpen(false);
     else event.stopPropagation();

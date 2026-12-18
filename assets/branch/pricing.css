@@ -633,6 +633,100 @@
   transform: translateY(-1px);
 }
 
+.free-dl-brew {
+  margin-top: 2px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1px solid #e4e7f2;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.free-dl-brew:hover {
+  border-color: rgba(var(--violet-rgb), 0.32);
+}
+
+.free-dl-brew.is-copied {
+  border-color: var(--violet);
+  background: rgba(var(--violet-rgb), 0.04);
+}
+
+.free-dl-brew-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.free-dl-brew-tag {
+  font: 650 10.5px/1 var(--font);
+  letter-spacing: 0.1px;
+  color: var(--violet);
+}
+
+.free-dl-brew-cmd {
+  display: block;
+  font: 500 11.5px/1.35 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #2c3242;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  user-select: all;
+}
+
+.free-dl-brew-cmd::-webkit-scrollbar {
+  display: none;
+}
+
+.free-dl-brew-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid #dfe3ef;
+  border-radius: 6px;
+  background: #f7f8fc;
+  color: #4f5668;
+  font: 600 11px/1 var(--font);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s, border-color 0.14s, color 0.14s;
+}
+
+.free-dl-brew-copy:hover {
+  border-color: var(--violet);
+  background: var(--violet-soft);
+  color: var(--violet);
+}
+
+.free-dl-brew-copy svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+.free-dl-brew-copy .brew-icon-check {
+  display: none;
+}
+
+.free-dl-brew-copy.is-copied {
+  border-color: var(--violet);
+  background: var(--violet);
+  color: #fff;
+}
+
+.free-dl-brew-copy.is-copied .brew-icon-copy {
+  display: none;
+}
+
+.free-dl-brew-copy.is-copied .brew-icon-check {
+  display: block;
+}
+
 .free-dl-info {
   display: flex;
   flex-direction: column;
