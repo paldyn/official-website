@@ -79,8 +79,8 @@
       subEn: 'Debian-based package',
       ext: '.deb',
       chips: [
-        { key: 'linux-x64-deb', arch: 'x64', label: 'x64', counter: false, fallbackUrl: 'https://github.com/paldyn/QueryBase-releases/releases/latest/download/QueryBase-linux-amd64.deb' },
-        { key: 'linux-arm64-deb', arch: 'arm64', label: 'ARM64', counter: false, fallbackUrl: 'https://github.com/paldyn/QueryBase-releases/releases/latest/download/QueryBase-linux-arm64.deb' },
+        { key: 'linux-x64-deb', arch: 'x64', label: 'x64', counter: true, fallbackUrl: counterDownloadUrl('linux-x64-deb') },
+        { key: 'linux-arm64-deb', arch: 'arm64', label: 'ARM64', counter: true, fallbackUrl: counterDownloadUrl('linux-arm64-deb') },
       ],
     },
     {
@@ -93,8 +93,8 @@
       subEn: 'RPM-based package',
       ext: '.rpm',
       chips: [
-        { key: 'linux-x64-rpm', arch: 'x64', label: 'x64', counter: false, fallbackUrl: 'https://github.com/paldyn/QueryBase-releases/releases/latest/download/QueryBase-linux-x86_64.rpm' },
-        { key: 'linux-arm64-rpm', arch: 'arm64', label: 'ARM64', counter: false, fallbackUrl: 'https://github.com/paldyn/QueryBase-releases/releases/latest/download/QueryBase-linux-aarch64.rpm' },
+        { key: 'linux-x64-rpm', arch: 'x64', label: 'x64', counter: true, fallbackUrl: counterDownloadUrl('linux-x64-rpm') },
+        { key: 'linux-arm64-rpm', arch: 'arm64', label: 'ARM64', counter: true, fallbackUrl: counterDownloadUrl('linux-arm64-rpm') },
       ],
     },
     {
@@ -121,8 +121,8 @@
       subEn: 'Extract & run · no root needed',
       ext: '.tar.gz',
       chips: [
-        { key: 'linux-x64-tar', arch: 'x64', label: 'x64', counter: false, fallbackUrl: 'https://github.com/paldyn/QueryBase-releases/releases/latest/download/QueryBase-linux-x64.tar.gz' },
-        { key: 'linux-arm64-tar', arch: 'arm64', label: 'ARM64', counter: false, fallbackUrl: 'https://github.com/paldyn/QueryBase-releases/releases/latest/download/QueryBase-linux-arm64.tar.gz' },
+        { key: 'linux-x64-tar', arch: 'x64', label: 'x64', counter: true, fallbackUrl: counterDownloadUrl('linux-x64-tar') },
+        { key: 'linux-arm64-tar', arch: 'arm64', label: 'ARM64', counter: true, fallbackUrl: counterDownloadUrl('linux-arm64-tar') },
       ],
     },
   ];

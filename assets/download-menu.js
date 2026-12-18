@@ -147,7 +147,9 @@
         const key = chip.getAttribute('data-linux-asset') || '';
         const entry = downloads[key];
         if (entry?.url) {
-          chip.href = entry.url;
+          if (!chip.href.includes('querybase-download-counter.')) {
+            chip.href = entry.url;
+          }
           chip.hidden = false;
           visibleCount += 1;
         } else {

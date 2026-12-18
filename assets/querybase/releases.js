@@ -15,12 +15,12 @@
     { key: 'windows-arm64', os: 'windows', counter: true, title: 'Windows ARM64', sub: 'Windows 10·11 · ARM PC', ext: '.exe', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-win-arm64\.exe$/ },
     { key: 'linux-x64', os: 'linux', counter: true, title: 'Linux x64', sub: 'Linux · x86_64 AppImage', ext: '.AppImage', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-x86_64\.AppImage$/ },
     { key: 'linux-arm64', os: 'linux', counter: true, title: 'Linux ARM64', sub: 'Linux · ARM64 AppImage', ext: '.AppImage', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-arm64\.AppImage$/ },
-    { key: 'linux-x64-deb', os: 'linux', counter: false, title: 'Ubuntu · Debian x64', sub: 'Linux · amd64 패키지', ext: '.deb', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-amd64\.deb$/ },
-    { key: 'linux-arm64-deb', os: 'linux', counter: false, title: 'Ubuntu · Debian ARM64', sub: 'Linux · arm64 패키지', ext: '.deb', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-arm64\.deb$/ },
-    { key: 'linux-x64-rpm', os: 'linux', counter: false, title: 'Fedora · RHEL x64', sub: 'Linux · x86_64 패키지', ext: '.rpm', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-x86_64\.rpm$/ },
-    { key: 'linux-arm64-rpm', os: 'linux', counter: false, title: 'Fedora · RHEL ARM64', sub: 'Linux · aarch64 패키지', ext: '.rpm', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-aarch64\.rpm$/ },
-    { key: 'linux-x64-tar', os: 'linux', counter: false, title: 'Linux x64 포터블', sub: 'Linux · x64 압축 파일', ext: '.tar.gz', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-x64\.tar\.gz$/ },
-    { key: 'linux-arm64-tar', os: 'linux', counter: false, title: 'Linux ARM64 포터블', sub: 'Linux · ARM64 압축 파일', ext: '.tar.gz', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-arm64\.tar\.gz$/ },
+    { key: 'linux-x64-deb', os: 'linux', counter: true, title: 'Ubuntu · Debian x64', sub: 'Linux · amd64 패키지', ext: '.deb', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-amd64\.deb$/ },
+    { key: 'linux-arm64-deb', os: 'linux', counter: true, title: 'Ubuntu · Debian ARM64', sub: 'Linux · arm64 패키지', ext: '.deb', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-arm64\.deb$/ },
+    { key: 'linux-x64-rpm', os: 'linux', counter: true, title: 'Fedora · RHEL x64', sub: 'Linux · x86_64 패키지', ext: '.rpm', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-x86_64\.rpm$/ },
+    { key: 'linux-arm64-rpm', os: 'linux', counter: true, title: 'Fedora · RHEL ARM64', sub: 'Linux · aarch64 패키지', ext: '.rpm', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-aarch64\.rpm$/ },
+    { key: 'linux-x64-tar', os: 'linux', counter: true, title: 'Linux x64 포터블', sub: 'Linux · x64 압축 파일', ext: '.tar.gz', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-x64\.tar\.gz$/ },
+    { key: 'linux-arm64-tar', os: 'linux', counter: true, title: 'Linux ARM64 포터블', sub: 'Linux · ARM64 압축 파일', ext: '.tar.gz', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-arm64\.tar\.gz$/ },
   ];
 
   const els = {
