@@ -64,6 +64,30 @@
       pick: /^QueryBase-.+-win-arm64\.exe$/,
       exact: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-win-arm64\.exe$/,
     },
+    {
+      group: 'linux',
+      key: 'linux-x64',
+      arch: 'x64',
+      titleKo: '64비트 (x86_64)',
+      titleEn: '64-bit (x86_64)',
+      subKo: 'Linux · Intel / AMD',
+      subEn: 'Linux · Intel / AMD',
+      ext: '.AppImage',
+      pick: /^QueryBase-.+-linux-x86_64\.AppImage$/,
+      exact: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-x86_64\.AppImage$/,
+    },
+    {
+      group: 'linux',
+      key: 'linux-arm64',
+      arch: 'arm64',
+      titleKo: 'ARM64 (64비트)',
+      titleEn: 'ARM64 (64-bit)',
+      subKo: 'Linux · ARM64',
+      subEn: 'Linux · ARM64',
+      ext: '.AppImage',
+      pick: /^QueryBase-.+-linux-arm64\.AppImage$/,
+      exact: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-arm64\.AppImage$/,
+    },
   ];
 
   function detectInitialOs() {
@@ -76,7 +100,8 @@
     const mobile = hints?.mobile === true || /Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(ua)
       || (mac && navigator.maxTouchPoints > 1);
     const windows = /^Win/i.test(platform) || (!platform && /Windows NT/i.test(ua));
-    const os = mobile ? 'other' : windows ? 'windows' : mac ? 'mac' : 'other';
+    const linux = !mobile && (/^Linux/i.test(platform) || (!platform && /\bLinux\b/i.test(ua)));
+    const os = mobile ? 'other' : windows ? 'windows' : mac ? 'mac' : linux ? 'linux' : 'other';
     document.documentElement.dataset.downloadOs = os;
     return os;
   }
@@ -100,6 +125,14 @@
       svg.setAttribute('fill', 'currentColor');
       svg.setAttribute('class', 'nav-dl-os-icon');
       path.setAttribute('d', 'M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z');
+    } else if (kind === 'linux') {
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '2');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      svg.setAttribute('class', 'nav-dl-os-icon');
+      path.setAttribute('d', 'M4 17l6-6-6-6M12 19h8');
     } else {
       svg.setAttribute('fill', 'none');
       svg.setAttribute('stroke', 'currentColor');
@@ -114,7 +147,7 @@
   }
 
   const detectedOs = detectInitialOs();
-  let activeTab = detectedOs === 'windows' ? 'windows' : 'mac';
+  let activeTab = detectedOs === 'windows' ? 'windows' : detectedOs === 'linux' ? 'linux' : 'mac';
 
   // Build Segmented-Tab Dropdown Menu DOM
   const menu = document.createElement('div');
@@ -146,14 +179,16 @@
   const linkMap = new Map();
   const subMap = new Map();
 
-  for (const group of ['mac', 'windows']) {
+  const OS_GROUPS = ['mac', 'windows', 'linux'];
+  const OS_LABELS = { mac: 'macOS', windows: 'Windows', linux: 'Linux' };
+  for (const group of OS_GROUPS) {
     const tabBtn = document.createElement('button');
     tabBtn.type = 'button';
     tabBtn.className = 'nav-dl-tab';
     tabBtn.setAttribute('role', 'tab');
     tabBtn.id = `nav-dl-tab-${group}`;
     tabBtn.setAttribute('aria-controls', `nav-dl-panel-${group}`);
-    tabBtn.append(createSvg(group), document.createTextNode(group === 'mac' ? 'macOS' : 'Windows'));
+    tabBtn.append(createSvg(group), document.createTextNode(OS_LABELS[group]));
     tabBtn.addEventListener('click', event => {
       event.stopPropagation();
       selectTab(group);
@@ -161,7 +196,8 @@
     tabBtn.addEventListener('keydown', event => {
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
-        const next = group === 'mac' ? 'windows' : 'mac';
+        const idx = OS_GROUPS.indexOf(group);
+        const next = OS_GROUPS[(idx + (event.key === 'ArrowRight' ? 1 : OS_GROUPS.length - 1)) % OS_GROUPS.length];
         selectTab(next);
         tabButtons.get(next)?.focus();
       }
@@ -338,7 +374,7 @@
   });
 
   // High-entropy CPU arch detection
-  if ((detectedOs === 'mac' || detectedOs === 'windows') && !document.documentElement.dataset.downloadArch && navigator.userAgentData?.getHighEntropyValues) {
+  if ((detectedOs === 'mac' || detectedOs === 'windows' || detectedOs === 'linux') && !document.documentElement.dataset.downloadArch && navigator.userAgentData?.getHighEntropyValues) {
     navigator.userAgentData.getHighEntropyValues(['architecture', 'bitness'])
       .then(info => {
         const arch = String(info?.architecture || '').toLowerCase();

@@ -67,7 +67,7 @@
   // (Safari·Firefox는 개인정보 보호상 MacIntel 등으로 고정되어 OS 단위로만 기본 추천이 적용된다.)
   const root = document.documentElement;
   const os = root.dataset.downloadOs;
-  if ((os === 'mac' || os === 'windows') && navigator.userAgentData?.getHighEntropyValues) {
+  if ((os === 'mac' || os === 'windows' || os === 'linux') && navigator.userAgentData?.getHighEntropyValues) {
     navigator.userAgentData.getHighEntropyValues(['architecture', 'bitness'])
       .then((info) => {
         const arch = String(info?.architecture || '').toLowerCase();

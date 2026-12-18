@@ -41,13 +41,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .nav-download{position:relative;display:inline-flex;align-items:center}
 .nav-download.is-open .nav-release{background:var(--app-teal-hover);border-color:var(--app-teal-hover);color:var(--app-teal-ink);box-shadow:0 5px 14px rgba(var(--app-teal-rgb),.24)}
 .nav-download.is-open .nav-release-chevron{transform:rotate(180deg)}
-.nav-dl-menu{position:absolute;top:calc(100% + 10px);right:0;z-index:60;width:332px;max-width:calc(100vw - 24px);padding:12px;background:#fff;border:1px solid #d5e2e0;border-radius:14px;box-shadow:0 22px 48px -18px rgba(23,35,38,.24),0 4px 14px rgba(23,35,38,.05);color:var(--ink);text-align:left}
+.nav-dl-menu{position:absolute;top:calc(100% + 10px);right:0;z-index:60;width:356px;max-width:calc(100vw - 24px);padding:12px;background:#fff;border:1px solid #d5e2e0;border-radius:14px;box-shadow:0 22px 48px -18px rgba(23,35,38,.24),0 4px 14px rgba(23,35,38,.05);color:var(--ink);text-align:left}
 .nav-dl-menu[hidden]{display:none}
 .nav-dl-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px 10px}
 .nav-dl-head-title{font-size:12px;font-weight:700;color:var(--ink)}
 .nav-dl-version{font:700 11.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--app-teal-text)}
 .nav-dl-version[hidden]{display:none}
-.nav-dl-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;border-radius:9px;background:#edf4f2;margin-bottom:10px}
+.nav-dl-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:3px;border-radius:9px;background:#edf4f2;margin-bottom:10px}
 .nav-dl-tab{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;border:0;border-radius:7px;background:transparent;color:#56696d;font:600 12.5px/1 var(--font);cursor:pointer;transition:background-color .15s,color .15s,box-shadow .15s}
 .nav-dl-tab:hover{color:var(--ink)}
 .nav-dl-tab.is-active{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(23,35,38,.08)}
@@ -66,20 +66,28 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .nav-dl-card:hover .nav-dl-card-action{background:var(--app-teal);color:#fff}
 [data-download-os="mac"]:not([data-download-arch="x64"]) .nav-dl-card--mac[data-arch="arm64"],
 [data-download-os="windows"]:not([data-download-arch="arm64"]) .nav-dl-card--windows[data-arch="x64"],
+[data-download-os="linux"]:not([data-download-arch="arm64"]) .nav-dl-card--linux[data-arch="x64"],
 [data-download-os="mac"][data-download-arch="x64"] .nav-dl-card--mac[data-arch="x64"],
-[data-download-os="windows"][data-download-arch="arm64"] .nav-dl-card--windows[data-arch="arm64"]{border-color:var(--teal-line);background:rgba(var(--app-teal-rgb),.05)}
+[data-download-os="windows"][data-download-arch="arm64"] .nav-dl-card--windows[data-arch="arm64"],
+[data-download-os="linux"][data-download-arch="arm64"] .nav-dl-card--linux[data-arch="arm64"]{border-color:var(--teal-line);background:rgba(var(--app-teal-rgb),.05)}
 [data-download-os="mac"]:not([data-download-arch="x64"]) .nav-dl-card--mac[data-arch="arm64"]:hover,
 [data-download-os="windows"]:not([data-download-arch="arm64"]) .nav-dl-card--windows[data-arch="x64"]:hover,
+[data-download-os="linux"]:not([data-download-arch="arm64"]) .nav-dl-card--linux[data-arch="x64"]:hover,
 [data-download-os="mac"][data-download-arch="x64"] .nav-dl-card--mac[data-arch="x64"]:hover,
-[data-download-os="windows"][data-download-arch="arm64"] .nav-dl-card--windows[data-arch="arm64"]:hover{border-color:var(--app-teal);background:rgba(var(--app-teal-rgb),.12);box-shadow:0 6px 18px -11px rgba(var(--app-teal-rgb),.55)}
+[data-download-os="windows"][data-download-arch="arm64"] .nav-dl-card--windows[data-arch="arm64"]:hover,
+[data-download-os="linux"][data-download-arch="arm64"] .nav-dl-card--linux[data-arch="arm64"]:hover{border-color:var(--app-teal);background:rgba(var(--app-teal-rgb),.12);box-shadow:0 6px 18px -11px rgba(var(--app-teal-rgb),.55)}
 [data-download-os="mac"]:not([data-download-arch="x64"]) .nav-dl-card--mac[data-arch="arm64"] .nav-dl-rec,
 [data-download-os="windows"]:not([data-download-arch="arm64"]) .nav-dl-card--windows[data-arch="x64"] .nav-dl-rec,
+[data-download-os="linux"]:not([data-download-arch="arm64"]) .nav-dl-card--linux[data-arch="x64"] .nav-dl-rec,
 [data-download-os="mac"][data-download-arch="x64"] .nav-dl-card--mac[data-arch="x64"] .nav-dl-rec,
-[data-download-os="windows"][data-download-arch="arm64"] .nav-dl-card--windows[data-arch="arm64"] .nav-dl-rec{display:inline-flex}
+[data-download-os="windows"][data-download-arch="arm64"] .nav-dl-card--windows[data-arch="arm64"] .nav-dl-rec,
+[data-download-os="linux"][data-download-arch="arm64"] .nav-dl-card--linux[data-arch="arm64"] .nav-dl-rec{display:inline-flex}
 [data-download-os="mac"]:not([data-download-arch="x64"]) .nav-dl-card--mac[data-arch="arm64"] .nav-dl-card-action,
 [data-download-os="windows"]:not([data-download-arch="arm64"]) .nav-dl-card--windows[data-arch="x64"] .nav-dl-card-action,
+[data-download-os="linux"]:not([data-download-arch="arm64"]) .nav-dl-card--linux[data-arch="x64"] .nav-dl-card-action,
 [data-download-os="mac"][data-download-arch="x64"] .nav-dl-card--mac[data-arch="x64"] .nav-dl-card-action,
-[data-download-os="windows"][data-download-arch="arm64"] .nav-dl-card--windows[data-arch="arm64"] .nav-dl-card-action{background:var(--app-teal);color:#fff}
+[data-download-os="windows"][data-download-arch="arm64"] .nav-dl-card--windows[data-arch="arm64"] .nav-dl-card-action,
+[data-download-os="linux"][data-download-arch="arm64"] .nav-dl-card--linux[data-arch="arm64"] .nav-dl-card-action{background:var(--app-teal);color:#fff}
 [data-download-os="mac"]:not([data-download-arch="x64"]) .nav-dl-card--mac[data-arch="arm64"]:hover .nav-dl-card-action,
 [data-download-os="windows"]:not([data-download-arch="arm64"]) .nav-dl-card--windows[data-arch="x64"]:hover .nav-dl-card-action,
 [data-download-os="mac"][data-download-arch="x64"] .nav-dl-card--mac[data-arch="x64"]:hover .nav-dl-card-action,
@@ -173,8 +181,8 @@ h2{font-size:clamp(28px,3.3vw,41px);line-height:1.3;font-weight:650;letter-spaci
 .release-copy>p:last-child{margin-top:19px;font-size:14px;line-height:1.85;color:var(--muted)}
 /* 설치 버튼. 접속한 OS의 버튼만 민트로 채운다(head 의 download-platform 이 정한다).
    auto-fit 이라 자리가 모자라면 두 버튼이 알아서 한 줄씩 떨어진다. */
-.hero-downloads{max-width:536px;margin:30px auto 0;scroll-margin-top:28px}
-.os-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.hero-downloads{max-width:840px;margin:30px auto 0;scroll-margin-top:28px}
+.os-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(256px,1fr));gap:12px}
 .os-split{position:relative;display:flex;align-items:stretch;min-height:60px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:9px;transition:background-color .2s,border-color .2s}
 .os-split:hover{border-color:var(--app-teal)}
 .os-split.is-open{z-index:20}
@@ -190,11 +198,11 @@ h2{font-size:clamp(28px,3.3vw,41px);line-height:1.3;font-weight:650;letter-spaci
 .os-chevron{width:15px;height:15px;transition:transform .18s}
 .os-split-toggle[aria-expanded="true"] .os-chevron{transform:rotate(180deg)}
 .download-button:focus-visible,.os-split-toggle:focus-visible,.arch-item:focus-visible{outline-offset:2px}
-[data-download-os="mac"] .os-mac,[data-download-os="windows"] .os-windows{background:var(--app-teal);border-color:var(--app-teal);color:var(--app-teal-ink);box-shadow:0 5px 15px rgba(var(--app-teal-rgb),.16)}
-[data-download-os="mac"] .os-mac:hover,[data-download-os="windows"] .os-windows:hover{border-color:#00a99b}
-[data-download-os="mac"] .os-mac .download-button:hover,[data-download-os="windows"] .os-windows .download-button:hover,[data-download-os="mac"] .os-mac .os-split-toggle:hover,[data-download-os="windows"] .os-windows .os-split-toggle:hover{background:rgba(6,28,26,.08)}
-[data-download-os="mac"] .os-mac small,[data-download-os="windows"] .os-windows small{color:var(--app-teal-ink);opacity:.92}
-[data-download-os="mac"] .os-mac .os-split-toggle,[data-download-os="windows"] .os-windows .os-split-toggle{border-left-color:rgba(6,28,26,.18);color:var(--app-teal-ink)}
+[data-download-os="mac"] .os-mac,[data-download-os="windows"] .os-windows,[data-download-os="linux"] .os-linux{background:var(--app-teal);border-color:var(--app-teal);color:var(--app-teal-ink);box-shadow:0 5px 15px rgba(var(--app-teal-rgb),.16)}
+[data-download-os="mac"] .os-mac:hover,[data-download-os="windows"] .os-windows:hover,[data-download-os="linux"] .os-linux:hover{border-color:#00a99b}
+[data-download-os="mac"] .os-mac .download-button:hover,[data-download-os="windows"] .os-windows .download-button:hover,[data-download-os="linux"] .os-linux .download-button:hover,[data-download-os="mac"] .os-mac .os-split-toggle:hover,[data-download-os="windows"] .os-windows .os-split-toggle:hover,[data-download-os="linux"] .os-linux .os-split-toggle:hover{background:rgba(6,28,26,.08)}
+[data-download-os="mac"] .os-mac small,[data-download-os="windows"] .os-windows small,[data-download-os="linux"] .os-linux small{color:var(--app-teal-ink);opacity:.92}
+[data-download-os="mac"] .os-mac .os-split-toggle,[data-download-os="windows"] .os-windows .os-split-toggle,[data-download-os="linux"] .os-linux .os-split-toggle{border-left-color:rgba(6,28,26,.18);color:var(--app-teal-ink)}
 .arch-menu{position:absolute;top:calc(100% + 8px);left:-1px;right:-1px;z-index:30;padding:6px;background:#fff;border:1px solid var(--line);border-radius:9px;box-shadow:0 16px 34px -12px rgba(23,35,38,.18),0 4px 10px rgba(0,0,0,.04);color:var(--ink);text-align:left}
 .arch-menu[hidden]{display:none}
 .arch-menu-head{padding:6px 10px 7px;margin-bottom:4px;border-bottom:1px solid #eef4f2;font-size:10.5px;font-weight:650;color:var(--muted)}
@@ -208,7 +216,9 @@ h2{font-size:clamp(28px,3.3vw,41px);line-height:1.3;font-weight:650;letter-spaci
 [data-download-os="mac"]:not([data-download-arch="x64"]) .os-mac [data-arch="arm64"] .arch-badge--rec,
 [data-download-os="mac"][data-download-arch="x64"] .os-mac [data-arch="x64"] .arch-badge--rec,
 [data-download-os="windows"]:not([data-download-arch="arm64"]) .os-windows [data-arch="x64"] .arch-badge--rec,
-[data-download-os="windows"][data-download-arch="arm64"] .os-windows [data-arch="arm64"] .arch-badge--rec{display:inline-flex}
+[data-download-os="windows"][data-download-arch="arm64"] .os-windows [data-arch="arm64"] .arch-badge--rec,
+[data-download-os="linux"]:not([data-download-arch="arm64"]) .os-linux [data-arch="x64"] .arch-badge--rec,
+[data-download-os="linux"][data-download-arch="arm64"] .os-linux [data-arch="arm64"] .arch-badge--rec{display:inline-flex}
 .arch-ext{font:500 11px/1 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);flex:none}
 .hero-arch-hint{margin-top:11px;color:var(--muted);font-size:11px;line-height:1.65}
 .hero-arch-hint a{color:#007a70;text-decoration:underline;text-underline-offset:2px}

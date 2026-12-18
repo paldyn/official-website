@@ -3,7 +3,7 @@
 
   const COUNTER_ORIGIN = 'https://querybase-download-counter.dev21mo-508.workers.dev';
   const FALLBACK_RELEASES_URL = 'https://github.com/paldyn/QueryBase-releases/releases/latest';
-  const VALID_PLATFORMS = new Set(['mac-arm64', 'mac-x64', 'windows-x64', 'windows-arm64']);
+  const VALID_PLATFORMS = new Set(['mac-arm64', 'mac-x64', 'windows-x64', 'windows-arm64', 'linux-x64', 'linux-arm64']);
 
   function buildDownloadUrl(platform, source) {
     const key = String(platform || '').toLowerCase();

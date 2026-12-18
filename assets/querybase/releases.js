@@ -13,6 +13,8 @@
     { key: 'mac-x64', os: 'mac', title: 'Mac Intel', sub: 'macOS 13+ · x86_64 Mac', ext: '.dmg', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-mac-x64\.dmg$/ },
     { key: 'windows-x64', os: 'windows', title: 'Windows x64', sub: 'Windows 10·11 · Intel / AMD', ext: '.exe', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-win-x64\.exe$/ },
     { key: 'windows-arm64', os: 'windows', title: 'Windows ARM64', sub: 'Windows 10·11 · ARM PC', ext: '.exe', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-win-arm64\.exe$/ },
+    { key: 'linux-x64', os: 'linux', title: 'Linux x64', sub: 'Linux · x86_64 AppImage', ext: '.AppImage', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-x86_64\.AppImage$/ },
+    { key: 'linux-arm64', os: 'linux', title: 'Linux ARM64', sub: 'Linux · ARM64 AppImage', ext: '.AppImage', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-arm64\.AppImage$/ },
   ];
 
   const els = {
@@ -683,11 +685,11 @@
     const metaParts = [];
     if (rel.publishedAt) metaParts.push(`배포일 ${formatKoreanDate(rel.publishedAt)}`);
     const availPlatforms = PLATFORM_SPECS.filter(spec => rel.downloads[spec.key]);
-    const hasMac = availPlatforms.some(p => p.os === 'mac');
-    const hasWin = availPlatforms.some(p => p.os === 'windows');
-    if (hasMac && hasWin) metaParts.push('macOS · Windows');
-    else if (hasMac) metaParts.push('macOS');
-    else if (hasWin) metaParts.push('Windows');
+    const osLabels = [];
+    if (availPlatforms.some(p => p.os === 'mac')) osLabels.push('macOS');
+    if (availPlatforms.some(p => p.os === 'windows')) osLabels.push('Windows');
+    if (availPlatforms.some(p => p.os === 'linux')) osLabels.push('Linux');
+    if (osLabels.length) metaParts.push(osLabels.join(' · '));
     metaParts.forEach((part, idx) => {
       if (idx > 0) {
         const dot = document.createElement('span');
