@@ -12,6 +12,12 @@
     { key: 'mac-x64', os: 'mac', title: 'Mac Intel', sub: 'macOS 11+ · Intel 칩', ext: '.dmg', re: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_x64\.dmg$/ },
     { key: 'windows-x64', os: 'windows', title: 'Windows x64', sub: 'Windows 10·11 · Intel / AMD', ext: '.exe', re: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_x64-setup\.exe$/ },
     { key: 'windows-arm64', os: 'windows', title: 'Windows ARM64', sub: 'Windows 11 · Arm 기반 PC', ext: '.exe', re: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_arm64-setup\.exe$/ },
+    { key: 'linux-x64', os: 'linux', title: 'Linux x64', sub: 'Linux · x86_64 AppImage', ext: '.AppImage', re: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_amd64\.AppImage$/ },
+    { key: 'linux-arm64', os: 'linux', title: 'Linux ARM64', sub: 'Linux · ARM64 AppImage', ext: '.AppImage', re: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_aarch64\.AppImage$/ },
+    { key: 'linux-x64-deb', os: 'linux', title: 'Linux x64', sub: 'Ubuntu · Debian x64', ext: '.deb', re: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_amd64\.deb$/ },
+    { key: 'linux-arm64-deb', os: 'linux', title: 'Linux ARM64', sub: 'Ubuntu · Debian ARM64', ext: '.deb', re: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_arm64\.deb$/ },
+    { key: 'linux-x64-rpm', os: 'linux', title: 'Linux x64', sub: 'Fedora · RHEL x64', ext: '.rpm', re: /^Branch-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-1\.x86_64\.rpm$/ },
+    { key: 'linux-arm64-rpm', os: 'linux', title: 'Linux ARM64', sub: 'Fedora · RHEL ARM64', ext: '.rpm', re: /^Branch-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-1\.aarch64\.rpm$/ },
   ];
 
   const els = {
@@ -619,9 +625,12 @@
     const availPlatforms = PLATFORM_SPECS.filter(spec => rel.downloads[spec.key]);
     const hasMac = availPlatforms.some(p => p.os === 'mac');
     const hasWin = availPlatforms.some(p => p.os === 'windows');
-    if (hasMac && hasWin) metaParts.push('macOS · Windows');
-    else if (hasMac) metaParts.push('macOS');
-    else if (hasWin) metaParts.push('Windows');
+    const hasLinux = availPlatforms.some(p => p.os === 'linux');
+    const osLabels = [];
+    if (hasMac) osLabels.push('macOS');
+    if (hasWin) osLabels.push('Windows');
+    if (hasLinux) osLabels.push('Linux');
+    if (osLabels.length) metaParts.push(osLabels.join(' · '));
     metaParts.forEach((part, idx) => {
       if (idx > 0) {
         const dot = document.createElement('span');

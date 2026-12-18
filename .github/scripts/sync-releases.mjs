@@ -21,6 +21,12 @@ const PRODUCTS = [
       { key: 'mac-x64', re: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_x64\.dmg$/ },
       { key: 'windows-x64', re: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_x64-setup\.exe$/ },
       { key: 'windows-arm64', re: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_arm64-setup\.exe$/ },
+      { key: 'linux-x64', re: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_amd64\.AppImage$/ },
+      { key: 'linux-arm64', re: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_aarch64\.AppImage$/ },
+      { key: 'linux-x64-deb', re: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_amd64\.deb$/ },
+      { key: 'linux-arm64-deb', re: /^Branch_(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)_arm64\.deb$/ },
+      { key: 'linux-x64-rpm', re: /^Branch-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-1\.x86_64\.rpm$/ },
+      { key: 'linux-arm64-rpm', re: /^Branch-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-1\.aarch64\.rpm$/ },
     ],
   },
   {

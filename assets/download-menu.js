@@ -36,8 +36,11 @@
     });
   });
 
-  document.querySelectorAll('[data-arch-open]').forEach((trigger) => {
-    trigger.addEventListener('click', (event) => {
+  // Single delegated document click handler so [data-arch-open] triggers keep working
+  // after i18n innerHTML updates without being immediately closed by an outside-click listener.
+  document.addEventListener('click', (event) => {
+    const trigger = event.target?.closest?.('[data-arch-open]');
+    if (trigger) {
       event.preventDefault();
       event.stopPropagation();
       const targetPicker = document.querySelector(`[data-arch-picker="${trigger.dataset.archOpen}"]`);
@@ -46,10 +49,8 @@
       setMenuOpen(targetPicker, true);
       const firstItem = targetPicker.querySelector('[data-arch-menu] a[href]');
       if (firstItem) firstItem.focus();
-    });
-  });
-
-  document.addEventListener('click', (event) => {
+      return;
+    }
     if (!event.target.closest('[data-arch-picker]')) closeAll(null);
   });
 
