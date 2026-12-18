@@ -63,8 +63,8 @@
       wf2Tag2: '커밋 분할 · 브랜치 메모',
       wf2Tag3: '스마트 커밋',
       wf3Title: '커밋의 맥락과 흐름이 보이도록.',
-      wf3Body: '4가지 스타일의 커밋 그래프와 드래그 앤 드롭 리베이스, 레포 전역 코드 검색(git grep), 비교 화면 파일 바로 가져오기로 이력을 깊이 탐색하세요. 3탭 레포 통계와 팀 리포트 내보내기, 릴리즈 노트 생성기, 호스팅 릴리즈 발행까지 한 화면에서 이어집니다.',
-      wf3Tag1: '커밋 그래프 · 코드 검색',
+      wf3Body: '4가지 스타일의 커밋 그래프와 드래그 앤 드롭 리베이스, 레포 전역 코드 검색(git grep), 삭제된 파일 추적과 동명 파일 안전 복원으로 이력을 깊이 탐색하세요. 3탭 레포 통계와 팀 리포트 내보내기, 릴리즈 노트 생성기, 호스팅 릴리즈 발행까지 한 화면에서 이어집니다.',
+      wf3Tag1: '커밋 그래프 · 파일 추적',
       wf3Tag2: '3탭 레포 통계 · 리포트',
       wf3Tag3: '호스팅 릴리즈',
 
@@ -82,7 +82,7 @@
       det2Title: '원클릭 루틴 자동화와 팀 표준화',
       det2Body: '로컬·원격 브랜치 흐름과 실제 업스트림을 한눈에 보여주는 3단 시각화 편집기로 Git 작업, 로컬 셸 명령, PR 생성과 Drone · GitLab · Actions CI 실행을 원클릭 루틴과 단축키(⌥⌘1~9)로 자동화하세요. 팀에서는 버튼 하나로 공용 루틴과 커밋 안전 정책을 저장소(.branch/)에 공유하고, 팀 통계 리포트(.md · .csv)·인앱 퀵 터미널·설정 백업까지 한곳에서 이어갈 수 있어요.',
       det3Title: '나에게 맞는 화면과 UI 스타일',
-      det3Body: '한국어·영어, 라이트·다크·시스템 테마와 포인트 색상은 물론 기본·아일랜드·클래식(macOS·Windows) UI 스타일과 내장 오픈소스 글꼴을 고를 수 있어요.',
+      det3Body: '한국어·영어, 라이트·다크·시스템 테마와 포인트 색상은 물론 기본·아일랜드(플로팅 카드 도구 모음·알약형 컨트롤)·클래식(macOS·Windows) UI 스타일과 내장 오픈소스 글꼴을 고를 수 있어요.',
       det4Title: '앱 안에서 바로 연결되는 고객지원',
       det4Body: '궁금한 점이나 버그가 생기면 우측 하단 고객지원 버튼에서 로그인 없이 화면 캡처와 파일 첨부로 바로 1:1 문의를 보내세요. PALDYN 계정을 연결하면 별도의 독립 창에서 실시간 채팅형 내 문의함, 진행 상태 확인, 새 답변 도착 팝오버 알림까지 한 번에 이용할 수 있습니다.',
 
@@ -187,8 +187,8 @@
       wf2Tag2: 'Commit Split & Notes',
       wf2Tag3: 'Smart Commit',
       wf3Title: 'See the full context behind history.',
-      wf3Body: 'Explore history deeply with 4 commit graph styles, drag-and-drop rebase, global repo Code Search (git grep), and instant file restore from compare views. Flow straight into 3-tab repository statistics, team report exports, release note generation, and hosted releases.',
-      wf3Tag1: 'Commit Graph & Search',
+      wf3Body: 'Explore history deeply with 4 commit graph styles, drag-and-drop rebase, global repo Code Search (git grep), and deleted-file tracking with live same-name warnings before restore. Flow straight into 3-tab repository statistics, team report exports, release note generation, and hosted releases.',
+      wf3Tag1: 'Commit Graph & File Tracking',
       wf3Tag2: '3-Tab Stats & Reports',
       wf3Tag3: 'Hosted Releases',
 
@@ -206,7 +206,7 @@
       det2Title: 'One-click Routines & team standardization',
       det2Body: 'Build reusable sequences combining Git actions, shell steps, PR creation, and Drone/GitLab/Actions CI in a live visual flow map showing local/remote targets and real upstreams, launched via one-click shortcuts (⌥⌘1–9). Teams can share standard routines and commit safety guard policies directly through Git (.branch/), alongside team report exports (.md/.csv), Quick Terminal, and backup/transfer.',
       det3Title: 'Tailored themes & UI styles',
-      det3Body: 'Switch freely between Korean and English, light/dark/system themes, accent colors, bundled open-source fonts, and Default, Islands, or Classic UI styles on macOS and Windows.',
+      det3Body: 'Switch freely between Korean and English, light/dark/system themes, accent colors, bundled open-source fonts, and Default, Islands (floating card toolbar & pill controls), or Classic UI styles on macOS and Windows.',
       det4Title: 'Built-in 1:1 Support right inside the app',
       det4Body: 'Hit a question or bug? Send a private support ticket directly from the bottom-right Support button with screenshots and attachments — no login required. Connect your PALDYN account to track ticket status and real-time chat replies in a detached independent Support window with live reply alerts.',
 
