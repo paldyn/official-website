@@ -42,18 +42,23 @@
       linuxDownload: 'Linux 다운로드',
       linuxX64Label: 'Linux · x86_64 AppImage',
       linuxArmLabel: 'Linux · ARM64 AppImage',
-      linuxMenuHead: 'Linux AppImage 선택 (x86_64 · ARM64)',
-      linuxX64Title: '64비트 (x86_64)',
-      linuxX64Sub: 'Intel / AMD Linux PC',
-      linuxArmTitle: 'ARM64 (64비트)',
-      linuxArmSub: 'ARM64 Linux · Raspberry Pi 등',
+      linuxCliLabel: '터미널에서 한 줄 설치',
+      linuxCliHint: '앱 아이콘 · 메뉴 등록 · 자동 업데이트 포함 (sudo 불필요)',
+      linuxPkgHead: '직접 다운로드',
+      linuxDebSub: 'Debian 계열 배포판 패키지',
+      linuxRpmSub: 'RPM 계열 배포판 패키지',
+      linuxAppImageSub: '범용 Linux · 자동 업데이트 지원',
+      linuxTarTitle: '포터블 압축 파일',
+      linuxTarSub: '권한 없이 압축 해제 후 실행',
+      copyBtn: '복사',
+      copyCmdAria: '터미널 설치 명령어 복사',
       linuxX64Aria: 'Linux 다운로드, Linux x86_64 AppImage용 QueryBase',
       linuxArmAria: 'Linux 다운로드, Linux ARM64 AppImage용 QueryBase',
-      linuxToggleAria: 'Linux 다른 아키텍처 선택',
+      linuxToggleAria: 'Linux 설치 형식 및 아키텍처 선택',
 
       badgeRec: '권장',
-      heroArchHintHtml: '다른 칩을 쓰시나요? 각 버튼 오른쪽 <strong>▾</strong>에서 <a href="#qb-menu-mac" data-arch-open="mac">Intel Mac</a> · <a href="#qb-menu-windows" data-arch-open="windows">Windows ARM64</a> · <a href="#qb-menu-linux" data-arch-open="linux">Linux ARM64</a>용 파일을 선택할 수 있어요.',
-      heroWinNoteHtml: 'Windows에서 "Windows의 PC 보호" 창이 뜨면 <strong>추가 정보 → 실행</strong>을, Linux에서는 <code>chmod +x</code> 후 실행하세요.',
+      heroArchHintHtml: '다른 칩이나 설치 형식을 찾으시나요? 각 버튼 오른쪽 <strong>▾</strong>에서 <a href="#qb-menu-mac" data-arch-open="mac">Intel Mac</a> · <a href="#qb-menu-windows" data-arch-open="windows">Windows ARM64</a> · <a href="#qb-menu-linux" data-arch-open="linux">Linux 설치 옵션</a>을 선택할 수 있어요.',
+      heroWinNoteHtml: 'Windows에서 "Windows의 PC 보호" 창이 뜨면 <strong>추가 정보 → 실행</strong>을, Linux에서는 <strong>▾</strong> 메뉴의 한 줄 설치 명령이나 AppImage(<code>chmod +x</code>)를 사용하세요.',
       heroLegalHtml: `설치하거나 사용하면 <a href="${EULA_KO}" target="_blank" rel="noopener noreferrer">이용약관</a>에 동의하는 것으로 봅니다.`,
       heroStatus: 'Desktop app · macOS · Windows · Linux',
 
@@ -114,7 +119,7 @@
       startTitleHtml: '첫 연결부터,<br>첫 쿼리까지.',
       startDescHtml: '설치하고 데이터베이스를 연결하면 <br>바로 쿼리를 실행할 수 있어요.',
       step1Title: '앱 설치하기',
-      step1Body: 'Mac에서는 DMG를 열어 응용 프로그램 폴더로 옮기고, Windows에서는 설치 파일을 실행하세요. Linux에서는 내려받은 AppImage에 실행 권한(chmod +x)을 주어 바로 실행할 수 있어요.',
+      step1Body: 'Mac에서는 DMG를 열어 응용 프로그램 폴더로 옮기고, Windows에서는 설치 파일을 실행하세요. Linux에서는 터미널 한 줄 명령으로 앱 아이콘·메뉴까지 자동 설치하거나 AppImage에 실행 권한(chmod +x)을 주어 바로 실행할 수 있어요.',
       step2Title: '데이터베이스 연결하기',
       step2Body: 'SQLite부터 PostgreSQL · MySQL · MariaDB · Oracle(Thin·10g/11g JDBC) · SQL Server까지, 별도 드라이버 설치 없이 바로 연결하고 스키마·테이블·루틴·ERD를 탐색하세요.',
       step3Title: '첫 쿼리 실행하기',
@@ -132,7 +137,7 @@
       faq4Q: '문의나 버그 신고는 어떻게 하나요?',
       faq4AHtml: '앱 우측 하단의 고객지원 독립 창에서 로그인 없이 이메일과 화면 캡처·파일 첨부로 바로 문의를 보낼 수 있고, PALDYN 고객지원 계정을 연결하면 채팅형 내 문의함에서 4단계 진행 상태와 실시간 답변 알림(앱 내·OS 알림)까지 바로 확인할 수 있어요. 모든 1:1 문의와 첨부파일은 비공개로 보호되며, 공지사항·도움말·기능 제안은 <a href="https://support.paldyn.com/products/querybase" target="_blank" rel="noopener noreferrer">PALDYN 고객지원 포털</a>에서 로그인 없이도 열람할 수 있습니다.',
       faq5Q: '지금 다운로드할 수 있나요?',
-      faq5AHtml: '네, 위의 다운로드 버튼으로 최신 버전을 받을 수 있어요. Mac은 DMG를 열어 응용 프로그램 폴더로 옮기고, Windows는 설치 파일을 실행하세요(SmartScreen 경고가 나오면 추가 정보 → 실행). Linux는 내려받은 AppImage에 실행 권한(<code>chmod +x</code>)을 주어 실행하며 FUSE 없는 환경에서는 <code>APPIMAGE_EXTRACT_AND_RUN=1</code>을 사용할 수 있어요. Intel Mac·Windows ARM64·Linux ARM64용 파일은 각 버튼 오른쪽 <strong>▾</strong> 또는 <a href="releases/">릴리스 페이지</a>에서 받을 수 있어요.',
+      faq5AHtml: '네, 위의 다운로드 버튼으로 최신 버전을 받을 수 있어요. Mac은 DMG를 열어 응용 프로그램 폴더로 옮기고, Windows는 설치 파일을 실행하세요(SmartScreen 경고가 나오면 추가 정보 → 실행). Linux는 <code>curl -fsSL https://paldyn.com/querybase/install.sh | sh</code> 한 줄 명령으로 앱 메뉴·자동 업데이트까지 한 번에 설치하거나, 내려받은 AppImage에 실행 권한(<code>chmod +x</code>)을 주어 바로 실행할 수 있어요. Intel Mac·Windows ARM64·Linux 옵션은 각 버튼 오른쪽 <strong>▾</strong> 또는 <a href="releases/">릴리스 페이지</a>에서 선택할 수 있어요.',
 
       footerSupport: '고객지원',
       footerTerms: '이용약관',
@@ -173,18 +178,23 @@
       linuxDownload: 'Download for Linux',
       linuxX64Label: 'Linux · x86_64 AppImage',
       linuxArmLabel: 'Linux · ARM64 AppImage',
-      linuxMenuHead: 'Choose Linux AppImage (x86_64 · ARM64)',
-      linuxX64Title: '64-bit (x86_64)',
-      linuxX64Sub: 'Intel / AMD Linux PC',
-      linuxArmTitle: 'ARM64 (64-bit)',
-      linuxArmSub: 'ARM64 Linux & Raspberry Pi',
+      linuxCliLabel: 'Quick terminal install',
+      linuxCliHint: 'Adds app icon, menu entry & auto-updates (no sudo)',
+      linuxPkgHead: 'Direct downloads',
+      linuxDebSub: 'Debian-based package',
+      linuxRpmSub: 'RPM-based package',
+      linuxAppImageSub: 'Universal Linux · auto-updates',
+      linuxTarTitle: 'Portable Archive',
+      linuxTarSub: 'Extract & run · no root needed',
+      copyBtn: 'Copy',
+      copyCmdAria: 'Copy terminal install command',
       linuxX64Aria: 'Download QueryBase for Linux x86_64 AppImage',
       linuxArmAria: 'Download QueryBase for Linux ARM64 AppImage',
-      linuxToggleAria: 'Choose another Linux architecture',
+      linuxToggleAria: 'Choose Linux package format and architecture',
 
       badgeRec: 'Recommended',
-      heroArchHintHtml: 'Using another chip? Pick <a href="#qb-menu-mac" data-arch-open="mac">Intel Mac</a>, <a href="#qb-menu-windows" data-arch-open="windows">Windows ARM64</a>, or <a href="#qb-menu-linux" data-arch-open="linux">Linux ARM64</a> from the <strong>▾</strong> menu.',
-      heroWinNoteHtml: 'On Windows SmartScreen, click <strong>More info → Run anyway</strong>; on Linux, run <code>chmod +x</code> before launching the AppImage.',
+      heroArchHintHtml: 'Looking for another chip or format? Pick <a href="#qb-menu-mac" data-arch-open="mac">Intel Mac</a>, <a href="#qb-menu-windows" data-arch-open="windows">Windows ARM64</a>, or <a href="#qb-menu-linux" data-arch-open="linux">Linux options</a> from the <strong>▾</strong> menu.',
+      heroWinNoteHtml: 'On Windows SmartScreen, click <strong>More info → Run anyway</strong>; on Linux, use the one-line installer in the <strong>▾</strong> menu or make the AppImage executable (<code>chmod +x</code>).',
       heroLegalHtml: `By installing or using QueryBase, you agree to the <a href="${EULA_EN}" target="_blank" rel="noopener noreferrer">Terms of Use</a>.`,
       heroStatus: 'Desktop app · macOS · Windows · Linux',
 
@@ -245,7 +255,7 @@
       startTitleHtml: 'From first connection<br>to first query.',
       startDescHtml: 'Install the app, connect your database,<br>and run your first query in seconds.',
       step1Title: 'Install QueryBase',
-      step1Body: 'On Mac, open the DMG and drag QueryBase into Applications; on Windows, run the installer; on Linux, make the downloaded AppImage executable (chmod +x) and run it directly.',
+      step1Body: 'On Mac, open the DMG and drag QueryBase into Applications; on Windows, run the installer; on Linux, run the one-line terminal installer for automatic desktop integration or make the downloaded AppImage executable (chmod +x).',
       step2Title: 'Connect your database',
       step2Body: 'Connect to SQLite, PostgreSQL, MySQL, MariaDB, Oracle (Thin & 10g/11g JDBC), or SQL Server with zero driver setup and explore schemas, tables, routines, and ERDs right away.',
       step3Title: 'Run your first query',
@@ -263,7 +273,7 @@
       faq4Q: 'How do I ask a question or report a bug?',
       faq4AHtml: 'Open the standalone Support window from the bottom-right button to send a private inquiry with screenshots and attachments (no login required), or connect your PALDYN account to track 4-stage status and receive real-time in-app and OS desktop reply alerts in a chat inbox. Notices, docs, and feature requests are also available at the <a href="https://support.paldyn.com/products/querybase" target="_blank" rel="noopener noreferrer">PALDYN Support Portal</a>.',
       faq5Q: 'Can I download QueryBase right now?',
-      faq5AHtml: 'Yes, grab the latest build from the download buttons above. On Mac, open the DMG and move QueryBase to Applications; on Windows, run the installer (if SmartScreen appears because the Windows installer is unsigned, click More info → Run anyway); on Linux, mark the AppImage executable (<code>chmod +x</code>) and launch it directly (or use <code>APPIMAGE_EXTRACT_AND_RUN=1</code> without FUSE). Intel Mac, Windows ARM64, and Linux ARM64 builds are available in the <strong>▾</strong> menu or on the <a href="releases/">Releases page</a>.',
+      faq5AHtml: 'Yes, grab the latest build from the download buttons above. On Mac, open the DMG and move QueryBase to Applications; on Windows, run the installer (if SmartScreen appears because the Windows installer is unsigned, click More info → Run anyway); on Linux, run <code>curl -fsSL https://paldyn.com/querybase/install.sh | sh</code> to install with app icon, launcher entry, and auto-updates, or make the AppImage executable (<code>chmod +x</code>). Intel Mac, Windows ARM64, and Linux options are available in the <strong>▾</strong> menu or on the <a href="releases/">Releases page</a>.',
 
       footerSupport: 'Support',
       footerTerms: 'Terms of Use',
@@ -293,7 +303,7 @@
       'linux-arm64': { label: dict.linuxArmLabel, aria: dict.linuxArmAria },
     };
 
-    document.querySelectorAll('.arch-item[data-release-download]').forEach(item => {
+    document.querySelectorAll('[data-arch-menu] [data-release-download]').forEach(item => {
       const key = item.getAttribute('data-release-download');
       const meta = key ? archMeta[key] : null;
       if (!meta) return;
@@ -316,6 +326,9 @@
     if (winToggle) winToggle.setAttribute('aria-label', dict.winToggleAria);
     const linuxToggle = document.querySelector('[data-arch-picker="linux"] [data-arch-toggle]');
     if (linuxToggle) linuxToggle.setAttribute('aria-label', dict.linuxToggleAria);
+    document.querySelectorAll('[data-copy-cmd]').forEach(btn => {
+      btn.setAttribute('aria-label', dict.copyCmdAria);
+    });
   }
 
   function applyLang(lang, persist = false) {

@@ -9,12 +9,18 @@
   const TABLE_SEP_RE = /^\|?(?:\s*:?-{3,}:?\s*\|)+\s*:?-{3,}:?\s*\|?$/;
 
   const PLATFORM_SPECS = [
-    { key: 'mac-arm64', os: 'mac', title: 'Mac Apple Silicon', sub: 'macOS 13+ · M 시리즈', ext: '.dmg', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-mac-arm64\.dmg$/ },
-    { key: 'mac-x64', os: 'mac', title: 'Mac Intel', sub: 'macOS 13+ · x86_64 Mac', ext: '.dmg', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-mac-x64\.dmg$/ },
-    { key: 'windows-x64', os: 'windows', title: 'Windows x64', sub: 'Windows 10·11 · Intel / AMD', ext: '.exe', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-win-x64\.exe$/ },
-    { key: 'windows-arm64', os: 'windows', title: 'Windows ARM64', sub: 'Windows 10·11 · ARM PC', ext: '.exe', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-win-arm64\.exe$/ },
-    { key: 'linux-x64', os: 'linux', title: 'Linux x64', sub: 'Linux · x86_64 AppImage', ext: '.AppImage', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-x86_64\.AppImage$/ },
-    { key: 'linux-arm64', os: 'linux', title: 'Linux ARM64', sub: 'Linux · ARM64 AppImage', ext: '.AppImage', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-arm64\.AppImage$/ },
+    { key: 'mac-arm64', os: 'mac', counter: true, title: 'Mac Apple Silicon', sub: 'macOS 13+ · M 시리즈', ext: '.dmg', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-mac-arm64\.dmg$/ },
+    { key: 'mac-x64', os: 'mac', counter: true, title: 'Mac Intel', sub: 'macOS 13+ · x86_64 Mac', ext: '.dmg', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-mac-x64\.dmg$/ },
+    { key: 'windows-x64', os: 'windows', counter: true, title: 'Windows x64', sub: 'Windows 10·11 · Intel / AMD', ext: '.exe', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-win-x64\.exe$/ },
+    { key: 'windows-arm64', os: 'windows', counter: true, title: 'Windows ARM64', sub: 'Windows 10·11 · ARM PC', ext: '.exe', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-win-arm64\.exe$/ },
+    { key: 'linux-x64', os: 'linux', counter: true, title: 'Linux x64', sub: 'Linux · x86_64 AppImage', ext: '.AppImage', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-x86_64\.AppImage$/ },
+    { key: 'linux-arm64', os: 'linux', counter: true, title: 'Linux ARM64', sub: 'Linux · ARM64 AppImage', ext: '.AppImage', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-arm64\.AppImage$/ },
+    { key: 'linux-x64-deb', os: 'linux', counter: false, title: 'Ubuntu · Debian x64', sub: 'Linux · amd64 패키지', ext: '.deb', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-amd64\.deb$/ },
+    { key: 'linux-arm64-deb', os: 'linux', counter: false, title: 'Ubuntu · Debian ARM64', sub: 'Linux · arm64 패키지', ext: '.deb', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-arm64\.deb$/ },
+    { key: 'linux-x64-rpm', os: 'linux', counter: false, title: 'Fedora · RHEL x64', sub: 'Linux · x86_64 패키지', ext: '.rpm', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-x86_64\.rpm$/ },
+    { key: 'linux-arm64-rpm', os: 'linux', counter: false, title: 'Fedora · RHEL ARM64', sub: 'Linux · aarch64 패키지', ext: '.rpm', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-aarch64\.rpm$/ },
+    { key: 'linux-x64-tar', os: 'linux', counter: false, title: 'Linux x64 포터블', sub: 'Linux · x64 압축 파일', ext: '.tar.gz', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-x64\.tar\.gz$/ },
+    { key: 'linux-arm64-tar', os: 'linux', counter: false, title: 'Linux ARM64 포터블', sub: 'Linux · ARM64 압축 파일', ext: '.tar.gz', re: /^QueryBase-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-linux-arm64\.tar\.gz$/ },
   ];
 
   const els = {
@@ -865,7 +871,7 @@
         const asset = rel.downloads[spec.key];
         const btn = document.createElement('a');
         btn.className = 'release-dl-btn';
-        btn.href = isLatest
+        btn.href = isLatest && spec.counter
           ? `${COUNTER_ORIGIN}/querybase/latest/${encodeURIComponent(spec.key)}?src=releases`
           : asset.url;
         const sizeLabel = formatBytes(asset.size);

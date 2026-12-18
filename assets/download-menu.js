@@ -92,4 +92,72 @@
       })
       .catch(() => {});
   }
+
+  // Click-to-copy handler for 1-line terminal install buttons inside download menus
+  const copyTimers = new WeakMap();
+  async function copyCommand(text) {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  }
+
+  document.querySelectorAll('[data-arch-menu] [data-copy-cmd]').forEach((btn) => {
+    btn.addEventListener('click', async (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const cmd = btn.getAttribute('data-copy-cmd') || '';
+      if (!cmd) return;
+      try {
+        await copyCommand(cmd);
+      } catch {
+        // Still provide feedback if clipboard API is restricted on local file preview
+      }
+      const isEn = /^en\b/i.test(document.documentElement.lang || '');
+      const label = btn.querySelector('[data-copy-label]');
+      btn.classList.add('is-copied');
+      if (label) label.textContent = isEn ? 'Copied' : '복사됨';
+      const prevTimer = copyTimers.get(btn);
+      if (prevTimer) clearTimeout(prevTimer);
+      copyTimers.set(btn, setTimeout(() => {
+        btn.classList.remove('is-copied');
+        const stillEn = /^en\b/i.test(document.documentElement.lang || '');
+        if (label) label.textContent = stillEn ? 'Copy' : '복사';
+      }, 2000));
+    });
+  });
+
+  // Reveal extra Linux package rows (.deb / .rpm / .tar.gz) automatically once the live latest release includes them
+  function syncLinuxExtraFormats(detail) {
+    const downloads = detail?.downloads;
+    if (!downloads || typeof downloads !== 'object') return;
+    document.querySelectorAll('[data-arch-menu] [data-linux-extra-format]').forEach((row) => {
+      const chips = [...row.querySelectorAll('[data-linux-asset]')];
+      let visibleCount = 0;
+      chips.forEach((chip) => {
+        const key = chip.getAttribute('data-linux-asset') || '';
+        const entry = downloads[key];
+        if (entry?.url) {
+          chip.href = entry.url;
+          chip.hidden = false;
+          visibleCount += 1;
+        } else {
+          chip.hidden = true;
+        }
+      });
+      row.hidden = visibleCount === 0;
+    });
+  }
+
+  if (window.__qbLatestRelease) syncLinuxExtraFormats(window.__qbLatestRelease);
+  window.addEventListener('querybase:latestrelease', (event) => syncLinuxExtraFormats(event?.detail));
 })();
