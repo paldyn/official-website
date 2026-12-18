@@ -106,6 +106,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .nav-dl-linux-info{display:flex;flex-direction:column;gap:2px;min-width:0}
 .nav-dl-linux-title{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;line-height:1.25;color:var(--ink)}
 .nav-dl-linux-sub{font-size:10.5px;line-height:1.35;color:#627276;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-dl-brew{margin-top:2px;padding:8px 9px;border:1px solid #d8e7e4;border-radius:9px;background:#f3f9f8;display:flex;flex-direction:column;gap:5px;transition:border-color .15s,background-color .15s}
+.nav-dl-brew:hover{border-color:var(--teal-line)}
+.nav-dl-brew.is-copied{border-color:var(--app-teal);background:rgba(var(--app-teal-rgb),.07)}
+.nav-dl-brew-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nav-dl-brew-tag{font:700 10.5px/1 var(--font);letter-spacing:.1px;color:var(--app-teal-text)}
+.nav-dl-brew-cmd{display:block;width:100%;padding:5px 7px;border:1px solid #d5e4e1;border-radius:6px;background:#fff;color:#1b2c2f;font:500 10.5px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:nowrap;overflow-x:auto;scrollbar-width:none;user-select:all}
+.nav-dl-brew-cmd::-webkit-scrollbar{display:none}
 .nav-dl-legal a{color:var(--app-teal-text);border-bottom:1px solid var(--teal-line)}
 .nav-dl-legal a:hover{color:var(--app-teal-text-hover);border-color:var(--app-teal-text)}
 .nav-dl-all{font-weight:600;color:var(--app-teal-text);white-space:nowrap}
@@ -218,6 +225,8 @@ h2{font-size:clamp(28px,3.3vw,41px);line-height:1.3;font-weight:650;letter-spaci
 [data-download-os="mac"] .os-mac .os-split-toggle,[data-download-os="windows"] .os-windows .os-split-toggle,[data-download-os="linux"] .os-linux .os-split-toggle{border-left-color:rgba(6,28,26,.18);color:var(--app-teal-ink)}
 .arch-menu{position:absolute;top:calc(100% + 8px);left:-1px;right:-1px;z-index:30;padding:6px;background:#fff;border:1px solid var(--line);border-radius:9px;box-shadow:0 16px 34px -12px rgba(23,35,38,.18),0 4px 10px rgba(0,0,0,.04);color:var(--ink);text-align:left}
 .arch-menu[hidden]{display:none}
+.arch-menu--mac{left:-1px;right:auto;width:338px;max-width:calc(100vw - 32px);padding:8px;border-radius:12px}
+.arch-brew{margin-top:6px}
 .arch-menu--linux{left:auto;right:-1px;width:392px;max-width:calc(100vw - 32px);padding:10px;border-radius:12px}
 .arch-menu-head{padding:6px 10px 7px;margin-bottom:4px;border-bottom:1px solid #eef4f2;font-size:10.5px;font-weight:650;color:var(--muted)}
 .arch-menu-head--sub{padding:8px 2px 6px;margin:2px 0 6px}
@@ -267,6 +276,20 @@ h2{font-size:clamp(28px,3.3vw,41px);line-height:1.3;font-weight:650;letter-spaci
 [data-download-os="linux"]:not([data-download-arch="arm64"]) .os-linux [data-arch="x64"] .arch-badge--rec,
 [data-download-os="linux"][data-download-arch="arm64"] .os-linux [data-arch="arm64"] .arch-badge--rec{display:inline-flex}
 .arch-ext{font:500 11px/1 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);flex:none}
+.hero-brew{display:none;align-items:center;gap:8px;max-width:520px;margin:12px auto 0;min-height:40px;padding:4px 5px 4px 10px;border:1px solid #d5e2e0;border-radius:9px;background:#fff;text-align:left;transition:border-color .16s,box-shadow .16s,background-color .16s}
+[data-download-os="mac"] .hero-brew--mac,[data-download-os="other"] .hero-brew--mac{display:flex}
+[data-download-os="linux"] .hero-brew--linux{display:flex}
+.hero-brew:hover{border-color:var(--teal-line);box-shadow:0 4px 14px -10px rgba(var(--app-teal-rgb),.4)}
+.hero-brew.is-copied{border-color:var(--app-teal);background:rgba(var(--app-teal-rgb),.04)}
+.hero-brew-tag{flex:none;padding:3px 7px;border-radius:5px;background:var(--teal-soft);color:var(--app-teal-text);font:650 10.5px/1.2 var(--font);letter-spacing:-.1px}
+.hero-brew-cmd{flex:1 1 auto;min-width:0;font:500 11.5px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#1b2c2f;white-space:nowrap;overflow-x:auto;scrollbar-width:none;user-select:all}
+.hero-brew-cmd::-webkit-scrollbar{display:none}
+.hero-brew-copy{flex:none;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;border:1px solid #cfe0dd;border-radius:6px;background:#f4faf9;color:var(--ink);font:600 11.5px/1 var(--font);cursor:pointer;white-space:nowrap;transition:background-color .14s,border-color .14s,color .14s}
+.hero-brew-copy:hover{border-color:var(--app-teal);background:var(--teal-soft);color:var(--app-teal-text)}
+.hero-brew-copy:focus-visible{outline-offset:2px}
+.hero-brew-copy.is-copied{border-color:var(--app-teal);background:var(--app-teal);color:var(--app-teal-ink)}
+.hero-brew-copy.is-copied .linux-copy-icon--copy{display:none}
+.hero-brew-copy.is-copied .linux-copy-icon--check{display:block}
 .hero-arch-hint{margin-top:11px;color:var(--muted);font-size:11px;line-height:1.65}
 .hero-arch-hint a{color:#007a70;text-decoration:underline;text-underline-offset:2px}
 .hero-note{margin-top:5px;color:var(--muted);font-size:11px;line-height:1.7;letter-spacing:-.1px;text-wrap:balance}
@@ -367,7 +390,7 @@ h2{font-size:clamp(28px,3.3vw,41px);line-height:1.3;font-weight:650;letter-spaci
   .release-copy>p:last-child{font-size:13px;margin-top:15px}
   .release-copy>p:last-child br{display:none}
   .hero-downloads{max-width:320px;gap:10px;margin-top:24px}
-  .arch-menu--linux{left:-1px;right:-1px;width:auto}
+  .arch-menu--mac,.arch-menu--linux{left:-1px;right:-1px;width:auto}
   .release-status{text-align:left}
   .development-badge{padding:9px 14px;font-size:12px}
   .release-status>p{margin-top:10px;font-size:10px}
