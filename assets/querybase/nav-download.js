@@ -371,7 +371,6 @@
         row.className = `nav-dl-linux-row${spec.primary ? ' nav-dl-linux-row--primary' : ''}`;
         if (spec.extra) {
           row.dataset.linuxExtraFormat = spec.id;
-          row.hidden = true;
         }
 
         const info = document.createElement('div');
