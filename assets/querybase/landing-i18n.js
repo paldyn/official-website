@@ -103,7 +103,7 @@
       flow3Title: '안전하게 구분되는 연결 환경',
       flow3Body: '로컬·개발·운영 환경 표시와 읽기 전용·보호 모드, ~/.ssh/config 자동 불러오기와 다중 홉 SSH ProxyJump(Bastion) 터널링, SSL/TLS 연결을 제공합니다. 로컬 Docker DB 컨테이너를 자동 감지해 원클릭으로 연결 설정을 채우고, Oracle 10g/11g 이상을 포함한 모든 주요 드라이버가 내장되어 별도 설치 없이 바로 연결돼요.',
       flow4Title: '내게 맞는 화면과 투명한 프라이버시',
-      flow4Body: '한국어·영어, 라이트·다크 테마와 기본·아일랜드·클래식(macOS·Windows) UI 스타일을 고르고 객체 팝업·ERD·고객지원 창을 독립 창으로 띄워 작업하세요. 실시간 채팅형 내 문의함과 앱·OS 답변 알림을 제공하며, 익명 사용 통계는 기본 꺼짐(선택 동의)으로 전송 JSON을 설정에서 직접 확인하고 언제든 끌 수 있습니다.',
+      flow4Body: '한국어·영어, 라이트·다크 테마와 기본·아일랜드·클래식(macOS·Windows) UI 스타일을 고르고 객체 팝업·ERD·고객지원 창을 독립 창으로 띄워 작업하세요. 실시간 채팅형 내 문의함과 앱·OS 답변 알림을 제공하며, SQL·데이터·연결 정보·개인정보는 수집하지 않고 익명 사용 통계는 설정에서 언제든 끌 수 있습니다.',
 
       relTitleHtml: '다음 쿼리를 위한 공간.<br>지금 내려받을 수 있어요.',
       relDescHtml: 'macOS · Windows · Linux 3대 OS용 데스크톱 앱을 모두 공식 지원합니다. <br>지금 바로 설치해 워크스페이스를 시작해 보세요.',
@@ -234,7 +234,7 @@
       flow3Title: 'Clearly separated connection environments',
       flow3Body: 'Tag connections as Local, Dev, or Prod with read-only and safety guards, SSL/TLS, multi-hop SSH ProxyJump (Bastion) tunneling, and automatic ~/.ssh/config import. Auto-detect local Docker DB containers in one click — all major drivers including Oracle 10g/11g+ JDBC are bundled out of the box.',
       flow4Title: 'Custom UI styles & transparent privacy',
-      flow4Body: 'Switch between Korean and English, light and dark themes, and Default, Islands, or Classic UI styles, and pop out object editors, ERDs, and Support as independent OS windows. Track inquiries in a real-time chat inbox, while optional anonymous usage statistics stay off by default with a live JSON preview in Settings.',
+      flow4Body: 'Switch between Korean and English, light and dark themes, and Default, Islands, or Classic UI styles, and pop out object editors, ERDs, and Support as independent OS windows. Track inquiries in a real-time chat inbox; SQL, data, connection details, and personal information are never collected, and anonymous usage statistics can be turned off anytime in Settings.',
 
       relTitleHtml: 'A calmer home for SQL.<br>Ready to download today.',
       relDescHtml: 'Official native desktop builds for macOS, Windows, and Linux. <br>Download now and start querying in seconds.',

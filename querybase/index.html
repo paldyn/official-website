@@ -41,7 +41,7 @@
   <script defer src="../assets/querybase/lang-menu.js?v=20261217-globe1"></script>
   <script defer src="../assets/querybase/download-counter.js?v=20261218-v0100"></script>
   <script defer src="../assets/querybase/nav-download.js?v=20261218-v0100"></script>
-  <script defer src="../assets/querybase/landing-i18n.js?v=20261218-v0100"></script>
+  <script defer src="../assets/querybase/landing-i18n.js?v=20261218-v0101"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skipLink">본문으로 바로가기</a>
@@ -129,15 +129,15 @@
                 <span class="metric-label" data-i18n="metricVersionLabel">최신 공개 버전</span>
               </div>
               <div class="metric-value-row">
-                <a class="metric-value metric-value--link" href="releases/" data-download-counter-ver><span data-download-counter-ver-text>v0.10.0</span><span class="metric-link-arrow" aria-hidden="true">↗</span></a>
+                <a class="metric-value metric-value--link" href="releases/" data-download-counter-ver><span data-download-counter-ver-text>v0.10.1</span><span class="metric-link-arrow" aria-hidden="true">↗</span></a>
               </div>
               <p class="metric-sub" data-i18n="metricVersionSub">macOS · Windows · Linux 6종 네이티브 빌드</p>
             </div>
           </div>
         </div>
         <figure class="workspace-preview" id="workspace">
-          <div class="preview-frame"><img src="../assets/querybase/workspace-preview.png?v=20261218-v0100" alt="QueryBase 0.10.0 실제 실행 화면. 왼쪽의 SQLite·PostgreSQL·MySQL·Oracle·SQL Server 다중 데이터베이스 탐색기, 중앙의 주문 조회 SQL 편집기, 아래의 6행 조회 결과와 결과 탭 고정·고객지원 도구 막대를 함께 보여줍니다." width="2880" height="1920" fetchpriority="high" decoding="async"></div>
-          <figcaption><span data-i18n="wsCaption">실제 앱 화면 · SQLite 샘플 데이터</span><a href="../assets/querybase/workspace-preview.png?v=20261218-v0100" target="_blank" rel="noopener"><span data-i18n="wsZoom">화면 크게 보기</span> <span aria-hidden="true">↗</span><span class="sr-only">, 새 창</span></a></figcaption>
+          <div class="preview-frame"><img src="../assets/querybase/workspace-preview.png?v=20261218-v0101" alt="QueryBase 0.10.1 실제 실행 화면. 왼쪽의 SQLite·PostgreSQL·MySQL·Oracle·SQL Server 다중 데이터베이스 탐색기, 중앙의 주문 조회 SQL 편집기, 아래의 6행 조회 결과와 결과 탭 고정·고객지원 도구 막대를 함께 보여줍니다." width="2880" height="1920" fetchpriority="high" decoding="async"></div>
+          <figcaption><span data-i18n="wsCaption">실제 앱 화면 · SQLite 샘플 데이터</span><a href="../assets/querybase/workspace-preview.png?v=20261218-v0101" target="_blank" rel="noopener"><span data-i18n="wsZoom">화면 크게 보기</span> <span aria-hidden="true">↗</span><span class="sr-only">, 새 창</span></a></figcaption>
         </figure>
         <div class="database-strip" aria-label="연결과 SQL 실행을 지원하는 데이터베이스">
           <p data-i18n-html="dbStripHtml">서로 다른 데이터베이스.<br> 익숙한 하나의 작업 공간.</p>
@@ -176,7 +176,7 @@
           <article><span class="detail-number" aria-hidden="true">01</span><div><h3 data-i18n="flow1Title">SQL 프로젝트 폴더 · Git Diff · 전체 백업</h3><p data-i18n="flow1Body">로컬 SQL 프로젝트 폴더를 마운트해 중첩 .sql 파일을 탐색·편집·저장하고, 현재 Git 브랜치·변경 상태 배지와 HEAD 대비 Diff 비교까지 바로 확인할 수 있습니다. 작업공간·연결·스니펫·설정·ERD 배치와 프리셋은 단일 .qbbackup 파일로 안전하게 백업·복원할 수 있어요.</p></div></article>
           <article><span class="detail-number" aria-hidden="true">02</span><div><h3 data-i18n="flow2Title">실행 기록 비교 · 스니펫 · SQL 문제 탐색</h3><p data-i18n="flow2Body">실행했던 쿼리와 결과를 기록에서 다시 찾고, 두 실행 기록의 소요시간·파라미터·SQL 차이를 나란히 비교하세요. 자주 쓰는 쿼리는 스니펫으로 저장하고 ⌘P/Ctrl+P 빠른 검색, 설정 전체 검색, 인터랙티브 앱 내 가이드와 5단계(Lv.1~Lv.5) 60문제 SQL 문제 탐색도 바로 열 수 있어요.</p></div></article>
           <article><span class="detail-number" aria-hidden="true">03</span><div><h3 data-i18n="flow3Title">안전하게 구분되는 연결 환경</h3><p data-i18n="flow3Body">로컬·개발·운영 환경 표시와 읽기 전용·보호 모드, ~/.ssh/config 자동 불러오기와 다중 홉 SSH ProxyJump(Bastion) 터널링, SSL/TLS 연결을 제공합니다. 로컬 Docker DB 컨테이너를 자동 감지해 원클릭으로 연결 설정을 채우고, Oracle 10g/11g 이상을 포함한 모든 주요 드라이버가 내장되어 별도 설치 없이 바로 연결돼요.</p></div></article>
-          <article><span class="detail-number" aria-hidden="true">04</span><div><h3 data-i18n="flow4Title">내게 맞는 화면과 투명한 프라이버시</h3><p data-i18n="flow4Body">한국어·영어, 라이트·다크 테마와 기본·아일랜드·클래식(macOS·Windows) UI 스타일을 고르고 객체 팝업·ERD·고객지원 창을 독립 창으로 띄워 작업하세요. 실시간 채팅형 내 문의함과 앱·OS 답변 알림을 제공하며, 익명 사용 통계는 기본 꺼짐(선택 동의)으로 전송 JSON을 설정에서 직접 확인하고 언제든 끌 수 있습니다.</p></div></article>
+          <article><span class="detail-number" aria-hidden="true">04</span><div><h3 data-i18n="flow4Title">내게 맞는 화면과 투명한 프라이버시</h3><p data-i18n="flow4Body">한국어·영어, 라이트·다크 테마와 기본·아일랜드·클래식(macOS·Windows) UI 스타일을 고르고 객체 팝업·ERD·고객지원 창을 독립 창으로 띄워 작업하세요. 실시간 채팅형 내 문의함과 앱·OS 답변 알림을 제공하며, SQL·데이터·연결 정보·개인정보는 수집하지 않고 익명 사용 통계는 설정에서 언제든 끌 수 있습니다.</p></div></article>
         </div>
       </div>
     </section>
