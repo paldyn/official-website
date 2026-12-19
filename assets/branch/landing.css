@@ -93,7 +93,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .nav-dl-brew.is-copied{border-color:var(--violet);background:rgba(var(--violet-rgb),.05)}
 .nav-dl-brew-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .nav-dl-brew-tag{font:650 10px/1 var(--font);letter-spacing:.2px;color:var(--violet)}
-.nav-dl-brew-cmd{display:block;font:500 11px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#2c3242;white-space:nowrap;overflow-x:auto;scrollbar-width:none;user-select:all}
+.nav-dl-brew-cmd{display:block;width:100%;padding:5px 7px;border:1px solid #dfe3ef;border-radius:6px;background:#fff;font:500 10.5px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#2c3242;white-space:nowrap;overflow-x:auto;scrollbar-width:none;user-select:all}
 .nav-dl-brew-cmd::-webkit-scrollbar{display:none}
 .nav-dl-brew-copy{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 7px;border:1px solid #dfe3ef;border-radius:5px;background:#fff;color:#4f5668;font:600 10.5px/1 var(--font);cursor:pointer;white-space:nowrap;transition:background-color .14s,border-color .14s,color .14s}
 .nav-dl-brew-copy:hover{border-color:var(--violet);background:var(--violet-soft);color:var(--violet)}
@@ -152,6 +152,8 @@ h1{margin-top:17px;font-size:clamp(58px,5.5vw,76px);line-height:1.13;font-weight
 [data-download-os="mac"] .os-mac .os-split-toggle,[data-download-os="windows"] .os-windows .os-split-toggle,[data-download-os="linux"] .os-linux .os-split-toggle{border-left-color:rgba(255,255,255,.26);color:#fff}
 .arch-menu{position:absolute;top:calc(100% + 8px);left:-1px;right:-1px;z-index:30;padding:6px;background:#fff;border:1px solid #dcdfe9;border-radius:9px;box-shadow:0 16px 34px -12px rgba(27,29,39,.18),0 4px 10px rgba(0,0,0,.04);color:var(--ink);text-align:left}
 .arch-menu[hidden]{display:none}
+.arch-menu--mac{left:-1px;right:auto;width:338px;max-width:calc(100vw - 32px);padding:8px;border-radius:12px}
+.arch-brew{margin-top:6px}
 .arch-menu--linux{left:auto;right:-1px;width:392px;max-width:calc(100vw - 32px);padding:10px;border-radius:12px}
 .arch-menu-head{padding:6px 10px 7px;margin-bottom:4px;border-bottom:1px solid #eef0f6;font-size:10.5px;font-weight:650;color:#606879}
 .arch-menu-head--sub{padding:8px 2px 6px;margin:2px 0 6px}
@@ -338,7 +340,7 @@ h2{font-size:clamp(28px,3.1vw,40px);line-height:1.3;font-weight:600;letter-spaci
 .section{padding-block:72px}.details-grid{gap:32px}.details-heading h2{font-size:26px}.start-panel{gap:28px;padding:30px 26px}.start-copy h2{font-size:28px}.start-copy>p:last-child br{display:none}.start-steps li{gap:13px}.start-steps p{font-size:12px}.faq-section{gap:36px;grid-template-columns:1fr 1.5fr}.faq-heading h2{font-size:25px}
 }
 @media(max-width:740px){
-.os-buttons{grid-template-columns:1fr;max-width:420px}.arch-menu--linux{left:-1px;right:-1px;width:auto}
+.os-buttons{grid-template-columns:1fr;max-width:420px}.arch-menu--mac,.arch-menu--linux{left:-1px;right:-1px;width:auto}
 }
 @media(max-width:700px){
 :root{--nav-h:96px}

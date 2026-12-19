@@ -125,12 +125,15 @@
       }
       const isEn = /^en\b/i.test(document.documentElement.lang || '');
       const label = btn.querySelector('[data-copy-label]');
+      const box = btn.closest('[data-brew-box]');
       btn.classList.add('is-copied');
+      if (box) box.classList.add('is-copied');
       if (label) label.textContent = isEn ? 'Copied' : '복사됨';
       const prevTimer = copyTimers.get(btn);
       if (prevTimer) clearTimeout(prevTimer);
       copyTimers.set(btn, setTimeout(() => {
         btn.classList.remove('is-copied');
+        if (box) box.classList.remove('is-copied');
         const stillEn = /^en\b/i.test(document.documentElement.lang || '');
         if (label) label.textContent = stillEn ? 'Copy' : '복사';
       }, 2000));
