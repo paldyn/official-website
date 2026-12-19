@@ -274,7 +274,7 @@
         parent.appendChild(code);
       } else if (token.startsWith('**') && token.endsWith('**')) {
         const strong = document.createElement('strong');
-        strong.textContent = token.slice(2, -2);
+        appendInlineMarkdown(strong, token.slice(2, -2), sectionSlugMap);
         parent.appendChild(strong);
       } else if (token.startsWith('[')) {
         const split = token.indexOf('](');
