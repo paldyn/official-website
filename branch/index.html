@@ -44,7 +44,7 @@
     "name": "Branch",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "macOS 11+, Windows 10, Windows 11, Linux",
-    "softwareVersion": "0.25.0",
+    "softwareVersion": "0.25.1",
     "url": "https://paldyn.com/branch/",
     "downloadUrl": "https://paldyn.com/branch/#download",
     "releaseNotes": "https://paldyn.com/branch/releases/",
@@ -85,7 +85,7 @@
   <script defer src="../assets/branch/lang-menu.js?v=20261216-globe1"></script>
   <script defer src="../assets/branch/download-counter.js?v=20261217-metrics6"></script>
   <script defer src="../assets/branch/nav-download.js?v=20261218-linux1"></script>
-  <script defer src="../assets/branch/landing-i18n.js?v=20261222-v0250"></script>
+  <script defer src="../assets/branch/landing-i18n.js?v=20261223-v0251"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skipLink">본문으로 바로가기</a>
@@ -229,7 +229,7 @@
                 <span class="metric-label" data-i18n="metricVersionLabel">최신 공개 버전</span>
               </div>
               <div class="metric-value-row">
-                <a class="metric-value metric-value--link" href="releases/" data-download-counter-ver><span data-download-counter-ver-text>v0.25.0</span><span class="metric-link-arrow" aria-hidden="true">↗</span></a>
+                <a class="metric-value metric-value--link" href="releases/" data-download-counter-ver><span data-download-counter-ver-text>v0.25.1</span><span class="metric-link-arrow" aria-hidden="true">↗</span></a>
               </div>
               <p class="metric-sub" data-i18n="metricVersionSub">macOS · Windows · Linux 6종 네이티브 빌드</p>
             </div>
@@ -238,8 +238,8 @@
         <div class="workspace-preview" id="app-preview">
           <div class="workspace-copy"><p class="eyebrow">YOUR WORKSPACE.</p><h2 data-i18n-html="wsTitleHtml">열린 작업들 사이에, <br>선명한 흐름.</h2><p class="description" data-i18n-html="wsDescHtml">여러 저장소를 한 화면에서 정리하고, <br>변경 비교부터 루틴 자동화·릴리즈·CI까지 자연스럽게 이어가세요.</p><p class="preview-status" data-i18n="wsStatus">macOS · Windows · Linux · 공개 베타</p></div>
           <figure class="app-preview">
-            <div class="preview-frame"><img src="../assets/branch/workspace-preview.png?v=20261222-v0250" alt="Branch 실제 실행 화면. 상단 프로젝트 탭, 스냅샷·루틴 도구 막대, 브랜치·태그·스태시 사이드바, 곡선 커밋 그래프, 선택한 커밋의 시맨틱 구문 강조 Diff, 우측 Git 서비스·퀵 터미널·고객지원 도구 막대와 하단 상태 표시줄의 현재 플랜 배지를 한 화면에 보여줍니다." width="2560" height="1440" fetchpriority="high" decoding="async"></div>
-            <figcaption><span data-i18n="wsCaption">실제 앱 화면 · 저장소 · 루틴 · 커밋 그래프 · 시맨틱 Diff</span><a href="../assets/branch/workspace-preview.png?v=20261222-v0250" target="_blank" rel="noopener"><span data-i18n="wsZoom">화면 크게 보기</span> <span aria-hidden="true">↗</span><span class="sr-only">, 새 창</span></a></figcaption>
+            <div class="preview-frame"><img src="../assets/branch/workspace-preview.png?v=20261223-v0251" alt="Branch 실제 실행 화면. 상단 프로젝트 탭, 스냅샷·루틴 도구 막대, 브랜치·태그·스태시 사이드바, 곡선 커밋 그래프, 선택한 커밋의 시맨틱 구문 강조 Diff, 우측 Git 서비스·퀵 터미널·고객지원 도구 막대와 하단 상태 표시줄의 현재 플랜 배지를 한 화면에 보여줍니다." width="2560" height="1440" fetchpriority="high" decoding="async"></div>
+            <figcaption><span data-i18n="wsCaption">실제 앱 화면 · 저장소 · 루틴 · 커밋 그래프 · 시맨틱 Diff</span><a href="../assets/branch/workspace-preview.png?v=20261223-v0251" target="_blank" rel="noopener"><span data-i18n="wsZoom">화면 크게 보기</span> <span aria-hidden="true">↗</span><span class="sr-only">, 새 창</span></a></figcaption>
           </figure>
         </div>
       </div>
@@ -282,7 +282,7 @@
       <details><summary><span data-i18n="faq3Q">Git을 따로 설치해야 하나요?</span><span aria-hidden="true">+</span></summary><p data-i18n="faq3A1">macOS 12 이상에서는 앱에 포함된 Git과 Git LFS를 사용할 수 있어요. macOS 11에서는 시스템 Git 2.38 이상이 필요해요.</p><p data-i18n="faq3A2">Windows에서는 따로 설치하지 않아도 돼요. x64용과 ARM64용 모두 앱에 Git for Windows의 MinGit과 Git LFS, Git Credential Manager가 들어 있어요.</p><p data-i18n="faq3A3">Linux에서는 내 컴퓨터에 설치된 시스템 Git(git, 권장 git-lfs)을 사용해요. macOS·Windows에서도 필요하면 설정에서 시스템 Git을 선택할 수 있고, 기존 커밋 훅과 서명 설정도 그대로 쓸 수 있어요.</p></details>
       <details><summary><span data-i18n="faq4Q">원격 저장소와 Git 서비스는 어떻게 연결하나요?</span><span aria-hidden="true">+</span></summary><p data-i18n="faq4A1">기존 Git·SSH 설정과 운영체제 자격 증명 저장소를 그대로 사용할 수 있고, 설정 → 계정 및 연동에서 GitHub · GitLab · Gitea 계정과 Drone CI · GitLab CI 서버를 개인 액세스 토큰으로 연결할 수도 있어요. 연결한 토큰은 macOS 키체인, Windows 자격 증명 관리자 또는 Linux Freedesktop Secret Service(secret-tool)에 안전하게 저장됩니다.</p><p data-i18n="faq4A2">계정을 연결하면 서버당 첫 계정이 HTTPS 복제·페치(자동 페치 포함)·풀·푸시 인증에 바로 적용되며(같은 서버에 여러 계정을 연결하면 기본 계정을 고를 수 있어요), 오른쪽 도구 막대에서 PR/MR 코드 리뷰, 이슈 생성·연결, 호스팅 릴리즈 발행, GitHub Actions · GitLab CI · Drone CI 파이프라인과 실시간 로그를 바로 확인할 수 있어요.</p><p data-i18n="faq4A3">Windows에서는 계정 연동 없이 HTTPS 원격 작업을 직접 실행할 때도 앱에 포함된 Git Credential Manager가 로그인을 돕고 Windows 자격 증명 관리자에 저장합니다. 자동 페치와 연결 점검은 로그인 창을 열지 않으므로, 자동 페치가 인증 문제로 실패하면 해당 저장소를 직접 페치해 로그인해 주세요.</p></details>
       <details><summary><span data-i18n="faq5Q">문의나 버그 신고는 어떻게 하나요?</span><span aria-hidden="true">+</span></summary><p data-i18n-html="faq5AHtml">앱 우측 하단의 고객지원 버튼에서 로그인 없이 이메일과 화면 캡처·파일 첨부로 바로 문의를 보낼 수 있고, PALDYN 고객지원 계정을 연결하면 앱 안에서 진행 상태와 담당자 답변까지 확인할 수 있어요. 모든 1:1 문의와 첨부파일은 비공개로 보호되며, 공지사항·도움말·기능 제안은 <a class="faq-link" href="https://support.paldyn.com/products/branch" target="_blank" rel="noopener noreferrer">PALDYN 고객지원 포털</a>에서 로그인 없이도 열람할 수 있습니다.</p></details>
-      <details><summary><span data-i18n="faq6Q">설치와 업데이트는 어떻게 하나요?</span><span aria-hidden="true">+</span></summary><p data-i18n-html="faq6A1Html">Mac에서는 내려받은 DMG(Apple Silicon은 Branch_버전_aarch64.dmg, Intel은 Branch_버전_x64.dmg)를 열고 Branch를 응용 프로그램 폴더로 옮기세요. macOS가 앱을 확인할 수 없다거나 손상되었다고 알리면 열지 말고, 파일을 지운 뒤 <a class="faq-link" href="https://support.paldyn.com/products/branch" target="_blank" rel="noopener noreferrer">고객지원으로 알려 주세요</a>.</p><p data-i18n-html="faq6A2Html">Windows에서는 내려받은 설치 파일(x64는 Branch_버전_x64-setup.exe, ARM64는 Branch_버전_arm64-setup.exe)을 실행하세요. 관리자 권한 없이 내 계정에 설치돼요. x64용과 ARM64용을 바꿔 설치할 때는 설치된 Branch를 먼저 제거해 주세요. 설치 파일에 아직 코드 서명이 없어 "Windows의 PC 보호" 창이 뜰 수 있어요. 이 페이지나 GitHub의 paldyn/Branch-releases에서 받은 파일이라면 <strong>추가 정보 → 실행</strong>을 눌러 설치하세요. <a class="faq-link" href="#download">다운로드로 이동</a></p><p data-i18n="faq6A3">Windows 11에서 스마트 앱 컨트롤이 켜져 있으면 서명 없는 설치 파일이 선택지 없이 차단될 수 있어요. 스마트 앱 컨트롤을 끄면 설치할 수 있지만, 한 번 끄면 Windows를 초기화하기 전에는 다시 켜지 못할 수 있으니 신중히 결정해 주세요.</p><p data-i18n-html="faq6A4Html">Linux에서는 <code>curl -fsSL https://paldyn.com/branch/install.sh | sh</code> 한 줄 명령으로 앱 메뉴 등록과 자동 업데이트까지 한 번에 설치하거나, <code>.deb</code>·<code>.rpm</code>·AppImage를 직접 설치할 수 있어요. 앱이 새 버전을 확인하고 내려받으며(Linux는 AppImage 설치 시 자동 업데이트 지원), 설치는 직접 확인한 뒤에만 진행돼요.</p></details>
+      <details><summary><span data-i18n="faq6Q">설치와 업데이트는 어떻게 하나요?</span><span aria-hidden="true">+</span></summary><p data-i18n-html="faq6A1Html">Mac에서는 내려받은 DMG(Apple Silicon은 Branch_버전_aarch64.dmg, Intel은 Branch_버전_x64.dmg)를 열고 Branch를 응용 프로그램 폴더로 옮기세요. macOS가 앱을 확인할 수 없다거나 손상되었다고 알리면 열지 말고, 파일을 지운 뒤 <a class="faq-link" href="https://support.paldyn.com/products/branch" target="_blank" rel="noopener noreferrer">고객지원으로 알려 주세요</a>.</p><p data-i18n-html="faq6A2Html">Windows에서는 내려받은 설치 파일(x64는 Branch_버전_x64-setup.exe, ARM64는 Branch_버전_arm64-setup.exe)을 실행하세요. 관리자 권한 없이 내 계정에 설치돼요. x64용과 ARM64용을 바꿔 설치할 때는 설치된 Branch를 먼저 제거해 주세요. 0.25.1부터 설치 파일에 코드 서명이 들어 있지만, 새 인증서라 처음 얼마 동안은 "Windows의 PC 보호" 창이 뜰 수 있어요. 이 페이지나 GitHub의 paldyn/Branch-releases에서 받은 파일이라면 <strong>추가 정보 → 실행</strong>을 눌러 설치하세요. <a class="faq-link" href="#download">다운로드로 이동</a></p><p data-i18n="faq6A3">Windows 11에서 스마트 앱 컨트롤이 켜져 있으면 설치 파일이나 함께 설치되는 일부 프로그램이 선택지 없이 차단될 수 있어요. 스마트 앱 컨트롤을 끄면 설치할 수 있지만, 한 번 끄면 Windows를 초기화하기 전에는 다시 켜지 못할 수 있으니 신중히 결정해 주세요.</p><p data-i18n-html="faq6A4Html">Linux에서는 <code>curl -fsSL https://paldyn.com/branch/install.sh | sh</code> 한 줄 명령으로 앱 메뉴 등록과 자동 업데이트까지 한 번에 설치하거나, <code>.deb</code>·<code>.rpm</code>·AppImage를 직접 설치할 수 있어요. 앱이 새 버전을 확인하고 내려받으며(Linux는 AppImage 설치 시 자동 업데이트 지원), 설치는 직접 확인한 뒤에만 진행돼요.</p></details>
       <details><summary><span data-i18n="faq7Q">요금이 있나요?</span><span aria-hidden="true">+</span></summary><p data-i18n-html="faq7AHtml">핵심 Git 클라이언트 기능은 개인·상업적 용도 모두 영구 무료로 쓸 수 있어요. 2027년 1월 31일까지는 모든 기능을 제한 없이 무료로 사용할 수 있으며, 2027년 2월 1일 정식 버전(1.0.0) 출시와 함께 개인(Pro) 및 팀·기업(Team·Enterprise) 플랜이 적용됩니다. 자세한 구성과 얼리버드·영구 폴백 정책은 <a class="faq-link" href="pricing/">요금제 페이지</a>와 <a class="faq-link" href="terms/#a4">이용약관 제4조</a>에서 확인할 수 있어요.</p></details>
     </div></section>
   </main>
