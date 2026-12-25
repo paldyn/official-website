@@ -103,6 +103,21 @@ async function fetchAllReleases(repo) {
     all.push(...batch);
     if (batch.length < 100) break;
   }
+
+  // GitHub's paginated /releases list can lag behind a newly published release,
+  // whereas /releases/latest reflects it immediately. Merge it in so sync never
+  // reverts the releases page to a previous version.
+  const latestUrl = `https://api.github.com/repos/${repo}/releases/latest`;
+  const latestRes = await fetch(latestUrl, { headers });
+  if (latestRes.ok) {
+    const latest = await latestRes.json();
+    if (latest && typeof latest === 'object' && !Array.isArray(latest)) {
+      all.push(latest);
+    }
+  } else if (latestRes.status !== 404) {
+    throw new Error(`GitHub API ${latestRes.status} for ${repo} (latest)`);
+  }
+
   return all;
 }
 
