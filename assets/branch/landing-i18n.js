@@ -35,8 +35,6 @@
       linuxRpmSub: 'RPM 계열 배포판 패키지',
       linuxAppImageSub: '범용 Linux · 자동 업데이트 지원',
       badgeRec: '권장',
-      heroArchHintHtml: '다른 칩이나 설치 형식을 찾으시나요? 각 버튼 오른쪽 <strong>▾</strong>에서 <a href="#branch-menu-mac" data-arch-open="mac">Intel Mac</a> · <a href="#branch-menu-windows" data-arch-open="windows">Windows ARM64</a> · <a href="#branch-menu-linux" data-arch-open="linux">Linux 설치 옵션</a>을 고르세요.',
-      heroWinNoteHtml: 'Windows에서 "Windows의 PC 보호" 창이 뜨면 <strong>추가 정보 → 실행</strong>을, Linux에서는 <strong>▾</strong> 메뉴의 한 줄 설치 명령이나 <code>.deb</code>·<code>.rpm</code>·AppImage를 사용하세요.',
       heroLegalHtml: '설치하거나 사용하면 <a href="terms/">이용약관</a>에 동의하는 것으로 봅니다.',
 
       metricFreeLabel: '핵심 로컬 Git',
@@ -166,8 +164,6 @@
       linuxRpmSub: 'RPM-based package',
       linuxAppImageSub: 'Universal Linux · auto-updates',
       badgeRec: 'Recommended',
-      heroArchHintHtml: 'Looking for another chip or format? Pick <a href="#branch-menu-mac" data-arch-open="mac">Intel Mac</a>, <a href="#branch-menu-windows" data-arch-open="windows">Windows ARM64</a>, or <a href="#branch-menu-linux" data-arch-open="linux">Linux options</a> from the <strong>▾</strong> menu.',
-      heroWinNoteHtml: 'On Windows SmartScreen, click <strong>More info → Run anyway</strong>; on Linux, use the one-line installer in the <strong>▾</strong> menu or download <code>.deb</code>, <code>.rpm</code>, or AppImage.',
       heroLegalHtml: 'By installing or using Branch, you agree to the <a href="terms/en/">Terms of Use</a>.',
 
       metricFreeLabel: 'Core local Git',

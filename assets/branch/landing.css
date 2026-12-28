@@ -217,15 +217,10 @@ a.arch-item:hover{background:var(--violet-soft)}
 .hero-brew-copy.is-copied{border-color:var(--violet);background:var(--violet);color:#fff}
 .hero-brew-copy.is-copied .brew-icon-copy{display:none}
 .hero-brew-copy.is-copied .brew-icon-check{display:block}
-.hero-arch-hint{margin-top:9px;font-size:11px;line-height:1.65;color:#606879}
-.hero-arch-hint a{color:var(--violet);border-bottom:1px solid var(--violet-line)}
-.hero-arch-hint a:hover{color:var(--violet-hover);border-color:var(--violet)}
-.hero-note{margin-top:6px;font-size:11px;line-height:1.7;letter-spacing:-.1px;color:#606879;text-wrap:balance}
-.hero-note strong{font-weight:600;color:var(--ink)}
-.hero-note code,.faq-list details code{padding:1px 5px;border-radius:4px;background:#eef0f6;color:#2c3242;font:500 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.faq-list details code{padding:1px 5px;border-radius:4px;background:#eef0f6;color:#2c3242;font:500 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .hero-legal a{color:var(--violet);border-bottom:1px solid var(--violet-line)}
 .hero-legal a:hover{color:var(--violet-hover);border-color:var(--violet)}
-.hero-legal{margin-top:4px;font-size:10px;line-height:1.8;color:#606879}
+.hero-legal{margin-top:10px;font-size:11px;line-height:1.7;color:#606879}
 .metrics-band{padding:4px 0 40px;border-bottom:1px solid var(--line)}
 .metrics-card{display:grid;grid-template-columns:1.18fr 1fr 1fr 1.12fr;background:#fff;border:1px solid #dfe3ec;border-radius:16px;box-shadow:0 22px 44px -32px rgba(var(--violet-rgb),.26),0 2px 6px rgba(27,29,39,.03);overflow:hidden}
 .metric-item{position:relative;display:flex;flex-direction:column;justify-content:center;gap:7px;min-width:0;padding:24px 26px}
