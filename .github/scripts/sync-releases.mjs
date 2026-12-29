@@ -83,7 +83,7 @@ function compareSemverDesc(a, b) {
   return (mb[4] || '').localeCompare(ma[4] || '');
 }
 
-async function fetchAllReleases(repo) {
+async function fetchAllReleases(repo, knownTags) {
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
   const headers = {
     Accept: 'application/vnd.github+json',
@@ -118,7 +118,36 @@ async function fetchAllReleases(repo) {
     throw new Error(`GitHub API ${latestRes.status} for ${repo} (latest)`);
   }
 
+  // The public list can also miss a published release for days (Branch v0.25.1 since
+  // 2026-12-24), which would drop it from the page once a newer one is the latest.
+  // Ask for each release the page already has that is in neither answer: only a 404
+  // means that it was taken down.
+  const found = new Set(all.map(release => release?.tag_name));
+  for (const tag of knownTags) {
+    if (found.has(tag)) continue;
+    const tagRes = await fetch(`https://api.github.com/repos/${repo}/releases/tags/${encodeURIComponent(tag)}`, { headers });
+    if (tagRes.ok) {
+      all.push(await tagRes.json());
+      console.log(`${repo}: ${tag} is not in the public list, kept from its own page`);
+    } else if (tagRes.status === 404) {
+      console.log(`${repo}: ${tag} was taken down, removed`);
+    } else {
+      throw new Error(`GitHub API ${tagRes.status} for ${repo} (${tag})`);
+    }
+  }
+
   return all;
+}
+
+function snapshotTags(js, spec) {
+  if (!js) return [];
+  try {
+    const [, list] = new RegExp(`window\\.${spec.globalName} = (\\[.*\\]);\\s*$`, 's').exec(js);
+    return JSON.parse(list).map(item => item.tag);
+  } catch {
+    console.warn(`${spec.dataFile} could not be read and is written anew from the public list`);
+    return [];
+  }
 }
 
 function normalizeReleases(rawList, spec) {
@@ -168,7 +197,9 @@ function escapeRegExp(text) {
 }
 
 async function syncProduct(spec, dryRun) {
-  const rawList = await fetchAllReleases(spec.repo);
+  const dataPath = path.join(ROOT_DIR, spec.dataFile);
+  const prevJs = await fs.readFile(dataPath, 'utf8').catch(() => '');
+  const rawList = await fetchAllReleases(spec.repo, snapshotTags(prevJs, spec));
   const items = normalizeReleases(rawList, spec);
   if (!items.length) {
     throw new Error(`Refusing to overwrite ${spec.dataFile}: GitHub returned 0 published releases for ${spec.repo}`);
@@ -178,9 +209,7 @@ async function syncProduct(spec, dryRun) {
   const serialized = JSON.stringify(items).replace(/<\/script/gi, '<\\/script');
   const nextJs = `// Initial snapshot of published ${spec.label} releases (auto-refreshed live from GitHub Releases API in releases.js).\nwindow.${spec.globalName} = ${serialized};\n`;
 
-  const dataPath = path.join(ROOT_DIR, spec.dataFile);
   const htmlPath = path.join(ROOT_DIR, spec.htmlFile);
-  const prevJs = await fs.readFile(dataPath, 'utf8').catch(() => '');
   const dataChanged = prevJs !== nextJs;
 
   const prevHtml = await fs.readFile(htmlPath, 'utf8');
