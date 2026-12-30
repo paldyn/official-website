@@ -1,4 +1,4 @@
-:root{color-scheme:light;--app-teal-rgb:0,184,169;--app-teal:rgb(var(--app-teal-rgb));--app-teal-hover:#00a295;--app-teal-ink:#061c1a;--on-teal:#fff;--app-teal-text:#00796f;--app-teal-text-hover:#005f57;--teal-soft:rgba(var(--app-teal-rgb),.08);--teal-line:rgba(var(--app-teal-rgb),.22);--ink:#172326;--muted:#627276;--line:#dfe8e6;--paper:#fafcfc;--font:'Wanted Sans Variable','Wanted Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+:root{color-scheme:light;--app-teal-rgb:0,184,169;--app-teal:rgb(var(--app-teal-rgb));--app-teal-hover:#00a295;--app-teal-ink:#061c1a;--on-teal:var(--app-teal-ink);--app-teal-text:#00796f;--app-teal-text-hover:#005f57;--teal-soft:rgba(var(--app-teal-rgb),.08);--teal-line:rgba(var(--app-teal-rgb),.22);--ink:#172326;--muted:#627276;--line:#dfe8e6;--paper:#fafcfc;--font:'Wanted Sans Variable','Wanted Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:30px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
