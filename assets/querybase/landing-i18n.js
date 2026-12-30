@@ -58,10 +58,6 @@
       linuxToggleAria: 'Linux 설치 형식 및 아키텍처 선택',
 
       badgeRec: '권장',
-      heroArchHintHtml: '다른 칩이나 설치 형식을 찾으시나요? 각 버튼 오른쪽 <strong>▾</strong>에서 <a href="#qb-menu-mac" data-arch-open="mac">Intel Mac</a> · <a href="#qb-menu-windows" data-arch-open="windows">Windows ARM64</a> · <a href="#qb-menu-linux" data-arch-open="linux">Linux 설치 옵션</a>을 선택할 수 있어요.',
-      heroWinNoteHtml: 'Windows에서 "Windows의 PC 보호" 창이 뜨면 <strong>추가 정보 → 실행</strong>을, Linux에서는 <strong>▾</strong> 메뉴의 한 줄 설치 명령이나 AppImage(<code>chmod +x</code>)를 사용하세요.',
-      heroLegalHtml: `설치하거나 사용하면 <a href="${EULA_KO}" target="_blank" rel="noopener noreferrer">이용약관</a>에 동의하는 것으로 봅니다.`,
-      heroStatus: 'Desktop app · macOS · Windows · Linux',
 
       metricDbsLabel: '지원 데이터베이스',
       metricDbsUnit: '종',
@@ -195,10 +191,6 @@
       linuxToggleAria: 'Choose Linux package format and architecture',
 
       badgeRec: 'Recommended',
-      heroArchHintHtml: 'Looking for another chip or format? Pick <a href="#qb-menu-mac" data-arch-open="mac">Intel Mac</a>, <a href="#qb-menu-windows" data-arch-open="windows">Windows ARM64</a>, or <a href="#qb-menu-linux" data-arch-open="linux">Linux options</a> from the <strong>▾</strong> menu.',
-      heroWinNoteHtml: 'On Windows SmartScreen, click <strong>More info → Run anyway</strong>; on Linux, use the one-line installer in the <strong>▾</strong> menu or make the AppImage executable (<code>chmod +x</code>).',
-      heroLegalHtml: `By installing or using QueryBase, you agree to the <a href="${EULA_EN}" target="_blank" rel="noopener noreferrer">Terms of Use</a>.`,
-      heroStatus: 'Desktop app · macOS · Windows · Linux',
 
       metricDbsLabel: 'Supported databases',
       metricDbsUnit: 'engines',
@@ -352,20 +344,6 @@
     document.querySelectorAll('[data-i18n-html]').forEach(el => {
       const key = el.getAttribute('data-i18n-html');
       if (key && dict[key] !== undefined) el.innerHTML = dict[key];
-    });
-
-    document.querySelectorAll('.hero-arch-hint [data-arch-open]').forEach(trigger => {
-      trigger.addEventListener('click', event => {
-        event.preventDefault();
-        event.stopPropagation();
-        const picker = document.querySelector(`[data-arch-picker="${trigger.dataset.archOpen}"]`);
-        const toggle = picker?.querySelector('[data-arch-toggle]');
-        const menu = picker?.querySelector('[data-arch-menu]');
-        if (!toggle || !menu) return;
-        if (menu.hidden) toggle.click();
-        const firstItem = menu.querySelector('a[href]');
-        if (firstItem) firstItem.focus();
-      });
     });
 
     syncArchPickers(dict);
