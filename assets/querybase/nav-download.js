@@ -537,7 +537,7 @@
         legalEl.append('Subject to ', ta, '.');
       } else {
         ta.textContent = '이용약관';
-        legalEl.append('설치 시 ', ta, ' 동의');
+        legalEl.append('앱 설치 및 사용 시 ', ta, '이 적용됩니다.');
       }
     }
     if (releasesLinkEl) {

@@ -229,7 +229,7 @@
       svg.setAttribute('fill', 'currentColor');
       svg.setAttribute('class', 'nav-dl-os-icon');
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      path.setAttribute('d', 'M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z');
+      path.setAttribute('d', 'M2 4.75 10.2 3.62v7.93H2zm0 7.7h8.2v7.93L2 19.25zm9.1-8.95L22 2v9.55H11.1zm0 8.95H22V22l-10.9-1.5z');
       svg.appendChild(path);
     } else if (kind === 'linux') {
       svg.setAttribute('fill', 'currentColor');
@@ -537,7 +537,7 @@
         legalEl.append('Subject to ', ta, '.');
       } else {
         ta.textContent = '이용약관';
-        legalEl.append('설치 시 ', ta, ' 동의');
+        legalEl.append('앱 설치 및 사용 시 ', ta, '이 적용됩니다.');
       }
     }
     if (releasesLinkEl) {

@@ -58,7 +58,7 @@
       linuxToggleAria: 'Linux 설치 형식 및 아키텍처 선택',
 
       badgeRec: '권장',
-      heroLegalHtml: `설치하거나 사용하면 <a href="${EULA_KO}" target="_blank" rel="noopener noreferrer">이용약관</a>에 동의하는 것으로 봅니다.`,
+      heroLegalHtml: `앱 설치 및 사용 시 <a href="${EULA_KO}" target="_blank" rel="noopener noreferrer">이용약관</a>이 적용됩니다.`,
 
       metricDbsLabel: '지원 데이터베이스',
       metricDbsUnit: '종',
@@ -192,7 +192,7 @@
       linuxToggleAria: 'Choose Linux package format and architecture',
 
       badgeRec: 'Recommended',
-      heroLegalHtml: `By installing or using QueryBase, you agree to the <a href="${EULA_EN}" target="_blank" rel="noopener noreferrer">Terms of Use</a>.`,
+      heroLegalHtml: `Installation and use of the app are subject to the <a href="${EULA_EN}" target="_blank" rel="noopener noreferrer">Terms of Use</a>.`,
 
       metricDbsLabel: 'Supported databases',
       metricDbsUnit: 'engines',

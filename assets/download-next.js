@@ -1,5 +1,5 @@
 /* 다운로드를 누르거나 설치 명령을 복사하면, 누른 자리 바로 아래에 그 파일의 다음 단계와 이용약관 고지를 띄운다.
-   히어로에 늘 깔려 있던 안내 문구를 대신한다. QueryBase·Branch 소개 페이지가 함께 쓰고, 모양은 각 landing.css가 정한다.
+   QueryBase·Branch 소개 페이지가 함께 쓰고, 모양은 각 landing.css가 정한다.
 
    약관 고지는 빼지 말 것. 두 앱 모두 설치 프로그램과 첫 실행에서 동의를 따로 묻지 않고 약관 제1조 제2항에서
    "설치하거나 사용함으로써 동의"로 정하므로, 내려받는 자리에서 알리는 문장이 필요하다. */
@@ -35,7 +35,7 @@
         'linux-arm64': ['ARM64 기기를 쓰시나요?', 'ARM64용 받기'],
         'linux-x64': ['x86_64 기기를 쓰시나요?', 'x64용 받기'],
       },
-      legal: href => `설치하거나 사용하면 <a href="${href}" target="_blank" rel="noopener noreferrer">이용약관</a>에 동의하는 것으로 봅니다.`,
+      legal: href => `앱 설치 및 사용 시 <a href="${href}" target="_blank" rel="noopener noreferrer">이용약관</a>이 적용됩니다.`,
     },
     en: {
       region: 'Install steps',
@@ -59,7 +59,7 @@
         'linux-arm64': ['On an ARM64 device?', 'Get the ARM64 build'],
         'linux-x64': ['On an x86_64 device?', 'Get the x64 build'],
       },
-      legal: href => `By installing or using ${app}, you agree to the <a href="${href}" target="_blank" rel="noopener noreferrer">Terms of Use</a>.`,
+      legal: href => `Installation and use of the app are subject to the <a href="${href}" target="_blank" rel="noopener noreferrer">Terms of Use</a>.`,
     },
   };
 
