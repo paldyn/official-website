@@ -21,27 +21,26 @@ a:focus-visible,button:focus-visible,[tabindex="0"]:focus-visible{outline:2px so
 .nav-story:hover{color:var(--accent)}
 .nav-open{display:inline-flex;align-items:center;justify-content:center;gap:19px;padding:12px 17px;min-height:44px;border:1px solid var(--accent);border-radius:6px;background:var(--accent);color:#fff}
 .nav-open:hover{opacity:.85}
-/* 페이지가 줄 쳐진 노트다. 줄 간격 38px 에 글의 행간을 맞춰 글이 줄 위에 앉는다. */
-.hero{position:relative;display:block;padding:58px 0 70px 46px}
-.hero::before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0,transparent 37px,var(--rule) 37px,var(--rule) 38px);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 8%,#000 86%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 8%,#000 86%,transparent 100%)}
+/* 페이지가 줄 쳐진 노트다. --row 는 줄 간격이자 글의 행간, --rule-at 은 한 칸 안에서 줄이 놓이는 높이(글자 밑선 바로 아래),
+   --top 은 글이 시작하는 자리다. 히어로 안의 높이와 여백은 모두 --row 의 배수여야 글이 줄 위에 앉는다. */
+.hero{--row:38px;--rule-at:31px;--top:58px;--button-rows:2;position:relative;display:block;padding:var(--top) 0 70px 46px}
+.hero::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,transparent calc(100% - 1px),var(--rule) calc(100% - 1px)) 0 calc(var(--top) + var(--rule-at))/100% var(--row);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 8%,#000 86%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 8%,#000 86%,transparent 100%)}
 .hero::after{content:'';position:absolute;top:0;bottom:0;left:0;width:1px;background:var(--margin-line);pointer-events:none}
 .hero>*{position:relative}
 .hero-copy{max-width:720px;padding-bottom:0}
-.hero .eyebrow{margin-bottom:0;height:38px;align-items:center}
-.hero .open-link{margin-top:30px}
-.hero-note{margin-top:14px}
+.hero .eyebrow{margin-bottom:0;height:var(--row);align-items:center}
 .notebook-figure{margin:58px 0 0;max-width:none}
 .hero-copy{min-width:0}
 .eyebrow{display:flex;align-items:center;gap:15px;font-size:10px;line-height:20px;font-weight:550;letter-spacing:1.5px;color:var(--accent)}
 .eyebrow>span{font-size:10px;font-variant-numeric:tabular-nums;letter-spacing:0;color:var(--muted)}
-h1{margin-top:0;font:500 clamp(34px,3.9vw,54px)/76px var(--serif);letter-spacing:-2.4px}
+h1{margin-top:0;font:500 clamp(34px,3.9vw,54px)/calc(var(--row)*2) var(--serif);letter-spacing:-2.4px}
 h1 em{font-style:normal;color:var(--accent)}
-.hero-description{margin-top:0;color:var(--muted);font-size:15px;line-height:38px;letter-spacing:-.2px}
+.hero-description{margin-top:0;color:var(--muted);font-size:15px;line-height:var(--row);letter-spacing:-.2px}
 .open-link{display:inline-flex;align-items:center;justify-content:space-between;gap:38px;min-height:52px;padding:15px 21px;border:1px solid var(--ink);border-radius:6px;background:var(--ink);color:#fff;font-size:13px;line-height:20px;font-weight:550}
 .open-link:hover{opacity:.85}
 .open-link>span[aria-hidden]{font-size:19px;line-height:20px;font-weight:400}
-.hero-copy>.open-link{margin-top:32px}
-.hero-note{margin-top:15px;font-size:11px;line-height:20px;color:var(--muted)}
+.hero-copy>.open-link{display:flex;width:max-content;height:52px;margin:24px 0 calc(var(--row)*var(--button-rows) - 76px)}
+.hero-note{font-size:11px;line-height:var(--row);color:var(--muted)}
 .notebook-figure{min-width:0}
 .notebook-desk{position:relative;isolation:isolate;min-height:552px;padding:24px 25px 24px 13px;display:grid;align-items:center}
 .notebook-desk::before{content:'';position:absolute;z-index:-2;inset:65px -24px 5px 35px;background:var(--soft);border-radius:48% 45% 7% 8%}
@@ -122,8 +121,8 @@ h1 em{font-style:normal;color:var(--accent)}
 .site-footer>div{display:flex;align-items:center;flex-wrap:wrap;gap:24px;font-size:10px;line-height:20px;color:var(--muted)}
 .site-footer>div a{padding-block:8px}
 .site-footer a:hover{color:var(--accent)}
-@media(max-width:1100px){.container{width:calc(100% - 64px)}.hero{padding:48px 0 54px 38px}.notebook-figure{margin-top:44px}h1{font-size:clamp(40px,4.7vw,56px);letter-spacing:-2.7px}.hero-description{font-size:14px}.notebook-desk{padding-inline:10px 20px}.notebook-bar{padding-inline:18px;gap:10px}.notebook-content{padding-inline:27px}.notebook-space{font-size:9px}.notebook-content h2{font-size:28px}.notebook-desk::before{right:-12px}.desk-label{right:-9px}.reading-section,.faq-section{gap:58px}.contents-line ol{gap:27px}}
-@media(max-width:850px){.app-shot{padding-block:48px 4px}.app-shot figcaption{font-size:10px}.hero{padding:40px 0 48px}.notebook-figure{margin-top:36px}.hero::after{display:none}h1{line-height:57px}.hero-description{line-height:28.5px}.hero .eyebrow{height:28.5px}.hero::before{background:repeating-linear-gradient(to bottom,transparent 0,transparent 27.5px,var(--rule) 27.5px,var(--rule) 28.5px)}.eyebrow{font-size:8px;letter-spacing:1px;gap:10px}h1{font-size:40px;line-height:1.5;letter-spacing:-2.5px}.hero-description{font-size:12px;line-height:1.9}.hero-description .desktop-break{display:none}.open-link{font-size:12px;padding:14px 18px;gap:24px}.notebook-desk{min-height:510px;padding:23px 12px 23px 0}.notebook-bar{padding:10px 14px;gap:5px}.notebook-space{font-size:8px;gap:4px}.notebook-tabs button{min-width:36px;padding-inline:7px;font-size:9px}.notebook-content{padding:25px 23px 19px;min-height:410px}.notebook-content h2{font-size:26px}.note-lines li{font-size:10px}.notebook-figure figcaption{font-size:8px;gap:7px}.desk-label{bottom:23px;font-size:8px;padding:12px 14px}.contents-line ol{gap:22px}.contents-line li{font-size:13px;gap:9px}.reading-section{gap:44px;padding-block:90px}.faq-section{gap:44px;padding-bottom:84px}.faq-list summary{font-size:14px;padding-block:24px}.faq-list p{font-size:12px;padding-right:20px}.chapter-heading h2{font-size:30px;letter-spacing:-1.5px}.reading-list article{grid-template-columns:33px 1fr;gap:16px}.reading-list h3{font-size:20px}.reading-list p{font-size:12px}.quiet-note{right:0;bottom:42px;font-size:16px}}
+@media(max-width:1100px){.container{width:calc(100% - 64px)}.hero{--row:34px;--rule-at:29px;--top:48px;--button-rows:3;padding:var(--top) 0 54px 38px}.notebook-figure{margin-top:44px}h1{font-size:clamp(40px,4.7vw,56px);letter-spacing:-2.7px}.hero-description{font-size:14px}.notebook-desk{padding-inline:10px 20px}.notebook-bar{padding-inline:18px;gap:10px}.notebook-content{padding-inline:27px}.notebook-space{font-size:9px}.notebook-content h2{font-size:28px}.notebook-desk::before{right:-12px}.desk-label{right:-9px}.reading-section,.faq-section{gap:58px}.contents-line ol{gap:27px}}
+@media(max-width:850px){.app-shot{padding-block:48px 4px}.app-shot figcaption{font-size:10px}.hero{--row:30px;--rule-at:25px;--top:40px;padding:var(--top) 0 48px}.notebook-figure{margin-top:36px}.hero::after{display:none}.eyebrow{font-size:8px;letter-spacing:1px;gap:10px}h1{font-size:40px;letter-spacing:-2.5px}.hero-description{font-size:14px}.hero-description .desktop-break{display:none}.open-link{font-size:12px;padding:14px 18px;gap:24px}.notebook-desk{min-height:510px;padding:23px 12px 23px 0}.notebook-bar{padding:10px 14px;gap:5px}.notebook-space{font-size:8px;gap:4px}.notebook-tabs button{min-width:36px;padding-inline:7px;font-size:9px}.notebook-content{padding:25px 23px 19px;min-height:410px}.notebook-content h2{font-size:26px}.note-lines li{font-size:10px}.notebook-figure figcaption{font-size:8px;gap:7px}.desk-label{bottom:23px;font-size:8px;padding:12px 14px}.contents-line ol{gap:22px}.contents-line li{font-size:13px;gap:9px}.reading-section{gap:44px;padding-block:90px}.faq-section{gap:44px;padding-bottom:84px}.faq-list summary{font-size:14px;padding-block:24px}.faq-list p{font-size:12px;padding-right:20px}.chapter-heading h2{font-size:30px;letter-spacing:-1.5px}.reading-list article{grid-template-columns:33px 1fr;gap:16px}.reading-list h3{font-size:20px}.reading-list p{font-size:12px}.quiet-note{right:0;bottom:42px;font-size:16px}}
 @media(max-width:680px){.app-shot{padding-block:36px 0}.app-shot-frame{border-radius:9px}
   .container{width:calc(100% - 40px)}
   .site-header{min-height:78px;gap:16px}
@@ -132,15 +131,12 @@ h1 em{font-style:normal;color:var(--accent)}
   
   .nav-story{display:none}
   .nav-open{min-height:41px;padding:10px 13px;font-size:11px;gap:15px}
-  .hero{grid-template-columns:1fr;gap:27px;padding-top:39px;padding-bottom:34px}
+  .hero{padding-bottom:34px}
   .hero-copy{padding-bottom:0}
   .eyebrow{font-size:9px;line-height:19px;letter-spacing:1.2px;gap:12px}
-  h1{font-size:clamp(39px,9.7vw,56px);line-height:1.45;letter-spacing:-2.6px;margin-top:18px}
-  .hero-description{margin-top:20px;font-size:14px;line-height:1.85}
   .hero-description .desktop-break{display:block}
-  .hero-copy>.open-link{margin-top:25px}
   .open-link{min-height:49px;font-size:12px;padding:14px 18px;gap:31px}
-  .hero-note{font-size:10px;margin-top:11px}
+  .hero-note{font-size:10px}
   .notebook-figure{max-width:470px;width:100%;margin-inline:auto}
   .notebook-desk{min-height:510px;padding:27px 15px 24px 4px}
   .notebook-desk::before{inset:65px -4px 5px 27px}
