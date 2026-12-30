@@ -35,6 +35,7 @@
       linuxRpmSub: 'RPM 계열 배포판 패키지',
       linuxAppImageSub: '범용 Linux · 자동 업데이트 지원',
       badgeRec: '권장',
+      heroLegalHtml: '설치하거나 사용하면 <a href="terms/">이용약관</a>에 동의하는 것으로 봅니다.',
 
       metricFreeLabel: '핵심 로컬 Git',
       metricFreeSub: '개인·상업용 모두 영구 무료',
@@ -163,6 +164,7 @@
       linuxRpmSub: 'RPM-based package',
       linuxAppImageSub: 'Universal Linux · auto-updates',
       badgeRec: 'Recommended',
+      heroLegalHtml: 'By installing or using Branch, you agree to the <a href="terms/en/">Terms of Use</a>.',
 
       metricFreeLabel: 'Core local Git',
       metricFreeSub: 'Free forever · Personal & commercial',
